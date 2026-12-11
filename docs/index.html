@@ -2228,6 +2228,856 @@
       .ch1-spline-anim, .ch1-bar-anim, #sankeyContainer .sankey-svg { animation: none !important; stroke-dasharray: none !important; }
     }
 
+
+    /* =========================================================================
+       NANO BANANA 2.5D PARALLAX DRAWER — Multi-Plane Stage & Parting Doors
+       ========================================================================= */
+    .sankey-drawer-backdrop {
+      background: rgba(3, 6, 12, 0.56);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.32s var(--ease-out);
+    }
+
+    .sankey-drawer {
+      --sd-p: 0;
+      --sd-px: 0;
+      --sd-py: 0;
+      --sd-accent: var(--gold);
+      --sd-accent-rgb: 231, 188, 116;
+      --sd-accent-soft: rgba(231, 188, 116, 0.16);
+      top: 64px;
+      right: 18px;
+      bottom: 18px;
+      width: 468px;
+      max-width: calc(100vw - 36px);
+      border-radius: 24px;
+      background: rgba(9, 13, 22, 0.94);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      backdrop-filter: blur(28px) saturate(165%);
+      border: 0.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.72),
+        0 0 0 0.5px rgba(var(--sd-accent-rgb), 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transform: translate3d(34px, 0, 0) scale(0.985);
+      clip-path: inset(0 0 0 100% round 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.44s cubic-bezier(0.19, 1, 0.22, 1),
+        clip-path 0.44s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.28s ease;
+      isolation: isolate;
+    }
+    .sankey-drawer.open {
+      transform: translate3d(0, 0, 0) scale(1);
+      clip-path: inset(0 0 0 0 round 24px);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Metric Tone Calibration */
+    .sankey-drawer[data-tone="profit"] {
+      --sd-accent: #42db91;
+      --sd-accent-rgb: 66, 219, 145;
+      --sd-accent-soft: rgba(66, 219, 145, 0.15);
+    }
+    .sankey-drawer[data-tone="revenue"] {
+      --sd-accent: #62aeff;
+      --sd-accent-rgb: 98, 174, 255;
+      --sd-accent-soft: rgba(98, 174, 255, 0.16);
+    }
+    .sankey-drawer[data-tone="cost"] {
+      --sd-accent: #ff7a72;
+      --sd-accent-rgb: 255, 122, 114;
+      --sd-accent-soft: rgba(255, 122, 114, 0.15);
+    }
+    .sankey-drawer[data-tone="amber"] {
+      --sd-accent: #ffb85c;
+      --sd-accent-rgb: 255, 184, 92;
+      --sd-accent-soft: rgba(255, 184, 92, 0.16);
+    }
+    .sankey-drawer[data-tone="segment"] {
+      --sd-accent: #8d9bff;
+      --sd-accent-rgb: 141, 155, 255;
+      --sd-accent-soft: rgba(141, 155, 255, 0.16);
+    }
+
+    /* Fixed 3-Layer Multi-Plane 2.5D Stage with 8% Elastic Bleed */
+    .sd-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .sd-plane {
+      position: absolute;
+      inset: -8%;
+      will-change: transform;
+      transform-origin: center center;
+    }
+    /* Plane 1: z-scene (Far Atmospheric Dome + Editorial Horizon) */
+    .sd-plane-scene {
+      background:
+        radial-gradient(ellipse 82% 48% at 80% 10%, rgba(var(--sd-accent-rgb), 0.19) 0%, rgba(var(--sd-accent-rgb), 0.05) 46%, transparent 76%),
+        radial-gradient(ellipse 72% 44% at 16% 88%, rgba(231, 188, 116, 0.11) 0%, transparent 72%),
+        linear-gradient(180deg, #0b111f 0%, #070b14 52%, #050810 100%);
+      transform: translate3d(
+        calc(var(--sd-px) * 4px),
+        calc(var(--sd-p) * -14px + var(--sd-py) * 4px),
+        0
+      ) scale(1.02);
+      transition: background 0.4s ease;
+    }
+    /* Plane 2: z-mid (Architectural Orbital Telemetry & Ratio Arc) */
+    .sd-plane-mid {
+      opacity: 0.72;
+      transform: translate3d(
+        calc(var(--sd-px) * -10px),
+        calc(var(--sd-p) * -32px + var(--sd-py) * -9px),
+        0
+      );
+    }
+    .sd-mid-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .sd-mid-arc {
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+    /* Plane 3: z-near (Near-Lens Edge Framing, 2.6x parallax velocity) */
+    .sd-plane-near {
+      transform: translate3d(
+        calc(var(--sd-px) * -18px),
+        calc(var(--sd-p) * -54px + var(--sd-py) * -15px),
+        0
+      );
+    }
+    .sd-near-rail {
+      position: absolute;
+      top: 10%;
+      bottom: 10%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, rgba(var(--sd-accent-rgb), 0.28) 28%, rgba(255, 255, 255, 0.12) 55%, transparent 100%);
+    }
+    .sd-near-rail.left { left: 9%; }
+    .sd-near-rail.right { right: 9%; }
+    .sd-near-bracket {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: rgba(var(--sd-accent-rgb), 0.32);
+      border-style: solid;
+      border-width: 0;
+    }
+    .sd-near-bracket.tl { top: 11%; left: 9%; border-top-width: 1px; border-left-width: 1px; }
+    .sd-near-bracket.tr { top: 11%; right: 9%; border-top-width: 1px; border-right-width: 1px; }
+    .sd-near-bracket.bl { bottom: 11%; left: 9%; border-bottom-width: 1px; border-left-width: 1px; }
+    .sd-near-bracket.br { bottom: 11%; right: 9%; border-bottom-width: 1px; border-right-width: 1px; }
+
+    /* Symmetrical Parting-Door Shutter Overlay (for Open & Metric Switch) */
+    .sd-doors {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+    .sd-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: linear-gradient(180deg, #0b101d 0%, #070b14 100%);
+      will-change: transform;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sd-door-left {
+      left: 0;
+      border-right: 0.5px solid rgba(var(--sd-accent-rgb), 0.34);
+      transform: translate3d(0, 0, 0);
+    }
+    .sd-door-right {
+      right: 0;
+      border-left: 0.5px solid rgba(var(--sd-accent-rgb), 0.34);
+      transform: translate3d(0, 0, 0);
+    }
+    .sankey-drawer.is-parted .sd-door-left {
+      transform: translate3d(-104%, 0, 0);
+    }
+    .sankey-drawer.is-parted .sd-door-right {
+      transform: translate3d(104%, 0, 0);
+    }
+    .sankey-drawer.is-switching .sd-door {
+      transition-duration: 0.16s;
+    }
+
+    /* Foreground Chrome Layering */
+    .sd-grabber-wrap,
+    .sd-head,
+    .sd-pills-wrap,
+    .sd-body {
+      position: relative;
+      z-index: 2;
+    }
+    .sd-head {
+      padding: 18px 20px 14px;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.10);
+      background: linear-gradient(180deg, rgba(10, 15, 26, 0.88) 0%, rgba(10, 15, 26, 0.52) 100%);
+    }
+    .sd-kicker {
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .sd-tag {
+      background: var(--sd-accent-soft);
+      color: var(--sd-accent);
+      border: 0.5px solid rgba(var(--sd-accent-rgb), 0.35);
+      padding: 2px 9px;
+      letter-spacing: 0.04em;
+    }
+    .sd-period-tag {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-1);
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 9px;
+    }
+    .sd-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-1);
+      line-height: 1.28;
+      margin: 0;
+    }
+    .sd-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-2);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+    .sd-close:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--ink-1);
+      transform: scale(1.04);
+    }
+
+    /* Quick Metric Switcher + Deterministic Scroll Progress Hairline */
+    .sd-pills-wrap {
+      position: relative;
+      flex-shrink: 0;
+      background: rgba(9, 13, 22, 0.72);
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.09);
+    }
+    .sd-pills {
+      padding: 10px 20px;
+      border-bottom: none;
+      gap: 7px;
+    }
+    .sd-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 0.5px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-2);
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+    .sd-pill:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--ink-1);
+    }
+    .sd-pill.active {
+      background: var(--sd-accent-soft);
+      border-color: rgba(var(--sd-accent-rgb), 0.65);
+      color: var(--sd-accent);
+      box-shadow: 0 0 16px rgba(var(--sd-accent-rgb), 0.18);
+    }
+    .sd-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+    .sd-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--sd-accent), var(--gold));
+      transform-origin: left center;
+      transform: scaleX(var(--sd-p));
+      will-change: transform;
+    }
+
+    /* Scrollable Editorial Body */
+    .sd-body {
+      padding: 18px 20px 26px;
+      gap: 20px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+    .sd-body::-webkit-scrollbar { width: 5px; }
+    .sd-body::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+
+    /* Hero Focal Card with Feathered Contrast Veil & Subtle Depth Drift */
+    .sd-hero {
+      position: relative;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(16, 22, 36, 0.88) 0%, rgba(10, 14, 24, 0.92) 100%);
+      border: 0.5px solid rgba(var(--sd-accent-rgb), 0.28);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      transform: translate3d(0, calc(var(--sd-p) * -6px), 0);
+      will-change: transform;
+    }
+    .sd-hero::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      background: radial-gradient(closest-side, rgba(6, 9, 16, 0.72) 0%, rgba(6, 9, 16, 0.30) 58%, transparent 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sd-hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(var(--sd-accent-rgb), 0.72), transparent);
+      pointer-events: none;
+    }
+    .sd-hero > * {
+      position: relative;
+      z-index: 1;
+    }
+    .sd-hero-top {
+      margin-bottom: 10px;
+      align-items: flex-end;
+    }
+    .sd-hero-val {
+      font-family: var(--font-mono);
+      font-size: 1.78rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .sd-hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--ink-2);
+    }
+    .sd-hero-ratio-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink-1);
+      font-weight: 600;
+    }
+    .sd-hero-gauge {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 10px 0 11px;
+    }
+    .sd-hero-gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(var(--sd-accent-rgb), 0.55), var(--sd-accent));
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sd-hero-desc {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    /* Editorial Sections with Feathered Header Veil */
+    .sd-sec {
+      position: relative;
+      gap: 12px;
+    }
+    .sd-sec-hd {
+      position: relative;
+      padding: 2px 0;
+    }
+    .sd-sec-hd::before {
+      content: "";
+      position: absolute;
+      inset: -10px -12px;
+      background: radial-gradient(closest-side, rgba(6, 10, 18, 0.74) 0%, transparent 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sd-sec-hd > * {
+      position: relative;
+      z-index: 1;
+    }
+    .sd-sec-title {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-1);
+      letter-spacing: 0.01em;
+    }
+    .sd-sec-sub {
+      font-size: 0.7rem;
+      color: var(--ink-2);
+      opacity: 0.85;
+    }
+
+    /* Prior-3-Quarters Depth Bar Stage */
+    .sd-qbars {
+      padding: 14px 12px 12px;
+      border-radius: 16px;
+      background: rgba(12, 17, 29, 0.86);
+      border: 0.5px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      gap: 10px;
+    }
+    .sd-qcol {
+      padding: 6px 4px;
+      border-radius: 10px;
+      transition: background 0.18s ease, transform 0.2s var(--ease-out);
+    }
+    .sd-qcol:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+    .sd-qcol.is-cur {
+      background: rgba(var(--sd-accent-rgb), 0.09);
+      box-shadow: inset 0 0 0 0.5px rgba(var(--sd-accent-rgb), 0.26);
+    }
+    .sd-qtrack {
+      height: 82px;
+    }
+    .sd-qbar {
+      width: 58%;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
+      transform-origin: bottom center;
+      animation: sdBarRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .sd-qcol:nth-child(2) .sd-qbar { animation-delay: 0.04s; }
+    .sd-qcol:nth-child(3) .sd-qbar { animation-delay: 0.08s; }
+    .sd-qcol:nth-child(4) .sd-qbar { animation-delay: 0.12s; }
+    .sd-qcol.is-cur .sd-qbar {
+      box-shadow: 0 0 18px rgba(var(--sd-accent-rgb), 0.35);
+    }
+    .sd-qcol.is-cur .sd-qval {
+      color: var(--sd-accent);
+    }
+    @keyframes sdBarRise {
+      from { transform: scaleY(0.12); opacity: 0.3; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* Clean Tabular Quarter Ledger */
+    .sd-table-card {
+      border-radius: 14px;
+      background: rgba(11, 15, 25, 0.84);
+      border: 0.5px solid rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .sd-table th {
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-2);
+      font-size: 0.69rem;
+    }
+    .sd-table td {
+      padding: 8px 10px;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.06);
+    }
+    .sd-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .sd-table tr.is-cur td {
+      background: rgba(var(--sd-accent-rgb), 0.12);
+      color: var(--ink-1);
+    }
+    .sd-table tr.is-cur td:first-child {
+      box-shadow: inset 2.5px 0 0 var(--sd-accent);
+    }
+
+    /* Editorial Insight Strip */
+    .sd-insight {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(14, 19, 31, 0.88);
+      border: 0.5px solid rgba(255, 255, 255, 0.09);
+      border-left: 2.5px solid var(--sd-accent);
+      font-size: 0.76rem;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    /* 3-Peer Benchmark Cards */
+    .sd-peer-list {
+      gap: 11px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(12, 17, 29, 0.88);
+      border: 0.5px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .sd-peer-row {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 0.5px solid rgba(255, 255, 255, 0.06);
+      gap: 6px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .sd-peer-row:hover {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .sd-peer-row.is-aapl {
+      background: rgba(231, 188, 116, 0.09);
+      border-color: rgba(231, 188, 116, 0.32);
+    }
+    .sd-peer-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .sd-peer-bar {
+      background: linear-gradient(90deg, rgba(98, 174, 255, 0.65), var(--blue));
+      transform-origin: left center;
+      animation: sdBarSlide 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .sd-peer-row.is-aapl .sd-peer-bar {
+      background: linear-gradient(90deg, rgba(231, 188, 116, 0.72), var(--gold));
+    }
+    @keyframes sdBarSlide {
+      from { transform: scaleX(0.08); opacity: 0.35; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    .sd-source-note {
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      line-height: 1.55;
+      padding: 0 2px;
+    }
+
+    /* Mobile Bottom Sheet Override (<= 720px) */
+    @media (max-width: 720px) {
+      .sankey-drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: 86vh;
+        border-radius: 24px 24px 0 0;
+        transform: translate3d(0, 104%, 0);
+        clip-path: inset(0 0 0 0 round 24px 24px 0 0);
+      }
+      .sankey-drawer.open {
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 0 0 round 24px 24px 0 0);
+      }
+      .sd-head {
+        padding: 8px 16px 12px;
+      }
+      .sd-pills {
+        padding: 9px 16px;
+      }
+      .sd-body {
+        padding: 14px 16px calc(env(safe-area-inset-bottom) + 24px);
+      }
+      .sd-hero-val {
+        font-size: 1.56rem;
+      }
+    }
+
+    /* Disable Pointer Parallax on Touch Devices */
+    @media (pointer: coarse) {
+      .sankey-drawer {
+        --sd-px: 0 !important;
+        --sd-py: 0 !important;
+      }
+    }
+
+    /* Strict Reduced-Motion Compliance */
+    @media (prefers-reduced-motion: reduce) {
+      .sankey-drawer {
+        transition: opacity 0.16s ease !important;
+        clip-path: none !important;
+        transform: none !important;
+        --sd-p: 0 !important;
+        --sd-px: 0 !important;
+        --sd-py: 0 !important;
+      }
+      .sd-door,
+      .sd-plane,
+      .sd-hero,
+      .sd-qbar,
+      .sd-peer-bar,
+      .sd-mid-arc {
+        animation: none !important;
+        transition: none !important;
+      }
+      .sd-doors {
+        display: none !important;
+      }
+    }
+
+
+    /* =========================================================================
+       NANO BANANA 2.5D PARALLAX CHART STAGE — Chapter 1 Revenue Architecture
+       ========================================================================= */
+    .ch1-stage-panel {
+      --ch1-p: 0.5;
+      --ch1-px: 0;
+      --ch1-py: 0;
+      --ch1-focus-x: 68%;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(180deg, rgba(11, 16, 28, 0.94) 0%, rgba(7, 11, 20, 0.96) 100%) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow:
+        0 24px 58px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+    }
+
+    /* 3-Plane Pinned 2.5D Stage with 8% Elastic Bleed */
+    .ch1-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .ch1-plane {
+      position: absolute;
+      inset: -8%;
+      will-change: transform;
+      transform-origin: center center;
+    }
+    /* Plane 1: z-scene (Far Atmospheric Domes + Selected Beacon) */
+    .ch1-plane-scene {
+      background:
+        radial-gradient(ellipse 46% 62% at var(--ch1-focus-x) 38%, rgba(231, 188, 116, 0.13) 0%, rgba(231, 188, 116, 0.03) 48%, transparent 74%),
+        radial-gradient(ellipse 56% 58% at 86% 24%, rgba(66, 219, 145, 0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 58% 54% at 16% 86%, rgba(56, 146, 255, 0.14) 0%, transparent 72%),
+        linear-gradient(180deg, #0b1120 0%, #070b15 58%, #050811 100%);
+      transform: translate3d(
+        calc(var(--ch1-px) * 5px),
+        calc((var(--ch1-p) - 0.5) * -18px + var(--ch1-py) * 4px),
+        0
+      ) scale(1.02);
+      transition: background 0.4s ease;
+    }
+    /* Plane 2: z-mid (Perspective Architectural Grid & Orbital Arc) */
+    .ch1-plane-mid {
+      opacity: 0.62;
+      transform: translate3d(
+        calc(var(--ch1-px) * -11px),
+        calc((var(--ch1-p) - 0.5) * -36px + var(--ch1-py) * -9px),
+        0
+      );
+    }
+    .ch1-mid-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* Plane 3: z-near (Near-Lens Edge Framing, 2.6x parallax velocity) */
+    .ch1-plane-near {
+      transform: translate3d(
+        calc(var(--ch1-px) * -20px),
+        calc((var(--ch1-p) - 0.5) * -56px + var(--ch1-py) * -14px),
+        0
+      );
+    }
+    .ch1-near-rail {
+      position: absolute;
+      top: 12%;
+      bottom: 12%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, rgba(98, 174, 255, 0.24) 30%, rgba(66, 219, 145, 0.22) 70%, transparent 100%);
+    }
+    .ch1-near-rail.left { left: 7.4%; }
+    .ch1-near-rail.right { right: 7.4%; }
+    .ch1-near-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-style: solid;
+      border-width: 0;
+      border-color: rgba(231, 188, 116, 0.34);
+    }
+    .ch1-near-corner.tl { top: 11%; left: 7.4%; border-top-width: 1px; border-left-width: 1px; }
+    .ch1-near-corner.tr { top: 11%; right: 7.4%; border-top-width: 1px; border-right-width: 1px; }
+    .ch1-near-corner.bl { bottom: 11%; left: 7.4%; border-bottom-width: 1px; border-left-width: 1px; }
+    .ch1-near-corner.br { bottom: 11%; right: 7.4%; border-bottom-width: 1px; border-right-width: 1px; }
+
+    /* Foreground Layering & Feathered Contrast Veil Behind Header */
+    .ch1-stage-panel > .chart-hd,
+    .ch1-stage-panel > .scroll-hint,
+    .ch1-stage-panel > #ch1Chart {
+      position: relative;
+      z-index: 2;
+    }
+    .ch1-stage-panel > .chart-hd {
+      position: relative;
+      padding-bottom: 6px;
+    }
+    .ch1-stage-panel > .chart-hd::before {
+      content: "";
+      position: absolute;
+      inset: -16px -18px -10px;
+      background: radial-gradient(closest-side, rgba(6, 10, 18, 0.72) 0%, rgba(6, 10, 18, 0.24) 62%, transparent 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Editorial Legend Chips for Revenue Structure */
+    .ch1-legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.74rem;
+      color: var(--ink-2);
+    }
+    .ch1-legend-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ch1-legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 0.5px solid rgba(255, 255, 255, 0.10);
+      color: var(--ink-1);
+      font-weight: 500;
+    }
+    .ch1-legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .ch1-legend-swatch.prod {
+      background: linear-gradient(180deg, #4ea4ff 0%, #1762cc 100%);
+      box-shadow: 0 0 8px rgba(78, 164, 255, 0.45);
+    }
+    .ch1-legend-swatch.svc {
+      background: linear-gradient(180deg, #5ef0a8 0%, #1ea866 100%);
+      box-shadow: 0 0 8px rgba(66, 219, 145, 0.45);
+    }
+    .ch1-legend-swatch.mix {
+      width: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+    }
+    .ch1-legend-kpi {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: rgba(231, 188, 116, 0.10);
+      border: 0.5px solid rgba(231, 188, 116, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 2.5D Sculptural Pillar Interactions & One-Way Wipe */
+    .ch1-wipe-enter {
+      animation: ch1OneWayWipe 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes ch1OneWayWipe {
+      from {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0.65;
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+      }
+    }
+    .ch1-pillar {
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    .ch1-pillar:hover {
+      opacity: 1 !important;
+      transform: translateY(-4px);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
+    }
+    .ch1-pillar.is-selected {
+      filter: drop-shadow(0 8px 22px rgba(231, 188, 116, 0.24));
+    }
+    .ch1-pillar-rise {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: ch1PillarRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes ch1PillarRise {
+      from { transform: scaleY(0.08); opacity: 0.25; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    @media (pointer: coarse) {
+      .ch1-stage-panel {
+        --ch1-px: 0 !important;
+        --ch1-py: 0 !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ch1-stage-panel {
+        --ch1-p: 0.5 !important;
+        --ch1-px: 0 !important;
+        --ch1-py: 0 !important;
+      }
+      .ch1-wipe-enter,
+      .ch1-pillar-rise,
+      .ch1-plane {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2352,7 +3202,43 @@
           </div>
         </div>
 
-        <div class="panel" style="margin-bottom:16px;">
+        <div class="panel ch1-stage-panel" id="ch1StagePanel" style="margin-bottom:16px;">
+          <div class="ch1-stage" aria-hidden="true">
+            <div class="ch1-plane ch1-plane-scene"></div>
+            <div class="ch1-plane ch1-plane-mid">
+              <svg class="ch1-mid-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" fill="none">
+                <defs>
+                  <linearGradient id="ch1StageGrid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                    <stop offset="50%" stop-color="rgba(255,255,255,0.07)" />
+                    <stop offset="100%" stop-color="rgba(98,174,255,0.12)" />
+                  </linearGradient>
+                </defs>
+                <!-- Architectural Horizon Perspective Lines -->
+                <g stroke="url(#ch1StageGrid)" stroke-width="0.75">
+                  <line x1="600" y1="54" x2="40" y2="420" />
+                  <line x1="600" y1="54" x2="260" y2="420" />
+                  <line x1="600" y1="54" x2="480" y2="420" />
+                  <line x1="600" y1="54" x2="720" y2="420" />
+                  <line x1="600" y1="54" x2="940" y2="420" />
+                  <line x1="600" y1="54" x2="1160" y2="420" />
+                </g>
+                <g stroke="rgba(255,255,255,0.05)" stroke-width="0.8">
+                  <ellipse cx="960" cy="112" rx="220" ry="74" stroke-dasharray="3 8" />
+                  <ellipse cx="960" cy="112" rx="142" ry="48" />
+                  <ellipse cx="220" cy="336" rx="180" ry="54" stroke="rgba(98,174,255,0.10)" stroke-dasharray="2 7" />
+                </g>
+              </svg>
+            </div>
+            <div class="ch1-plane ch1-plane-near">
+              <span class="ch1-near-rail left"></span>
+              <span class="ch1-near-rail right"></span>
+              <span class="ch1-near-corner tl"></span>
+              <span class="ch1-near-corner tr"></span>
+              <span class="ch1-near-corner bl"></span>
+              <span class="ch1-near-corner br"></span>
+            </div>
+          </div>
           <div class="chart-hd">
             <div>
               <h3 class="chart-title" id="ch1Title">FY2017 – FY2026 年度毛利率、营业利润率与净利率走势 (%)</h3>
@@ -2638,7 +3524,55 @@
   <div class="chart-tooltip" id="chartTooltip" aria-hidden="true"></div>
   <div class="hover-popover" id="sankeyHoverCard" aria-hidden="true"></div>
   <div class="sankey-drawer-backdrop" id="sankeyDrawerBackdrop" aria-hidden="true"></div>
-  <aside class="sankey-drawer" id="sankeyDrawer" role="dialog" aria-modal="true" aria-labelledby="sdTitle" aria-hidden="true">
+  <aside class="sankey-drawer" id="sankeyDrawer" data-tone="profit" role="dialog" aria-modal="true" aria-labelledby="sdTitle" aria-hidden="true">
+    <!-- 2.5D Multi-Plane Parallax Stage (z-scene / z-mid / z-near) -->
+    <div class="sd-stage" aria-hidden="true">
+      <div class="sd-plane sd-plane-scene"></div>
+      <div class="sd-plane sd-plane-mid">
+        <svg class="sd-mid-svg" viewBox="0 0 520 820" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="sdGridGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.12)" />
+              <stop offset="55%" stop-color="rgba(255,255,255,0.03)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#sdGridGrad)" stroke-width="0.75">
+            <line x1="72" y1="0" x2="72" y2="820" />
+            <line x1="260" y1="0" x2="260" y2="820" />
+            <line x1="448" y1="0" x2="448" y2="820" />
+            <line x1="0" y1="168" x2="520" y2="168" />
+            <line x1="0" y1="432" x2="520" y2="432" />
+            <line x1="0" y1="676" x2="520" y2="676" />
+          </g>
+          <g transform="translate(388 156)">
+            <circle r="132" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="3 7" />
+            <circle r="98" stroke="rgba(255,255,255,0.09)" stroke-width="0.8" />
+            <circle id="sdMidArc" class="sd-mid-arc" r="98" stroke="var(--sd-accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="412" transform="rotate(-90)" opacity="0.65" />
+            <circle r="54" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" />
+          </g>
+          <g transform="translate(106 648)" opacity="0.45">
+            <circle r="86" stroke="rgba(231,188,116,0.16)" stroke-width="0.9" stroke-dasharray="2 8" />
+            <circle r="48" stroke="rgba(255,255,255,0.07)" stroke-width="0.8" />
+          </g>
+        </svg>
+      </div>
+      <div class="sd-plane sd-plane-near">
+        <span class="sd-near-rail left"></span>
+        <span class="sd-near-rail right"></span>
+        <span class="sd-near-bracket tl"></span>
+        <span class="sd-near-bracket tr"></span>
+        <span class="sd-near-bracket bl"></span>
+        <span class="sd-near-bracket br"></span>
+      </div>
+    </div>
+
+    <!-- Symmetrical Parting Doors -->
+    <div class="sd-doors" aria-hidden="true">
+      <div class="sd-door sd-door-left"></div>
+      <div class="sd-door sd-door-right"></div>
+    </div>
+
     <div class="sd-grabber-wrap" id="sdGrabber" aria-label="向下滑动关闭抽屉"><div class="sd-grabber"></div></div>
     <div class="sd-head">
       <div>
@@ -2650,7 +3584,10 @@
       </div>
       <button class="sd-close" id="sdClose" type="button" aria-label="关闭对比面板">&times;</button>
     </div>
-    <div class="sd-pills" id="sdPills" role="tablist" aria-label="切换对比指标"></div>
+    <div class="sd-pills-wrap">
+      <div class="sd-pills" id="sdPills" role="tablist" aria-label="切换对比指标"></div>
+      <div class="sd-progress-track" aria-hidden="true"><div class="sd-progress-bar"></div></div>
+    </div>
     <div class="sd-body" id="sdBody"></div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3586,18 +4523,38 @@
       ? '<div class="sd-insight">说明：' + def.label + ' 为苹果专属业务线，同行无直接对称品类，下方以 <strong>' + (peerMetricKey === 'gm' ? '综合毛利率' : '综合营业利润率') + '</strong> 对标三大科技巨头盈利能力。</div>'
       : '';
 
+    // Sync 2.5D stage tone & midground ratio arc with active metric
+    var toneMap = {
+      op_inc: 'profit', gm: 'profit', ni: 'profit', svc: 'profit',
+      rev: 'revenue', iphone: 'revenue',
+      rd: 'cost', opex: 'cost', cos: 'cost', tax: 'cost',
+      sga: 'amber',
+      mac: 'segment', wear: 'segment', ipad: 'segment'
+    };
+    drawer.setAttribute('data-tone', toneMap[key] || 'profit');
+    var arcEl = document.getElementById('sdMidArc');
+    if (arcEl) {
+      var clampedRatio = Math.max(4, Math.min(100, curPct));
+      var circ = 615.75;
+      arcEl.setAttribute('stroke-dashoffset', (circ * (1 - clampedRatio / 100)).toFixed(1));
+    }
+
+    var gaugeW = Math.max(4, Math.min(100, curPct)).toFixed(1);
+    var yoyMetaHtml = yoy !== null ? ('<span>同比 ' + fmtDelta(yoy) + '</span>') : '';
+
     body.innerHTML =
       '<div class="sd-hero">' +
         '<div class="sd-hero-top">' +
           '<div class="sd-hero-val" style="color:' + def.color + ';">' + fmtB(curVal) + '</div>' +
-          '<div class="sd-hero-meta">占总营收 ' + curPct.toFixed(2) + '%' + yoyHtml + '</div>' +
+          '<div class="sd-hero-meta"><span class="sd-hero-ratio-pill">占总营收 ' + curPct.toFixed(2) + '%</span>' + yoyMetaHtml + '</div>' +
         '</div>' +
+        '<div class="sd-hero-gauge" aria-hidden="true"><div class="sd-hero-gauge-fill" style="width:' + gaugeW + '%;"></div></div>' +
         '<div class="sd-hero-desc">' + def.desc + '</div>' +
       '</div>' +
       '<div class="sd-sec">' +
         '<div class="sd-sec-hd"><div class="sd-sec-title">与苹果自身前 3 季度对比</div><div class="sd-sec-sub">' + win.note + '</div></div>' +
         '<div class="sd-qbars">' + qBarsHtml + '</div>' +
-        '<table class="sd-table"><thead><tr><th>财季</th><th>金额</th><th>占营收</th><th>环比 QoQ</th></tr></thead><tbody>' + qRowsHtml + '</tbody></table>' +
+        '<div class="sd-table-card"><table class="sd-table"><thead><tr><th>财季</th><th>金额</th><th>占营收</th><th>环比 QoQ</th></tr></thead><tbody>' + qRowsHtml + '</tbody></table></div>' +
         insightHtml +
       '</div>' +
       '<div class="sd-sec">' +
@@ -3606,24 +4563,74 @@
         '<div class="sd-peer-list">' + peerListHtml + '</div>' +
         '<div class="sd-source-note">同行审计来源：Microsoft FY25 Form 10-K（$281.7B）、Alphabet FY25 Form 10-K（$402.8B）、Meta FY25 Form 8-K（$201.0B），均为 US-GAAP 口径。</div>' +
       '</div>';
+
+    body.scrollTop = 0;
+    drawer.style.setProperty('--sd-p', '0');
+  }
+
+  var sdDoorTimer = null;
+  function isDrawerReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function switchSankeyDrawerMetric(nextKey) {
+    var drawer = document.getElementById('sankeyDrawer');
+    sankeyDrawerState.key = nextKey;
+    sankeyDrawerState.customTitle = null;
+    if (!drawer || !sankeyDrawerState.open || isDrawerReducedMotion()) {
+      renderSankeyDrawer();
+      return;
+    }
+    if (sdDoorTimer) { clearTimeout(sdDoorTimer); sdDoorTimer = null; }
+    drawer.classList.add('is-switching');
+    drawer.classList.remove('is-parted');
+    sdDoorTimer = setTimeout(function () {
+      renderSankeyDrawer();
+      requestAnimationFrame(function () {
+        drawer.classList.remove('is-switching');
+        drawer.classList.add('is-parted');
+      });
+    }, 155);
   }
 
   function openSankeyDrawer(metricKey, customTitle) {
+    var wasOpen = sankeyDrawerState.open;
     sankeyDrawerState.open = true;
     sankeyDrawerState.key = SANKEY_METRIC_DEFS[metricKey] ? metricKey : 'op_inc';
     sankeyDrawerState.customTitle = customTitle || null;
     renderSankeyDrawer();
     var drawer = document.getElementById('sankeyDrawer');
     var backdrop = document.getElementById('sankeyDrawerBackdrop');
-    if (drawer) { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
+    if (sdDoorTimer) { clearTimeout(sdDoorTimer); sdDoorTimer = null; }
+    if (drawer) {
+      drawer.classList.remove('is-switching');
+      if (!wasOpen && !isDrawerReducedMotion()) {
+        drawer.classList.remove('is-parted');
+      }
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      if (isDrawerReducedMotion()) {
+        drawer.classList.add('is-parted');
+      } else {
+        sdDoorTimer = setTimeout(function () {
+          drawer.classList.add('is-parted');
+        }, wasOpen ? 16 : 120);
+      }
+    }
     if (backdrop) { backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden', 'false'); }
   }
 
   function closeSankeyDrawer() {
     sankeyDrawerState.open = false;
+    if (sdDoorTimer) { clearTimeout(sdDoorTimer); sdDoorTimer = null; }
     var drawer = document.getElementById('sankeyDrawer');
     var backdrop = document.getElementById('sankeyDrawerBackdrop');
-    if (drawer) { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+    if (drawer) {
+      drawer.classList.remove('is-parted', 'is-switching', 'open');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.style.setProperty('--sd-px', '0');
+      drawer.style.setProperty('--sd-py', '0');
+    }
     if (backdrop) { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); }
   }
 
@@ -3683,43 +4690,193 @@
     var svgCls = isAnnual ? 'ch1-svg-annual' : 'ch1-svg-quarter';
 
     if (state.ch1View === 'rev') {
-      var W = isMob ? (isAnnual ? 860 : 1240) : 1100;
-      var H = isMob ? 350 : 290;
-      var pad = isMob ? { t: 30, r: 22, b: 44, l: 58 } : { t: 24, r: 22, b: 36, l: 50 };
+      var W = isMob ? (isAnnual ? 860 : 1240) : 1120;
+      var H = isMob ? 386 : 336;
+      var pad = isMob ? { t: 46, r: 28, b: 56, l: 62 } : { t: 42, r: 28, b: 48, l: 56 };
       var cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+      var baseY = pad.t + ch;
       var fTick = isMob ? 13 : 10.5;
-      var fTop = isMob ? 12.5 : 10.5;
-      var fX = isMob ? (isAnnual ? 13.5 : 12) : (isAnnual ? 11 : 10);
+      var fTop = isMob ? 12.8 : 11;
+      var fSub = isMob ? 10.5 : 9.2;
+      var fX = isMob ? (isAnnual ? 13.5 : 12) : (isAnnual ? 11.2 : 10);
 
-      var svg = '<div class="chart-scroll-inner"><svg class="' + svgCls + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="营收结构趋势图">';
+      var stagePanel = document.getElementById('ch1StagePanel');
       document.getElementById('ch1Title').textContent = rangeLabel + '营收结构（硬件产品 vs 高毛利服务）';
-      noteEl.textContent = '天蓝 = 硬件产品 (Products) · 翡翠绿 = 服务业务 (Services) · 单位：$B';
+      noteEl.textContent = '2.5D 立体柱体拆解：天蓝硬件底座 + 翡翠绿高毛利服务层 · 点击任意柱体联动全站财期';
+
       var maxV = isAnnual ? 500000 : 150000;
       var ticks = isAnnual ? [0, 125000, 250000, 375000, 500000] : [0, 50000, 100000, 150000];
+      var step = cw / items.length;
+      var bw = isAnnual ? Math.min(48, step * 0.46) : Math.min(28, step - 16);
+      var dx3 = isAnnual ? 9 : 6;
+      var dy3 = isAnnual ? 6 : 4;
+
+      var svg = '<div class="chart-scroll-inner ch1-wipe-enter"><svg class="' + svgCls + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2.5D 营收结构趋势图">';
+      svg += '<defs>' +
+        '<linearGradient id="ch1ProdFront" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#4ba6ff" />' +
+          '<stop offset="48%" stop-color="#1e75e8" />' +
+          '<stop offset="100%" stop-color="#0d4196" />' +
+        '</linearGradient>' +
+        '<linearGradient id="ch1ProdSide" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#1c5ec2" />' +
+          '<stop offset="100%" stop-color="#082860" />' +
+        '</linearGradient>' +
+        '<linearGradient id="ch1SvcFront" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#5ff2aa" />' +
+          '<stop offset="52%" stop-color="#28c77b" />' +
+          '<stop offset="100%" stop-color="#138450" />' +
+        '</linearGradient>' +
+        '<linearGradient id="ch1SvcSide" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#229e63" />' +
+          '<stop offset="100%" stop-color="#0d5b37" />' +
+        '</linearGradient>' +
+        '<linearGradient id="ch1SvcTop" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#9affcc" />' +
+          '<stop offset="100%" stop-color="#38d98c" />' +
+        '</linearGradient>' +
+        '<linearGradient id="ch1GoldBeam" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="rgba(231,188,116,0.22)" />' +
+          '<stop offset="65%" stop-color="rgba(231,188,116,0.08)" />' +
+          '<stop offset="100%" stop-color="rgba(231,188,116,0.01)" />' +
+        '</linearGradient>' +
+        '<linearGradient id="ch1ReflGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="rgba(75,166,255,0.22)" />' +
+          '<stop offset="100%" stop-color="rgba(75,166,255,0)" />' +
+        '</linearGradient>' +
+        '<linearGradient id="ch1SvcSplineGrad" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#42db91" stop-opacity="0.55" />' +
+          '<stop offset="100%" stop-color="#e7bc74" stop-opacity="0.85" />' +
+        '</linearGradient>' +
+      '</defs>';
+
+      // Architectural Floor Horizon Plane
+      svg += '<polygon points="' + (pad.l - 6) + ',' + baseY + ' ' + (W - pad.r + 6) + ',' + baseY + ' ' + (W - pad.r + 18) + ',' + (baseY + 20) + ' ' + (pad.l - 18) + ',' + (baseY + 20) + '" fill="rgba(255,255,255,0.025)" />';
+
+      // Depth Gridlines
       ticks.forEach(function (v) {
         var y = pad.t + ch - (v / maxV) * ch;
-        svg += '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (W - pad.r) + '" y2="' + y + '" stroke="var(--chart-grid)" stroke-dasharray="' + (v === 0 ? '' : '3,3') + '" />';
-        svg += '<text x="' + (pad.l - 10) + '" y="' + (y + 4.5) + '" text-anchor="end" font-size="' + fTick + '" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="var(--ink-2)">$' + (v / 1000) + 'B</text>';
+        var isZero = v === 0;
+        svg += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="' + (isZero ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)') + '" stroke-width="' + (isZero ? '1.1' : '0.8') + '" stroke-dasharray="' + (isZero ? '' : '3,5') + '" />';
+        svg += '<text x="' + (pad.l - 11) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="' + fTick + '" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + (isZero ? 'var(--ink-1)' : 'var(--ink-2)') + '">$' + (v / 1000) + 'B</text>';
       });
-      var step = cw / items.length, bw = isAnnual ? Math.min(54, step * 0.56) : Math.min(38, step - 12);
+
       var selIdx = -1;
+      var svcSeamPts = [];
+      var pillarsSvg = '';
+      var labelsSvg = '';
+      var beamsSvg = '';
+
       items.forEach(function (it, i) {
-        var cx = pad.l + i * step + step / 2, x = cx - bw / 2;
-        var hTot = (it.rev / maxV) * ch, hSvc = (it.svc / maxV) * ch, hProd = hTot - hSvc;
-        var ySvc = pad.t + ch - hTot, yProd = ySvc + hSvc;
+        var cx = pad.l + i * step + step / 2;
+        var x = cx - bw / 2 - dx3 * 0.35;
+        var hTot = (it.rev / maxV) * ch;
+        var hSvc = (it.svc / maxV) * ch;
+        var hProd = Math.max(2, hTot - hSvc);
+        var ySvc = baseY - hTot;
+        var yProd = ySvc + hSvc;
+        var svcShare = it.rev > 0 ? ((it.svc / it.rev) * 100) : 0;
+
+        svcSeamPts.push([x + bw / 2, yProd]);
+
         var isSel = isAnnual ? (activeFy === it.fy || (activeQ && Q_BY_ID[activeQ].fy === it.fy)) : (activeQ === it.id || activeFy === it.fy);
         if (isSel) selIdx = i;
-        var op = (!activeQ && !activeFy) ? 1 : (isSel ? 1 : 0.34);
-        if (isSel) svg += '<rect x="' + (x - 5) + '" y="' + pad.t + '" width="' + (bw + 10) + '" height="' + ch + '" fill="var(--gold-soft)" rx="7" />';
-        svg += '<g class="q-bar ch1-bar-anim" data-id="' + it.id + '" data-kind="' + (isAnnual ? 'annual' : 'quarter') + '" style="cursor:pointer; opacity:' + op + ';">';
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + yProd.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hProd.toFixed(1) + '" fill="var(--blue-fill)" rx="2.5" />';
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + ySvc.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hSvc.toFixed(1) + '" fill="var(--green)" rx="3.5" />';
-        if (isAnnual) svg += '<text x="' + cx.toFixed(1) + '" y="' + (ySvc - 7).toFixed(1) + '" text-anchor="middle" font-size="' + fTop + '" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="700" fill="var(--gold)">' + fmtB1(it.rev) + '</text>';
-        svg += '</g>';
+        var hasFilter = Boolean(activeQ || activeFy);
+        var op = !hasFilter ? 1 : (isSel ? 1 : 0.42);
+        var delay = (i * 0.025).toFixed(3);
+
+        // Volumetric Gold Spotlight Beam for Selected Period
+        if (isSel) {
+          var beamX = x - 8;
+          var beamW = bw + dx3 + 16;
+          beamsSvg += '<g class="ch1-sel-beam">' +
+            '<rect x="' + beamX.toFixed(1) + '" y="' + (pad.t - 8) + '" width="' + beamW.toFixed(1) + '" height="' + (ch + 8) + '" rx="10" fill="url(#ch1GoldBeam)" />' +
+            '<line x1="' + beamX.toFixed(1) + '" y1="' + (pad.t - 8) + '" x2="' + (beamX + beamW).toFixed(1) + '" y2="' + (pad.t - 8) + '" stroke="var(--gold)" stroke-opacity="0.7" stroke-width="1.5" />' +
+            '<ellipse cx="' + (x + bw / 2 + dx3 * 0.4).toFixed(1) + '" cy="' + (baseY + 1).toFixed(1) + '" rx="' + (bw * 0.72).toFixed(1) + '" ry="4.5" fill="rgba(231,188,116,0.34)" />' +
+          '</g>';
+        }
+
+        // Subtle Floor Reflection
+        var reflH = Math.min(18, Math.max(8, hProd * 0.12));
+        pillarsSvg += '<rect x="' + x.toFixed(1) + '" y="' + (baseY + 1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + reflH.toFixed(1) + '" fill="url(#ch1ReflGrad)" opacity="' + (isSel ? '0.68' : '0.32') + '" rx="2" />';
+
+        // 2.5D Sculptural Stacked Monolith Group
+        pillarsSvg += '<g class="q-bar ch1-pillar' + (isSel ? ' is-selected' : '') + '" data-id="' + it.id + '" data-kind="' + (isAnnual ? 'annual' : 'quarter') + '" style="cursor:pointer; opacity:' + op + ';">';
+        pillarsSvg += '<g class="ch1-pillar-rise" style="animation-delay:' + delay + 's;">';
+
+        // 1) Hardware Products Lower Monolith (Front + Right 3D Facet)
+        pillarsSvg += '<polygon points="' +
+          (x + bw).toFixed(1) + ',' + yProd.toFixed(1) + ' ' +
+          (x + bw + dx3).toFixed(1) + ',' + (yProd - dy3).toFixed(1) + ' ' +
+          (x + bw + dx3).toFixed(1) + ',' + (baseY - dy3).toFixed(1) + ' ' +
+          (x + bw).toFixed(1) + ',' + baseY.toFixed(1) +
+        '" fill="url(#ch1ProdSide)" />';
+        pillarsSvg += '<rect x="' + x.toFixed(1) + '" y="' + yProd.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hProd.toFixed(1) + '" fill="url(#ch1ProdFront)" rx="1.5" />';
+        // Specular left vertical edge on Products
+        pillarsSvg += '<line x1="' + (x + 1).toFixed(1) + '" y1="' + (yProd + 1).toFixed(1) + '" x2="' + (x + 1).toFixed(1) + '" y2="' + (baseY - 1).toFixed(1) + '" stroke="rgba(165,214,255,0.42)" stroke-width="1" />';
+
+        // 2) Services Upper Monolith (Front + Right 3D Facet + Illuminated Top Cap)
+        pillarsSvg += '<polygon points="' +
+          (x + bw).toFixed(1) + ',' + ySvc.toFixed(1) + ' ' +
+          (x + bw + dx3).toFixed(1) + ',' + (ySvc - dy3).toFixed(1) + ' ' +
+          (x + bw + dx3).toFixed(1) + ',' + (yProd - dy3).toFixed(1) + ' ' +
+          (x + bw).toFixed(1) + ',' + yProd.toFixed(1) +
+        '" fill="url(#ch1SvcSide)" />';
+        pillarsSvg += '<rect x="' + x.toFixed(1) + '" y="' + ySvc.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, hSvc).toFixed(1) + '" fill="url(#ch1SvcFront)" rx="1.5" />';
+        // Top Cap Parallelogram (2.5D overhead light plane)
+        pillarsSvg += '<polygon points="' +
+          x.toFixed(1) + ',' + ySvc.toFixed(1) + ' ' +
+          (x + dx3).toFixed(1) + ',' + (ySvc - dy3).toFixed(1) + ' ' +
+          (x + bw + dx3).toFixed(1) + ',' + (ySvc - dy3).toFixed(1) + ' ' +
+          (x + bw).toFixed(1) + ',' + ySvc.toFixed(1) +
+        '" fill="url(#ch1SvcTop)" stroke="' + (isSel ? 'rgba(255,245,210,0.88)' : 'rgba(190,255,224,0.45)') + '" stroke-width="' + (isSel ? '1.1' : '0.6') + '" />';
+        // Crisp luminous seam between Services and Products
+        pillarsSvg += '<line x1="' + x.toFixed(1) + '" y1="' + yProd.toFixed(1) + '" x2="' + (x + bw).toFixed(1) + '" y2="' + yProd.toFixed(1) + '" stroke="rgba(255,255,255,0.48)" stroke-width="0.9" />';
+
+        // Top Value & Services Share Annotation
+        if (isAnnual || isSel) {
+          var lblX = x + bw / 2 + dx3 * 0.45;
+          var topY = ySvc - dy3 - (isAnnual ? 15 : 8);
+          pillarsSvg += '<text x="' + lblX.toFixed(1) + '" y="' + topY.toFixed(1) + '" text-anchor="middle" font-size="' + fTop + '" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="700" fill="' + (isSel ? '#ffe2a8' : 'var(--gold)') + '">' + fmtB1(it.rev) + '</text>';
+          if (isAnnual) {
+            pillarsSvg += '<text x="' + lblX.toFixed(1) + '" y="' + (topY + 12).toFixed(1) + '" text-anchor="middle" font-size="' + fSub + '" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="600" fill="' + (isSel ? '#7dffbe' : 'rgba(130,235,180,0.82)') + '">' + svcShare.toFixed(0) + '% 服务</text>';
+          }
+        }
+        // Expanded invisible hit area for effortless clicking
+        pillarsSvg += '<rect x="' + (x - 4).toFixed(1) + '" y="' + pad.t + '" width="' + (bw + dx3 + 8).toFixed(1) + '" height="' + (ch + 32) + '" fill="transparent" />';
+        pillarsSvg += '</g></g>';
+
         var xLbl = isAnnual ? ('FY' + String(it.fy).slice(2)) : (String(it.fy).slice(2) + 'Q' + it.q);
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="' + fX + '" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + (isSel ? 'var(--gold)' : (isAnnual || it.q === 1 ? 'var(--ink-1)' : 'var(--ink-2)')) + '" font-weight="' + (isSel || isAnnual || it.q === 1 ? '700' : '500') + '">' + xLbl + '</text>';
+        labelsSvg += '<text x="' + (x + bw / 2 + dx3 * 0.35).toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="' + fX + '" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + (isSel ? 'var(--gold)' : (isAnnual || it.q === 1 ? 'var(--ink-1)' : 'var(--ink-2)')) + '" font-weight="' + (isSel || isAnnual || it.q === 1 ? '700' : '500') + '">' + xLbl + '</text>';
       });
-      svg += '</svg></div>';
+
+      // Sync atmospheric stage gold beacon with selected pillar X coordinate
+      if (stagePanel) {
+        var focusPct = selIdx >= 0 ? Math.round(((pad.l + selIdx * step + step / 2) / W) * 100) : 78;
+        stagePanel.style.setProperty('--ch1-focus-x', Math.max(12, Math.min(90, focusPct)) + '%');
+      }
+
+      svg += beamsSvg;
+      svg += pillarsSvg;
+      // Subtle Services structural interface trend spline
+      if (svcSeamPts.length > 1) {
+        svg += '<path d="' + buildSmoothSpline(svcSeamPts) + '" fill="none" stroke="url(#ch1SvcSplineGrad)" stroke-width="1.35" stroke-dasharray="3,4" opacity="0.65" pointer-events="none" />';
+      }
+      svg += labelsSvg + '</svg></div>';
+
+      // Bottom Editorial Legend & Structural Shift Summary
+      var firstIt = items[0], lastIt = items[items.length - 1];
+      var firstSvcPct = firstIt && firstIt.rev ? ((firstIt.svc / firstIt.rev) * 100).toFixed(1) : '0.0';
+      var lastSvcPct = lastIt && lastIt.rev ? ((lastIt.svc / lastIt.rev) * 100).toFixed(1) : '0.0';
+      svg += '<div class="ch1-legend-bar">' +
+        '<div class="ch1-legend-group">' +
+          '<span class="ch1-legend-chip"><span class="ch1-legend-swatch prod"></span>硬件产品 (Products)</span>' +
+          '<span class="ch1-legend-chip"><span class="ch1-legend-swatch svc"></span>高毛利服务 (Services)</span>' +
+          '<span class="ch1-legend-chip"><span class="ch1-legend-swatch mix"></span>服务结构分界线</span>' +
+        '</div>' +
+        '<span class="ch1-legend-kpi">服务占比 ' + firstSvcPct + '% → ' + lastSvcPct + '%</span>' +
+      '</div>';
+
       el.innerHTML = svg;
 
       if (isMob) {
@@ -3734,8 +4891,9 @@
         var id = node.getAttribute('data-id'), kind = node.getAttribute('data-kind');
         var rec = kind === 'annual' ? A_BY_ID[id] : Q_BY_ID[id];
         if (!rec) return;
+        var svcShareStr = rec.rev > 0 ? ((rec.svc / rec.rev) * 100).toFixed(1) + '%' : '-';
         node.addEventListener('mousemove', function (e) {
-          showTip(e, '<strong style="color:var(--gold);">' + rec.id + '</strong> (' + rec.end + ')<br>营收: ' + fmtB(rec.rev) + ' · 服务: ' + fmtB(rec.svc) + '<br>毛利率: ' + rec.gm_pct + '% · 营利率: ' + rec.opm_pct + '%');
+          showTip(e, '<strong style="color:var(--gold);">' + rec.id + '</strong> (' + rec.end + ')<br>总营收: ' + fmtB(rec.rev) + ' · 硬件: ' + fmtB(rec.prod) + '<br>服务: ' + fmtB(rec.svc) + '（占 ' + svcShareStr + '）<br>毛利率: ' + rec.gm_pct + '% · 营利率: ' + rec.opm_pct + '%');
         });
         node.addEventListener('mouseleave', hideTip);
         node.addEventListener('click', function () { setMode(state.mode === rec.id ? 'overview' : rec.id); });
@@ -3760,7 +4918,7 @@
       var dotR = isMob ? 5.4 : 4.1;
       var sw1 = isMob ? 3.4 : 2.5, sw2 = isMob ? 3.2 : 2.3, sw3 = isMob ? 3.0 : 2.2;
 
-      var svg = '<div class="chart-scroll-inner"><svg class="' + svgCls + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="盈利曲线图">';
+      var svg = '<div class="chart-scroll-inner ch1-wipe-enter"><svg class="' + svgCls + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="盈利曲线图">';
       [15, 20, 25, 30, 35, 40, 45, 50, 55].forEach(function (v) {
         var y = pad.t + ch - ((v - minP) / (maxP - minP)) * ch;
         if (v === 50) {
@@ -4110,10 +5268,60 @@
   document.getElementById('sdPills').addEventListener('click', function (e) {
     var pill = e.target.closest('[data-sd-key]');
     if (!pill) return;
-    sankeyDrawerState.key = pill.getAttribute('data-sd-key');
-    sankeyDrawerState.customTitle = null;
-    renderSankeyDrawer();
+    var nextKey = pill.getAttribute('data-sd-key');
+    if (nextKey === sankeyDrawerState.key && !sankeyDrawerState.customTitle) return;
+    switchSankeyDrawerMetric(nextKey);
   });
+
+  (function initDrawerParallax() {
+    var drawer = document.getElementById('sankeyDrawer');
+    var body = document.getElementById('sdBody');
+    if (!drawer || !body) return;
+
+    var scrollRaf = 0;
+    function syncScrollProgress() {
+      scrollRaf = 0;
+      var maxScroll = Math.max(1, body.scrollHeight - body.clientHeight);
+      var p = Math.max(0, Math.min(1, body.scrollTop / maxScroll));
+      drawer.style.setProperty('--sd-p', p.toFixed(4));
+    }
+    body.addEventListener('scroll', function () {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(syncScrollProgress);
+    }, { passive: true });
+
+    var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (finePointer) {
+      var targetX = 0, targetY = 0, curX = 0, curY = 0, ptrRaf = 0;
+      function tickPointer() {
+        ptrRaf = 0;
+        if (isDrawerReducedMotion() || !sankeyDrawerState.open) {
+          drawer.style.setProperty('--sd-px', '0');
+          drawer.style.setProperty('--sd-py', '0');
+          return;
+        }
+        curX += (targetX - curX) * 0.14;
+        curY += (targetY - curY) * 0.14;
+        drawer.style.setProperty('--sd-px', curX.toFixed(3));
+        drawer.style.setProperty('--sd-py', curY.toFixed(3));
+        if (Math.abs(targetX - curX) > 0.004 || Math.abs(targetY - curY) > 0.004) {
+          ptrRaf = requestAnimationFrame(tickPointer);
+        }
+      }
+      drawer.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || isDrawerReducedMotion() || !sankeyDrawerState.open) return;
+        var r = drawer.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        targetX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+        targetY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+        if (!ptrRaf) ptrRaf = requestAnimationFrame(tickPointer);
+      }, { passive: true });
+      drawer.addEventListener('pointerleave', function () {
+        targetX = 0;
+        targetY = 0;
+        if (!ptrRaf) ptrRaf = requestAnimationFrame(tickPointer);
+      }, { passive: true });
+    }
+  })();
   (function initDrawerSwipe() {
     var grabber = document.getElementById('sdGrabber');
     var drawer = document.getElementById('sankeyDrawer');
@@ -4153,6 +5361,55 @@
   });
   document.getElementById('ch1TabRev').addEventListener('click', function () { state.ch1View = 'rev'; renderCh1Chart(); });
   document.getElementById('ch1TabMargin').addEventListener('click', function () { state.ch1View = 'margin'; renderCh1Chart(); });
+
+  (function initCh1StageParallax() {
+    var panel = document.getElementById('ch1StagePanel');
+    if (!panel) return;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) return;
+
+    var scrollRaf = 0;
+    function updateScrollP() {
+      scrollRaf = 0;
+      var r = panel.getBoundingClientRect();
+      var vh = window.innerHeight || 900;
+      var total = vh + r.height;
+      var p = total > 0 ? Math.max(0, Math.min(1, (vh - r.top) / total)) : 0.5;
+      panel.style.setProperty('--ch1-p', p.toFixed(4));
+    }
+    window.addEventListener('scroll', function () {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollP);
+    }, { passive: true });
+    updateScrollP();
+
+    var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (finePointer) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, ptrRaf = 0;
+      function tickPtr() {
+        ptrRaf = 0;
+        cx += (tx - cx) * 0.12;
+        cy += (ty - cy) * 0.12;
+        panel.style.setProperty('--ch1-px', cx.toFixed(3));
+        panel.style.setProperty('--ch1-py', cy.toFixed(3));
+        if (Math.abs(tx - cx) > 0.004 || Math.abs(ty - cy) > 0.004) {
+          ptrRaf = requestAnimationFrame(tickPtr);
+        }
+      }
+      panel.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = panel.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+        ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+        if (!ptrRaf) ptrRaf = requestAnimationFrame(tickPtr);
+      }, { passive: true });
+      panel.addEventListener('pointerleave', function () {
+        tx = 0;
+        ty = 0;
+        if (!ptrRaf) ptrRaf = requestAnimationFrame(tickPtr);
+      }, { passive: true });
+    }
+  })();
   document.getElementById('subscoreFilters').addEventListener('click', function (e) {
     var btn = e.target.closest('[data-sf]');
     if (!btn) return;
