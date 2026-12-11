@@ -4562,50 +4562,55 @@
 
   </style>
   <style>
-    .rblx-zero-line { stroke: rgba(255,255,255,0.28); stroke-dasharray: 4 4; stroke-width: 1.2; }
-    .ed-peer-stack { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; cursor: grab; }
-    .ed-peer-card { flex: 0 0 280px; scroll-snap-align: start; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
-    .ed-peer-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .ed-peer-name { font-weight: 700; font-size: 0.88rem; color: var(--ink-1); }
-    .ed-peer-badge { font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: rgba(110,168,220,0.16); color: #9fc7ea; white-space: nowrap; }
-    .ed-peer-row { font-size: 0.78rem; color: var(--ink-2); line-height: 1.55; margin-top: 6px; }
-    .ed-peer-row strong { color: var(--ink-1); }
-    .rblx-grade-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(110,168,220,0.12), rgba(110,196,156,0.08)); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 14px; }
-    .rblx-grade-score { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; color: #8ec5fc; }
-    .bd-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .bd-title { font-size: 0.9rem; font-weight: 700; color: var(--ink-1); }
-    .bd-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-2); }
-    .bd-rows { display: flex; flex-direction: column; gap: 8px; }
-    .bd-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.81rem; color: var(--ink-2); padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); }
-    .bd-row:last-child { border-bottom: none; }
-    .bd-val { font-family: var(--font-mono); font-weight: 600; color: var(--ink-1); text-align: right; }
-    .bd-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
-    .bd-badge.pos { background: rgba(110,196,156,0.16); color: #8ce0b7; }
-    .bd-badge.neg { background: rgba(214,123,119,0.16); color: #eba09c; }
+    :root {
+      --hig-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html, body {
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-synthesis-weight: none;
+    }
+    .cover-h1, .ch-title { font-family: var(--font-display); letter-spacing: -0.025em; }
+    .rblx-zero-line { stroke: rgba(255,255,255,0.34); stroke-dasharray: 4 4; stroke-width: 1.2; }
+    .bd-badge { display: inline-block; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.68rem; font-weight: 600; padding: 1px 5px; border-radius: 6px; margin-left: 4px; }
+    .bd-badge.pos { background: rgba(66,219,145,0.16); color: #6ee7b7; }
+    .bd-badge.neg { background: rgba(255,122,114,0.16); color: #fca5a5; }
     .bd-badge.flat { background: rgba(255,255,255,0.08); color: var(--ink-2); }
-    .bd-bars { display: flex; flex-direction: column; gap: 12px; }
-    .bd-bar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink-2); margin-bottom: 5px; }
-    .bd-bar-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-    .bd-bar-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
-    .wb-item { border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
-    .wb-item.is-flagged { border-color: rgba(214,123,119,0.38); background: rgba(214,123,119,0.06); }
-    .wb-row { display: flex; align-items: center; gap: 10px; }
-    .wb-chk { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.04); color: #0b1117; font-weight: 800; font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .wb-item.is-checked .wb-chk { background: #6ec49c; border-color: #6ec49c; }
-    .wb-title { font-size: 0.84rem; color: var(--ink-1); font-weight: 500; }
-    .wb-flag-btn { font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: var(--ink-2); cursor: pointer; }
-    .wb-flag-btn.is-on { border-color: rgba(214,123,119,0.55); background: rgba(214,123,119,0.18); color: #eba09c; font-weight: 700; }
-    .ed-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.84rem; color: var(--ink-2); line-height: 1.65; }
-    .ed-list strong { color: var(--ink-1); }
-    .sec-card { display: block; text-decoration: none; padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); transition: border-color .2s, transform .2s; }
-    .sec-card:hover { border-color: rgba(110,168,220,0.45); transform: translateY(-2px); }
-    .sec-card-top { display: flex; justify-content: space-between; align-items: center; }
-    .strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
-    .strip-kicker { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #8ec5fc; }
-    .strip-title { font-size: 1.05rem; font-weight: 700; color: var(--ink-1); margin-top: 3px; }
-    .exec-nav-group { display: flex; gap: 6px; }
-    .biz-tag { font-family: var(--font-mono); font-size: 0.68rem; color: #8ce0b7; margin-bottom: 6px; text-transform: uppercase; }
-    .biz-dna { font-size: 0.76rem; color: var(--ink-2); line-height: 1.5; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .exec-card, .biz-card { opacity: 1 !important; transform: none !important; }
+    .exec-avatar svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+    .ch1-legend-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--border-hairline); }
+    .ch1-legend-items { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ch1-legend-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 0.5px solid var(--border-hairline); font-family: var(--font-sans); font-size: 0.75rem; color: var(--ink-2); }
+    .ch1-legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+    .ch1-summary-pill { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.74rem; color: var(--gold); padding: 5px 12px; border-radius: 999px; background: rgba(231,188,116,0.1); border: 0.5px solid rgba(231,188,116,0.28); }
+    .radar-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 4px 0 6px; font-family: var(--font-sans); font-size: 0.76rem; color: var(--ink-2); }
+    .radar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .radar-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .grade-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 22px; padding: 0 7px; border-radius: 6px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.74rem; font-weight: 700; }
+    .grade-pill.g-high { background: rgba(66,219,145,0.16); color: #42db91; border: 0.5px solid rgba(66,219,145,0.35); }
+    .grade-pill.g-mid { background: rgba(59,139,246,0.18); color: #66b3ff; border: 0.5px solid rgba(59,139,246,0.35); }
+    .grade-pill.g-low { background: rgba(255,122,114,0.16); color: #ff7a72; border: 0.5px solid rgba(255,122,114,0.35); }
+    .era-card { transition: border-color .2s, transform .2s; }
+    .era-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .ed-table tr.is-selected td { background: rgba(110,168,220,0.14) !important; color: var(--ink-1); }
+    .sankey-drawer.open { z-index: 95 !important; }
+    .sankey-drawer-backdrop.open { z-index: 90 !important; }
+    body.rblx-drawer-open .lang-switcher { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.18s ease; }
+    svg text { font-family: var(--font-sans); }
+    #subscoreTable { width: 100%; table-layout: fixed; min-width: 0 !important; }
+    #subscoreTable th { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; padding: 10px 10px !important; font-size: 0.72rem; font-family: var(--font-mono); }
+    #subscoreTable td { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; padding: 10px 10px !important; font-size: 0.78rem; }
+    #subscoreTable th:nth-child(1), #subscoreTable td:nth-child(1) { width: 18%; color: var(--ink-2); font-family: var(--font-sans) !important; }
+    #subscoreTable th:nth-child(1) { font-family: var(--font-mono) !important; }
+    #subscoreTable th:nth-child(2), #subscoreTable td:nth-child(2) { width: 34%; text-align: left !important; font-weight: 600; color: var(--ink-1); font-family: var(--font-sans) !important; }
+    #subscoreTable th:nth-child(2) { font-family: var(--font-mono) !important; }
+    #subscoreTable th:nth-child(3), #subscoreTable td:nth-child(3) { width: 36%; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); }
+    #subscoreTable th:nth-child(4), #subscoreTable td:nth-child(4) { width: 12%; text-align: center; }
   </style>
 
 </head>
@@ -4615,14 +4620,15 @@
     <button class="lang-btn is-active" type="button" data-lang="zh" aria-pressed="true">中</button>
     <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
-
   <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
 
+  <!-- DYNAMIC ROTATING EARTH BACKDROP -->
   <div class="scifi-backdrop" aria-hidden="true">
     <canvas class="earth-bg-canvas" id="earthBgCanvas"></canvas>
     <div class="scifi-veil"></div>
   </div>
 
+  <!-- Right Chapter Scrubber Rail -->
   <nav class="chapter-rail" aria-label="章节进度导航">
     <button class="rail-btn" data-jump-sec="ch-00" aria-current="true" type="button"><span data-i18n-zh="00 全景" data-i18n-en="00 Overview">00 全景</span><span class="rail-bar"></span></button>
     <button class="rail-btn" data-jump-sec="ch-01" type="button"><span data-i18n-zh="01 曲线与桑基" data-i18n-en="01 Charts &amp; Sankey">01 曲线与桑基</span><span class="rail-bar"></span></button>
@@ -4637,7 +4643,7 @@
       <div class="chapter-inner">
         <div class="cover-stage-open">
           <div class="cover-title-depth" id="coverTitleDepth">
-            <div class="cover-kicker" data-i18n-zh="NYSE: RBLX · CIK 0001315098 · SEC 审计专论（FY2020 – Q3 FY2026）" data-i18n-en="NYSE: RBLX · CIK 0001315098 · SEC Audited Monograph (FY2020 – Q3 FY2026)">NYSE: RBLX · CIK 0001315098 · SEC 审计专论（FY2020 – Q3 FY2026）</div>
+            <div class="cover-kicker" data-i18n-zh="NYSE: RBLX · SEC EDGAR 七年 11 季审计专论" data-i18n-en="NYSE: RBLX · SEC EDGAR 7Y 11Q Audited Monograph">NYSE: RBLX · SEC EDGAR 七年 11 季审计专论</div>
             <h1 class="cover-h1" data-i18n-zh="Roblox 七年财报与双边飞轮专论" data-i18n-en="Roblox Seven-Year Financial &amp; Flywheel Monograph">Roblox 七年财报与双边飞轮专论</h1>
             <p class="cover-sub" data-i18n-zh="全量溯源 SEC 10-K/10-Q 与 Q3 FY26 官方数据表：解构 $271.4 亿累计 Bookings、1.38 亿日活网络、$70.4 亿递延浮存金、$13.5 亿自由现金流拐点与 SBC 稀释博弈。" data-i18n-en="100% grounded in SEC 10-K/10-Q &amp; Q3 FY26 Investor Data Sheet: decoding $27.14B cumulative Bookings, 138M DAUs, $7.04B deferred float, the $1.35B FCF inflection, and SBC dilution.">全量溯源 SEC 10-K/10-Q 与 Q3 FY26 官方数据表：解构 $271.4 亿累计 Bookings、1.38 亿日活网络、$70.4 亿递延浮存金、$13.5 亿自由现金流拐点与 SBC 稀释博弈。</p>
 
@@ -4645,7 +4651,7 @@
               <div class="anchor-tile is-gold">
                 <div class="anchor-k" data-i18n-zh="累计 Bookings (FY20–9M26)" data-i18n-en="Cumulative Bookings (FY20–9M26)">累计 Bookings (FY20–9M26)</div>
                 <div class="anchor-v">$27.14B</div>
-                <div class="anchor-s" data-i18n-zh="FY25 单年 $6.79B (+55% YoY)" data-i18n-en="FY25 $6.79B (+55% YoY)">FY25 单年 $6.79B (+55% YoY)</div>
+                <div class="anchor-s" data-i18n-zh="FY25 单年 $6.79B (+55%)" data-i18n-en="FY25 $6.79B (+55% YoY)">FY25 单年 $6.79B (+55%)</div>
               </div>
               <div class="anchor-tile">
                 <div class="anchor-k" data-i18n-zh="最新日活与时长 (Q3 FY26)" data-i18n-en="Latest DAUs &amp; Hours (Q3 FY26)">最新日活与时长 (Q3 FY26)</div>
@@ -4673,10 +4679,10 @@
         <div class="hero-detail-grid">
           <div class="panel">
             <div class="eyebrow">
-              <span class="badge-tint" id="heroEraTag">七年四纪元 · FY2020–9M2026</span>
-              <span id="heroEndDate">SEC 审计总账 · 截止 2026-09-30</span>
+              <span class="badge-tint" id="heroEraTag">FY2025 · 超级爆款年与 $1.35B 现金流</span>
+              <span id="heroEndDate">截止 2025-12-31</span>
             </div>
-            <h2 class="hero-card-title" id="heroTitle">从青少年方块游戏到 1.38 亿日活 UGC 现金流引擎</h2>
+            <h2 class="hero-card-title" id="heroTitle">Bookings 飙升 55% 至 $6.79B，DAU 破 1.27 亿</h2>
             <p class="hero-prose" id="heroProse"></p>
             <div class="thesis-list">
               <div class="thesis-head" data-i18n-zh="三大核心复利引擎" data-i18n-en="Three Core Compounding Engines">三大核心复利引擎</div>
@@ -4689,7 +4695,7 @@
           <div class="ledger-panel">
             <div class="ledger-hd">
               <span id="ledgerHeadLeft">审计总账</span>
-              <span id="ledgerHeadRight">FY20–9M26 累计</span>
+              <span id="ledgerHeadRight">FY2025</span>
             </div>
             <div class="ledger-list" id="ledgerBody"></div>
           </div>
@@ -4697,32 +4703,36 @@
 
         <!-- Executive Leadership Strip -->
         <div class="exec-strip-section" id="execLeadershipPanel" aria-label="Roblox 核心高管团队">
-          <div class="strip-head">
-            <div>
-              <div class="strip-kicker" data-i18n-zh="2026 核心管理层 · 点击展开深度履历与同行对标" data-i18n-en="2026 Executive Leadership · Click for Deep Bio &amp; Peer Benchmarks">2026 核心管理层 · 点击展开深度履历与同行对标</div>
-              <h3 class="strip-title" data-i18n-zh="创始人长期主义 × 华尔街级现金流与算法高管班底（10 位核心高管）" data-i18n-en="Founder Vision × Wall Street Cash Flow &amp; Algo Veterans (10 Verified Leaders)">创始人长期主义 × 华尔街级现金流与算法高管班底（10 位核心高管）</h3>
+          <div class="exec-strip-hd">
+            <div class="exec-strip-label">
+              <span class="exec-kicker">ROBLOX LEADERSHIP · 10 VERIFIED EXECUTIVES</span>
+              <span class="exec-sub-inline" data-i18n-zh="横向滑动 · 点击任意高管展开深度履历与同行对标" data-i18n-en="Scroll horizontally · Click any executive for deep bio &amp; peer benchmarks">横向滑动 · 点击任意高管展开深度履历与同行对标</span>
             </div>
-            <div class="exec-nav-group">
+            <div class="exec-nav-btns" aria-label="横向滚动控制">
               <button class="exec-nav-btn" id="execPrevBtn" type="button" aria-label="向左滚动高管">‹</button>
               <button class="exec-nav-btn" id="execNextBtn" type="button" aria-label="向右滚动高管">›</button>
             </div>
           </div>
-          <div class="exec-track" id="execGrid" tabindex="0" aria-label="Roblox 10 位核心高管横向列表"></div>
+          <div class="exec-viewport">
+            <div class="exec-track" id="execGrid" tabindex="0" aria-label="Roblox 10 位核心高管横向列表"></div>
+          </div>
         </div>
 
         <!-- Business Pillars Strip -->
         <div class="biz-strip-section" id="bizEcosystemPanel" aria-label="Roblox 核心业务支柱矩阵">
-          <div class="strip-head">
-            <div>
-              <div class="strip-kicker" data-i18n-zh="八大业务支柱 · 点击展开商业 DNA、护城河与竞品对比" data-i18n-en="8 Core Business Pillars · Click for DNA, Moat &amp; Peer Analysis">八大业务支柱 · 点击展开商业 DNA、护城河与竞品对比</div>
-              <h3 class="strip-title" data-i18n-zh="从 Robux 虚拟货币到 AI 3D 引擎与全球广告矩阵" data-i18n-en="From Robux Virtual Economy to AI 3D Engine &amp; Global Ads">从 Robux 虚拟货币到 AI 3D 引擎与全球广告矩阵</h3>
+          <div class="exec-strip-hd">
+            <div class="exec-strip-label">
+              <span class="exec-kicker">ROBLOX BUSINESSES · 8 CORE PILLARS</span>
+              <span class="exec-sub-inline" data-i18n-zh="横向滑动 · 点击任意业务展开商业 DNA、护城河与竞品对比" data-i18n-en="Scroll horizontally · Click any business pillar for DNA, moat &amp; peer contrast">横向滑动 · 点击任意业务展开商业 DNA、护城河与竞品对比</span>
             </div>
-            <div class="exec-nav-group">
+            <div class="exec-nav-btns" aria-label="业务横向滚动控制">
               <button class="exec-nav-btn" id="bizPrevBtn" type="button" aria-label="向左滚动业务">‹</button>
               <button class="exec-nav-btn" id="bizNextBtn" type="button" aria-label="向右滚动业务">›</button>
             </div>
           </div>
-          <div class="biz-track" id="bizGrid" tabindex="0" aria-label="Roblox 八大业务支柱横向列表"></div>
+          <div class="exec-viewport">
+            <div class="biz-track" id="bizGrid" tabindex="0" aria-label="Roblox 八大业务支柱横向列表"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -4731,16 +4741,18 @@
     <section class="chapter" id="ch-01" data-chapter="1">
       <div class="chapter-inner">
         <div class="chapter-head">
-          <div class="chapter-kicker" data-i18n-zh="CHAPTER 01 · 业绩曲线、分部拆解与利润桑基" data-i18n-en="CHAPTER 01 · TRAJECTORY, BREAKDOWNS &amp; SANKEY">CHAPTER 01 · 业绩曲线、分部拆解与利润桑基</div>
-          <h2 class="chapter-h2" data-i18n-zh="Bookings 引擎、28% 自由现金流与 GAAP 亏损剪刀差" data-i18n-en="The Bookings Engine, 28% FCF Margin &amp; GAAP Loss Spread">Bookings 引擎、28% 自由现金流与 GAAP 亏损剪刀差</h2>
-          <p class="chapter-lead" data-i18n-zh="点击任意年度或季度柱体即可联动全页总账、四象限拆解与五级桑基图；点击桑基任意流向打开前 3 季及 EA / AppLovin / Unity 同行深度对比抽屉。" data-i18n-en="Click any annual or quarterly bar to sync the entire monograph, 4 breakdown panels, and 5-stage Sankey; click any Sankey node to open the Deep Comparison Drawer vs. prior 3 quarters and EA / AppLovin / Unity.">点击任意年度或季度柱体即可联动全页总账、四象限拆解与五级桑基图；点击桑基任意流向打开前 3 季及 EA / AppLovin / Unity 同行深度对比抽屉。</p>
+          <div>
+            <div class="ch-kicker" data-i18n-zh="CHAPTER 01 · 业绩曲线、分部拆解与利润桑基" data-i18n-en="CHAPTER 01 · TRAJECTORY, BREAKDOWNS &amp; SANKEY">CHAPTER 01 · 业绩曲线、分部拆解与利润桑基</div>
+            <h2 class="ch-title" data-i18n-zh="Bookings 引擎、28% 自由现金流与 GAAP 亏损剪刀差" data-i18n-en="The Bookings Engine, 28% FCF Margin &amp; GAAP Loss Spread">Bookings 引擎、28% 自由现金流与 GAAP 亏损剪刀差</h2>
+            <div class="ch-sub" data-i18n-zh="点击任意年度或季度柱体联动全页财期 · 点击桑基任意流向或卡片展开 EA / AppLovin / Unity 同行深度对比抽屉" data-i18n-en="Click any annual/quarterly bar to sync the whole page · Click any Sankey flow/card to open the Peer Comparison Drawer">点击任意年度或季度柱体联动全页财期 · 点击桑基任意流向或卡片展开 EA / AppLovin / Unity 同行深度对比抽屉</div>
+          </div>
         </div>
 
         <div class="panel ch1-stage-panel" id="ch1StagePanel" style="margin-bottom:16px;">
-          <div class="chart-head">
+          <div class="chart-hd">
             <div>
               <h3 class="chart-title" id="ch1Title">FY2020 – 9M FY2026 年度 Bookings 与 GAAP 营收结构</h3>
-              <div class="chart-note" id="ch1Note">悬停查看明细 · 点击任意柱体联动全页财期</div>
+              <div class="chart-note" id="ch1Note">柱体总高 = Bookings · 点击任意 2.5D 玻璃柱体联动全页财期</div>
             </div>
             <div class="chart-controls">
               <div class="segmented" id="ch1GranGroup" role="group" aria-label="图表周期切换">
@@ -4756,7 +4768,7 @@
           <div class="svg-box" id="ch1Chart"></div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:16px;">
+        <div class="grid-4" style="margin-bottom:16px;">
           <div class="panel" id="bdPnl"></div>
           <div class="panel" id="bdProducts"></div>
           <div class="panel" id="bdRegions"></div>
@@ -4764,18 +4776,24 @@
         </div>
 
         <div class="panel">
-          <div class="chart-head">
+          <div class="chart-hd">
             <div>
               <h3 class="chart-title" id="sankeyTitle">收入来源、核心成本与自由现金流去向拆解（FY2025 全年）</h3>
-              <div class="chart-note" id="sankeySubNote" data-i18n-zh="悬停高亮上下游流向 · 点击任意节点或连线打开同行与前 3 季深度对比" data-i18n-en="Hover to highlight flows · Click any node or ribbon for Peer &amp; Prior-3Q Deep Comparison">悬停高亮上下游流向 · 点击任意节点或连线打开同行与前 3 季深度对比</div>
+              <div class="chart-note" data-i18n-zh="悬停聚焦流向 · 点击任意节点或连线打开前 3 季与 EA / AppLovin / Unity 同行深度对比抽屉" data-i18n-en="Hover to highlight flows · Click any node or ribbon to open Prior-3Q &amp; Peer Comparison Drawer">悬停聚焦流向 · 点击任意节点或连线打开前 3 季与 EA / AppLovin / Unity 同行深度对比抽屉</div>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="sankey-hd-actions">
               <button class="sankey-compare-btn" id="btnSankeyCompare" type="button" data-i18n-zh="同行与前3季对比 ↗" data-i18n-en="Peer &amp; 3Q Compare ↗">同行与前3季对比 ↗</button>
               <span class="badge-tint" id="sankeyRevPill">GAAP 营收 $4.89B</span>
             </div>
           </div>
+          <div class="sankey-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#6ea8dc;"></span><span data-i18n-zh="区域收入来源" data-i18n-en="Regional Revenue">区域收入来源</span></span>
+            <span class="legend-item"><span class="legend-dot" style="background:#6ec49c;"></span><span data-i18n-zh="自由现金流 (FCF)" data-i18n-en="Free Cash Flow (FCF)">自由现金流 (FCF)</span></span>
+            <span class="legend-item"><span class="legend-dot" style="background:#cfa16b;"></span><span data-i18n-zh="DevEx 与 SBC" data-i18n-en="DevEx &amp; SBC">DevEx 与 SBC</span></span>
+            <span class="legend-item"><span class="legend-dot" style="background:#d67b77;"></span><span data-i18n-zh="渠道成本与 GAAP 亏损" data-i18n-en="COR &amp; GAAP Loss">渠道成本与 GAAP 亏损</span></span>
+          </div>
           <div class="svg-box" id="sankeyContainer"></div>
-          <div class="sankey-ft">
+          <div class="sankey-footer">
             <div id="sankeyHint"></div>
             <div class="sankey-ft-meta" id="sankeyBadges"></div>
           </div>
@@ -4787,38 +4805,47 @@
     <section class="chapter" id="ch-02" data-chapter="2">
       <div class="chapter-inner">
         <div class="chapter-head">
-          <div class="chapter-kicker" data-i18n-zh="CHAPTER 02 · 基本面质量、同行雷达与历年审计总账" data-i18n-en="CHAPTER 02 · FUNDAMENTAL QUALITY, PEER RADAR &amp; ANNUAL LEDGER">CHAPTER 02 · 基本面质量、同行雷达与历年审计总账</div>
-          <h2 class="chapter-h2" data-i18n-zh="高现金流 UGC 平台 vs 股权激励稀释：九维穿透评估" data-i18n-en="High-FCF UGC Platform vs. SBC Overhang: 9-Factor Audit">高现金流 UGC 平台 vs 股权激励稀释：九维穿透评估</h2>
-          <p class="chapter-lead" data-i18n-zh="横向对标 Electronic Arts (EA FY26)、AppLovin (APP FY25) 与 Unity (U FY25) 三家 SEC 审计同行，透视 Roblox 增长弹性、现金流造血与 GAAP 盈利短板。" data-i18n-en="Benchmarked against SEC-audited peers Electronic Arts (FY26), AppLovin (FY25), and Unity (FY25) to contrast Roblox’s growth and cash generation against GAAP/SBC drag.">横向对标 Electronic Arts (EA FY26)、AppLovin (APP FY25) 与 Unity (U FY25) 三家 SEC 审计同行，透视 Roblox 增长弹性、现金流造血与 GAAP 盈利短板。</p>
+          <div>
+            <div class="ch-kicker" data-i18n-zh="CHAPTER 02 · MOAT QUALITY &amp; SEVEN-YEAR LEDGER" data-i18n-en="CHAPTER 02 · MOAT QUALITY &amp; SEVEN-YEAR LEDGER">CHAPTER 02 · MOAT QUALITY &amp; SEVEN-YEAR LEDGER</div>
+            <h2 class="ch-title" data-i18n-zh="五维商业质量同行雷达、四大支柱与历年审计总账" data-i18n-en="5D Business Quality Peer Radar, 4 Pillars &amp; Annual Ledger">五维商业质量同行雷达、四大支柱与历年审计总账</h2>
+            <div class="ch-sub" data-i18n-zh="筛选分项优势与风险敞口 · 点击年度总账任意行同步切换全页财期" data-i18n-en="Filter strengths and risk factors · Click any annual ledger row to sync the full page">筛选分项优势与风险敞口 · 点击年度总账任意行同步切换全页财期</div>
+          </div>
+          <div class="chip-row" id="subscoreFilters" role="group" aria-label="分项评级筛选">
+            <button class="chip-btn" data-sf="all" aria-pressed="true" type="button" data-i18n-zh="全部 9 项" data-i18n-en="All 9">全部 9 项</button>
+            <button class="chip-btn" data-sf="high" aria-pressed="false" type="button" data-i18n-zh="核心优势 (A/A+)" data-i18n-en="Strengths (A/A+)">核心优势 (A/A+)</button>
+            <button class="chip-btn" data-sf="mid" aria-pressed="false" type="button" data-i18n-zh="爬坡观察 (B/A-)" data-i18n-en="Developing (B/A-)">爬坡观察 (B/A-)</button>
+            <button class="chip-btn" data-sf="low" aria-pressed="false" type="button" data-i18n-zh="核心短板 (C/C+)" data-i18n-en="Risks (C/C+)">核心短板 (C/C+)</button>
+          </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:16px;">
+        <div class="split-7-5" style="margin-bottom:16px;">
           <div class="panel">
-            <div class="rblx-grade-banner">
+            <div class="grade-banner">
               <div>
-                <div style="font-size:0.74rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:0.06em;" data-i18n-zh="综合基本面评级" data-i18n-en="Composite Fundamental Grade">综合基本面评级</div>
-                <div style="font-size:1.05rem;font-weight:700;color:var(--ink-1);margin-top:2px;" data-i18n-zh="B+ · 顶级现金流与网络效应，受制于 SBC 与合规" data-i18n-en="B+ · Elite FCF &amp; Network Moat, Offset by SBC &amp; Safety">B+ · 顶级现金流与网络效应，受制于 SBC 与合规</div>
+                <div style="font-size:0.75rem; color:var(--ink-2);" data-i18n-zh="RBLX 七年基本面综合评级 · Q3 FY26 基准" data-i18n-en="RBLX Composite Fundamental Grade · Q3 FY26 Baseline">RBLX 七年基本面综合评级 · Q3 FY26 基准</div>
+                <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
+                  <span class="grade-big">B+</span>
+                  <span class="sig-pos" data-i18n-zh="78 / 100 · 现金流拐点确立" data-i18n-en="78 / 100 · FCF Inflection Confirmed">78 / 100 · 现金流拐点确立</span>
+                </div>
               </div>
-              <div class="rblx-grade-score">78 / 100</div>
-            </div>
-            <div class="chip-row" id="subscoreFilters" role="group" aria-label="分项评级筛选" style="margin-bottom:12px;">
-              <button class="chip is-active" data-sf="all" type="button" data-i18n-zh="全部 (9)" data-i18n-en="All (9)">全部 (9)</button>
-              <button class="chip" data-sf="high" type="button" data-i18n-zh="核心优势 (A/A+)" data-i18n-en="Strengths (A/A+)">核心优势 (A/A+)</button>
-              <button class="chip" data-sf="mid" type="button" data-i18n-zh="爬坡观察 (B/A-)" data-i18n-en="Developing (B/A-)">爬坡观察 (B/A-)</button>
-              <button class="chip" data-sf="low" type="button" data-i18n-zh="核心短板 (C/C+)" data-i18n-en="Weaknesses (C/C+)">核心短板 (C/C+)</button>
+              <div style="font-size:0.8rem; color:var(--ink-2); max-width:340px;" data-i18n-zh="Bookings 增速 (A+)、自由现金流转化 (A+)、UGC 网络效应 (A+) 全面领先；核心拖累为 SBC 稀释 (C) 与 GAAP 亏损 (C+)。" data-i18n-en="Top-decile Bookings growth (A+), FCF conversion (A+), and UGC network effects (A+), offset by SBC dilution (C) and GAAP losses (C+).">
+                Bookings 增速 (A+)、自由现金流转化 (A+)、UGC 网络效应 (A+) 全面领先；核心拖累为 SBC 稀释 (C) 与 GAAP 亏损 (C+)。
+              </div>
             </div>
             <div class="table-wrap"><table class="ed-table" id="subscoreTable"></table></div>
           </div>
 
           <div class="panel">
-            <div class="chart-head">
+            <div class="chart-hd" style="margin-bottom:8px;">
               <div>
-                <h3 class="chart-title" data-i18n-zh="五维商业质量同行对比雷达图" data-i18n-en="5D Business Quality Peer Radar">五维商业质量同行对比雷达图</h3>
-                <div class="chart-note" data-i18n-zh="悬停各维度顶点查看 RBLX vs EA vs APP vs Unity 量化对比" data-i18n-en="Hover vertices to compare RBLX vs EA vs APP vs Unity">悬停各维度顶点查看 RBLX vs EA vs APP vs Unity 量化对比</div>
+                <h3 class="chart-title" data-i18n-zh="五维商业质量同行对比雷达" data-i18n-en="5D Business Quality Peer Radar">五维商业质量同行对比雷达</h3>
+                <div class="chart-note" data-i18n-zh="悬停顶点查看 RBLX vs EA (FY26) vs AppLovin (FY25) vs Unity (FY25)" data-i18n-en="Hover vertices for RBLX vs EA (FY26) vs AppLovin (FY25) vs Unity (FY25)">悬停顶点查看 RBLX vs EA (FY26) vs AppLovin (FY25) vs Unity (FY25)</div>
               </div>
             </div>
             <div class="svg-box" id="radarChart"></div>
-            <div class="panel-inset" style="margin-top:12px; font-size:0.8125rem; color:var(--label-2); line-height:1.6;" data-i18n-zh="结论：Roblox 在用户网络规模与营收增速上遥遥领先 EA 与 Unity，自由现金流率（28%）逼近 EA（31%）；但 GAAP 营业利润率（-25%）与 AppLovin（+76%）存在代差，广告规模化与 SBC 压降是估值重塑的关键。" data-i18n-en="Takeaway: Roblox leads EA and Unity in scale growth and matches EA’s ~30% FCF margin, yet trails EA (+15%) and AppLovin (+76%) sharply on GAAP operating margin—making ad scale and SBC restraint the core rerating levers.">结论：Roblox 在用户网络规模与营收增速上遥遥领先 EA 与 Unity，自由现金流率（28%）逼近 EA（31%）；但 GAAP 营业利润率（-25%）与 AppLovin（+76%）存在代差，广告规模化与 SBC 压降是估值重塑的关键。</div>
+            <div class="panel-inset" style="margin-top:12px; font-size:0.8125rem; color:var(--label-2); line-height:1.6;" data-i18n-zh="<strong>同行形态对比：</strong>Roblox 在用户网络与增速上远超 EA（+1%）与 Unity（+2%），FCF 利润率（28%）逼近 EA（31%）；但 GAAP 营利率（-25%）与 AppLovin（+76%）存在代差，赞助广告与 SBC 控制是估值重塑核心。" data-i18n-en="<strong>Peer Contrast:</strong> Roblox outpaces EA (+1%) and Unity (+2%) in scale growth and approaches EA’s 31% FCF margin, yet trails EA (+15%) and AppLovin (+76%) on GAAP op margin—making ads and SBC restraint the rerating levers.">
+              <strong>同行形态对比：</strong>Roblox 在用户网络与增速上远超 EA（+1%）与 Unity（+2%），FCF 利润率（28%）逼近 EA（31%）；但 GAAP 营利率（-25%）与 AppLovin（+76%）存在代差，赞助广告与 SBC 控制是估值重塑核心。
+            </div>
           </div>
         </div>
 
@@ -4826,10 +4853,10 @@
         <div class="pillar-proof" id="pillarProof" style="margin-bottom:18px;"></div>
 
         <div class="panel">
-          <div class="chart-head">
+          <div class="chart-hd">
             <div>
-              <h3 class="chart-title" data-i18n-zh="FY2020 – 9M FY2026 年度财务与运营总账（点击行联动全页）" data-i18n-en="FY2020 – 9M FY2026 Annual Financial &amp; KPI Ledger (Click Row to Sync)">FY2020 – 9M FY2026 年度财务与运营总账（点击行联动全页）</h3>
-              <div class="chart-note" data-i18n-zh="单位：百万美元 ($M)，DAU 为百万 (M)，时长为十亿小时 (B)" data-i18n-en="Units: $ in millions, DAUs in millions, Hours in billions">单位：百万美元 ($M)，DAU 为百万 (M)，时长为十亿小时 (B)</div>
+              <h3 class="chart-title" data-i18n-zh="FY2020 – 9M FY2026 七年年度汇总总账" data-i18n-en="FY2020 – 9M FY2026 Annual Financial &amp; KPI Ledger">FY2020 – 9M FY2026 七年年度汇总总账</h3>
+              <div class="chart-note" data-i18n-zh="单位：$M（DAU 为百万，时长为十亿小时）· 点击任意财年行切换全局视角" data-i18n-en="Units: $M (DAUs in M, Hours in B) · Click any row to sync the full page">单位：$M（DAU 为百万，时长为十亿小时）· 点击任意财年行切换全局视角</div>
             </div>
             <button class="btn" id="btnToggleAnnual" type="button" data-i18n-zh="收起年度表" data-i18n-en="Collapse Table">收起年度表</button>
           </div>
@@ -4844,22 +4871,24 @@
     <section class="chapter" id="ch-03" data-chapter="3">
       <div class="chapter-inner">
         <div class="chapter-head">
-          <div class="chapter-kicker" data-i18n-zh="CHAPTER 03 · 现金流复利推演、多空博弈与四大纪元" data-i18n-en="CHAPTER 03 · FCF COMPOUNDING, BULL/BEAR &amp; FOUR ERAS">CHAPTER 03 · 现金流复利推演、多空博弈与四大纪元</div>
-          <h2 class="chapter-h2" data-i18n-zh=" Bookings 复利模拟：SBC 稀释拖累 vs 广告利润率杠杆" data-i18n-en="Bookings Compounding: SBC Dilution Drag vs. Ad Margin Leverage">Bookings 复利模拟：SBC 稀释拖累 vs 广告利润率杠杆</h2>
-          <p class="chapter-lead" data-i18n-zh="调节本金、持有年限与 Bookings/FCF 年化增速，直观测算“$30 亿回购对冲 SBC 稀释 + 广告提效”对长期每股内在价值的复利剪刀差。" data-i18n-en="Adjust principal, horizon, and FCF CAGR to model how $3B buybacks + ad margin leverage vs. ongoing SBC dilution reshape long-term per-share compounding.">调节本金、持有年限与 Bookings/FCF 年化增速，直观测算“$30 亿回购对冲 SBC 稀释 + 广告提效”对长期每股内在价值的复利剪刀差。</p>
+          <div>
+            <div class="ch-kicker" data-i18n-zh="CHAPTER 03 · FCF COMPOUNDING &amp; FOUR ERAS" data-i18n-en="CHAPTER 03 · FCF COMPOUNDING &amp; FOUR ERAS">CHAPTER 03 · FCF COMPOUNDING &amp; FOUR ERAS</div>
+            <h2 class="ch-title" data-i18n-zh="自由现金流复利推演、多空博弈与七年四纪元" data-i18n-en="FCF Compounding Simulator, Bull/Bear &amp; Four Eras">自由现金流复利推演、多空博弈与七年四纪元</h2>
+            <div class="ch-sub" data-i18n-zh="累计 Bookings $27.14B · FY25 FCF $1.35B / 9M26 $1.25B · $30 亿回购对冲 SBC 稀释" data-i18n-en="Cumulative Bookings $27.14B · FY25 FCF $1.35B / 9M26 $1.25B · $3B Buyback vs. SBC">累计 Bookings $27.14B · FY25 FCF $1.35B / 9M26 $1.25B · $30 亿回购对冲 SBC 稀释</div>
+          </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:16px;">
+        <div class="split-7-5" style="margin-bottom:16px;">
           <div class="panel">
-            <div class="chart-head">
+            <div class="chart-hd">
               <div>
-                <h3 class="chart-title" data-i18n-zh="每股自由现金流复利轨迹推演" data-i18n-en="Per-Share FCF Compounding Simulator">每股自由现金流复利轨迹推演</h3>
-                <div class="chart-note" data-i18n-zh="蓝色：基准 Bookings/FCF 增长 · 绿色：叠加利润率扩张与净股本压降" data-i18n-en="Blue: Base FCF Growth · Green: With Margin Leverage &amp; Share Count Discipline">蓝色：基准 Bookings/FCF 增长 · 绿色：叠加利润率扩张与净股本压降</div>
+                <h3 class="chart-title" data-i18n-zh="每股自由现金流复利推演曲线" data-i18n-en="Per-Share FCF Compounding Trajectory">每股自由现金流复利推演曲线</h3>
+                <div class="chart-note" data-i18n-zh="实线（翡翠绿）= 叠加广告利润率与回购反稀释 (+3.0%/年) · 蓝色 = 基准 FCF 增长" data-i18n-en="Green = With Ad Margin Leverage &amp; Buyback (+3.0%/yr) · Blue = Base FCF Growth">实线（翡翠绿）= 叠加广告利润率与回购反稀释 (+3.0%/年) · 蓝色 = 基准 FCF 增长</div>
               </div>
               <div class="segmented" id="simPresets" role="group" aria-label="增速情景预设">
-                <button data-preset="cons" type="button" data-i18n-zh="保守 10%" data-i18n-en="Bear 10%">保守 10%</button>
+                <button data-preset="cons" aria-pressed="false" type="button" data-i18n-zh="保守 10%" data-i18n-en="Bear 10%">保守 10%</button>
                 <button data-preset="base" aria-pressed="true" type="button" data-i18n-zh="基准 16%" data-i18n-en="Base 16%">基准 16%</button>
-                <button data-preset="bull" type="button" data-i18n-zh="乐观 22%" data-i18n-en="Bull 22%">乐观 22%</button>
+                <button data-preset="bull" aria-pressed="false" type="button" data-i18n-zh="乐观 22%" data-i18n-en="Bull 22%">乐观 22%</button>
               </div>
             </div>
             <div class="svg-box" id="simChart"></div>
@@ -4867,16 +4896,17 @@
           </div>
 
           <div class="panel">
+            <h3 class="bd-title"><span data-i18n-zh="参数控制台" data-i18n-en="Simulator Controls">参数控制台</span> <span data-i18n-zh="交互推演" data-i18n-en="Interactive">交互推演</span></h3>
             <div class="sim-controls">
-              <div class="sim-field">
+              <div class="slider-group">
                 <label for="rngPrincipal"><span data-i18n-zh="初始投入本金" data-i18n-en="Initial Principal">初始投入本金</span> <span id="lblPrincipal">$100,000</span></label>
                 <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
               </div>
-              <div class="sim-field">
+              <div class="slider-group">
                 <label for="rngYears"><span data-i18n-zh="复利持有年限" data-i18n-en="Holding Horizon">复利持有年限</span> <span id="lblYears">10 年</span></label>
                 <input id="rngYears" type="range" min="3" max="15" step="1" value="10" />
               </div>
-              <div class="sim-field">
+              <div class="slider-group">
                 <label for="rngCagr"><span data-i18n-zh="FCF 年化增速 (CAGR)" data-i18n-en="FCF Annual CAGR">FCF 年化增速 (CAGR)</span> <span id="lblCagr">16.0%</span></label>
                 <input id="rngCagr" type="range" min="6" max="26" step="1" value="16" />
               </div>
@@ -4884,27 +4914,27 @@
                 <span class="switch-label" id="lblBoostSwitch" data-i18n-zh="叠加广告利润率扩张 + 回购抵消 SBC (+3.0%/年)" data-i18n-en="Add Ad Margin Leverage + Buyback SBC Offset (+3.0%/yr)">叠加广告利润率扩张 + 回购抵消 SBC (+3.0%/年)</span>
                 <button class="switch" id="chkBoost" role="switch" aria-checked="true" aria-labelledby="lblBoostSwitch" type="button"></button>
               </div>
-              <div class="panel-inset" style="font-size:0.78rem; color:var(--ink-2); line-height:1.6;" data-i18n-zh="注：若公司未能通过回购与费用纪律控制约 3%–4% 的年均股本稀释，实际每股复利将低于基准线；反之若广告业务与直充降费推动 FCF 利润率迈向 35%+，每股价值将显著跑赢营收增速。" data-i18n-en="Note: Without buybacks offsetting ~3–4% annual share dilution, per-share compounding trails top-line growth; conversely, scaling ads and direct web checkout toward 35%+ FCF margins unlocks superlinear per-share upside.">注：若公司未能通过回购与费用纪律控制约 3%–4% 的年均股本稀释，实际每股复利将低于基准线；反之若广告业务与直充降费推动 FCF 利润率迈向 35%+，每股价值将显著跑赢营收增速。</div>
+              <div class="panel-inset" style="font-size:0.78rem; color:var(--ink-2); line-height:1.6;" data-i18n-zh="<strong>历史锚点：</strong>Post-SBC FCF 已从 FY23 -$744M、FY24 -$375M 反转至 FY25 +$224M 与 9M26 +$399M；$30 亿回购执行力度决定每股真实复利。" data-i18n-en="<strong>Historical Anchor:</strong> Post-SBC FCF flipped from -$744M (FY23) and -$375M (FY24) to +$224M (FY25) and +$399M (9M26); $3B buyback execution drives true per-share compounding.">
+                <strong>历史锚点：</strong>Post-SBC FCF 已从 FY23 -$744M、FY24 -$375M 反转至 FY25 +$224M 与 9M26 +$399M；$30 亿回购执行力度决定每股真实复利。
+              </div>
             </div>
           </div>
         </div>
 
         <div class="grid-2" style="margin-bottom:16px;">
           <div class="panel">
-            <h3 class="chart-title" style="color:#6ec49c;margin-bottom:10px;" data-i18n-zh="多头核心逻辑 (Bull Case)" data-i18n-en="Core Bull Case">多头核心逻辑 (Bull Case)</h3>
-            <ul class="ed-list">
-              <li data-i18n-zh="<strong>双边 UGC 零爆款赌注：</strong>1.38 亿日活 + $15 亿级创作者分成形成难以攻破的生态网络，AI 生成工具已产出两款 Top 20 游戏。" data-i18n-en="<strong>Zero AAA Hit Risk:</strong> 138M DAUs and $1.50B creator payouts form an unassailable UGC network; 2 AI-generated games already hit Top 20."><strong>双边 UGC 零爆款赌注：</strong>1.38 亿日活 + $15 亿级创作者分成形成难以攻破的生态网络，AI 生成工具已产出两款 Top 20 游戏。</li>
-              <li data-i18n-zh="<strong>全龄化与广告第二曲线：</strong>美国 18-34 岁 DAU 两年暴增 114%，前 100 体验超 70% 接入赞助广告，长期盈利天花板向 AppLovin/Meta 靠拢。" data-i18n-en="<strong>O18 &amp; Ads Second Curve:</strong> U.S. 18-34 DAUs +114% (2Y) and &gt;70% of top 100 games running sponsored ads open a high-margin second profit layer."><strong>全龄化与广告第二曲线：</strong>美国 18-34 岁 DAU 两年暴增 114%，前 100 体验超 70% 接入赞助广告，长期盈利天花板向 AppLovin/Meta 靠拢。</li>
-              <li data-i18n-zh="<strong>超强现金流与回购拐点：</strong>$70.4 亿递延浮存金支撑 $13.5 亿级年 FCF 与 ~$50 亿净现金，$30 亿回购启动正式开启反稀释周期。" data-i18n-en="<strong>Cash Fortress &amp; Buybacks:</strong> $7.04B deferred float powers $1.35B annual FCF and ~$5B net cash, funding a $3B buyback to fight dilution."><strong>超强现金流与回购拐点：</strong>$70.4 亿递延浮存金支撑 $13.5 亿级年 FCF 与 ~$50 亿净现金，$30 亿回购启动正式开启反稀释周期。</li>
-            </ul>
+            <h3 class="bd-title" style="color:var(--green);"><span data-i18n-zh="多头核心论点 · BULL CASE" data-i18n-en="CORE BULL CASE">多头核心论点 · BULL CASE</span> <span data-i18n-zh="护城河与期权" data-i18n-en="Moat &amp; Options">护城河与期权</span></h3>
+            <div class="kv-row"><span class="kv-k" data-i18n-zh="01 · 双边 UGC 零 3A 赌注" data-i18n-en="01 · Zero-AAA UGC Flywheel">01 · 双边 UGC 零 3A 赌注</span><span class="kv-v">138M DAU · $1.50B DevEx</span></div>
+            <div class="kv-row"><span class="kv-k" data-i18n-zh="02 · O18 全龄化破圈加速" data-i18n-en="02 · O18 Aging-Up Breakout">02 · O18 全龄化破圈加速</span><span class="kv-v">U.S. 18-34 DAU 2Y +114%</span></div>
+            <div class="kv-row"><span class="kv-k" data-i18n-zh="03 · 赞助广告与 AI 创作红利" data-i18n-en="03 · Sponsored Ads &amp; AI Hits">03 · 赞助广告与 AI 创作红利</span><span class="kv-v">&gt;70% Top 100 · 2 AI Top 20</span></div>
+            <div class="kv-row"><span class="kv-k" data-i18n-zh="04 · $70.4B 浮存金与 $3B 回购" data-i18n-en="04 · $7.04B Float &amp; $3B Buyback">04 · $70.4B 浮存金与 $3B 回购</span><span class="kv-v">9M26 FCF $1.25B · ~$5B Net Cash</span></div>
           </div>
           <div class="panel">
-            <h3 class="chart-title" style="color:#d67b77;margin-bottom:10px;" data-i18n-zh="关键风险与空头质疑 (Critical Risks)" data-i18n-en="Critical Risks &amp; Bear Case">关键风险与空头质疑 (Critical Risks)</h3>
-            <ul class="ed-list">
-              <li data-i18n-zh="<strong>SBC 吞噬真实所有者盈余：</strong>FY25 SBC 高达 $11.29 亿（占 FCF 83%），流通股本两年膨胀 11.9%，GAAP 持续深度亏损。" data-i18n-en="<strong>SBC Consumes Owner Earnings:</strong> FY25 SBC of $1.13B absorbed 83% of FCF, inflating basic shares 11.9% in 2.5 years alongside deep GAAP losses."><strong>SBC 吞噬真实所有者盈余：</strong>FY25 SBC 高达 $11.29 亿（占 FCF 83%），流通股本两年膨胀 11.9%，GAAP 持续深度亏损。</li>
-              <li data-i18n-zh="<strong>高基数波动与 CapEx 抬头：</strong>Q3 FY26 Bookings 同比回落 -12%，同时 Q4 CapEx 指引跃升至 $3.8 亿（全年 $4.68 亿），短期压制自由现金流。" data-i18n-en="<strong>Comps Volatility &amp; CapEx Spike:</strong> Q3 FY26 bookings fell -12% YoY lapping 2025 viral peaks while Q4 CapEx jumps to $380M ($468M FY26)."><strong>高基数波动与 CapEx 抬头：</strong>Q3 FY26 Bookings 同比回落 -12%，同时 Q4 CapEx 指引跃升至 $3.8 亿（全年 $4.68 亿），短期压制自由现金流。</li>
-              <li data-i18n-zh="<strong>青少年安全诉讼与双层投票权：</strong>9M26 计提 $1.40 亿州级数字安全法务和解费用，叠加创始人 ~58.8% 超级投票权与内华达迁册带来的治理折价。" data-i18n-en="<strong>Youth Safety Litigation &amp; Governance:</strong> $140M in 9M26 state legal settlements plus ~58.8% founder voting power create persistent valuation discounts."><strong>青少年安全诉讼与双层投票权：</strong>9M26 计提 $1.40 亿州级数字安全法务和解费用，叠加创始人 ~58.8% 超级投票权与内华达迁册带来的治理折价。</li>
-            </ul>
+            <h3 class="bd-title" style="color:var(--red);"><span data-i18n-zh="关键风险监控 · CRITICAL RISKS" data-i18n-en="CRITICAL RISKS">关键风险监控 · CRITICAL RISKS</span> <span data-i18n-zh="下行因子" data-i18n-en="Downside Factors">下行因子</span></h3>
+            <div class="kv-row"><span class="kv-k" data-i18n-zh="01 · SBC 稀释与 GAAP 持续亏损" data-i18n-en="01 · SBC Dilution &amp; GAAP Losses">01 · SBC 稀释与 GAAP 持续亏损</span><span class="kv-v">FY25 SBC $1.13B (83% FCF)</span></div>
+            <div class="kv-row"><span class="kv-k" data-i18n-zh="02 · 青少年数字安全州级诉讼" data-i18n-en="02 · Youth Safety Litigation">02 · 青少年数字安全州级诉讼</span><span class="kv-v">9M26 Legal $140M</span></div>
+            <div class="kv-row"><span class="kv-k" data-i18n-zh="03 · 高基数回调与 CapEx 飙升" data-i18n-en="03 · Comps Dip &amp; CapEx Spike">03 · 高基数回调与 CapEx 飙升</span><span class="kv-v">Q3 Bookings -12% · FY26 CapEx $468M</span></div>
+            <div class="kv-row"><span class="kv-k" data-i18n-zh="04 · 双层投票权与迁册治理折价" data-i18n-en="04 · Dual-Class Voting Control">04 · 双层投票权与迁册治理折价</span><span class="kv-v">Class B ~58.8% · Nevada 2025</span></div>
           </div>
         </div>
 
@@ -4912,32 +4942,39 @@
 
         <div class="grid-2">
           <div class="panel">
-            <div class="strip-kicker" data-i18n-zh="深度案例 01 · 会计剪刀差" data-i18n-en="CASE STUDY 01 · ACCOUNTING SPREAD">深度案例 01 · 会计剪刀差</div>
-            <h3 class="chart-title" style="margin:4px 0 8px;" data-i18n-zh="为何 Bookings 比 GAAP 营收多出 $19 亿？27 个月递延机制拆解" data-i18n-en="Why Bookings Exceed GAAP Revenue by $1.9B: The 27-Month Deferral Engine">为何 Bookings 比 GAAP 营收多出 $19 亿？27 个月递延机制拆解</h3>
-            <p style="font-size:0.84rem;color:var(--ink-2);line-height:1.65;margin-bottom:10px;" data-i18n-zh="当玩家花 $10 购买耐用品虚拟道具（占平台收入 ~90%），Roblox 当天收到现金并计入 Bookings，但 GAAP 要求按付费用户平均生命周期（27 个月）分期确认为营收；而 DevEx 与研发/安全费用几乎全额当期费用化，造成“增速越快、GAAP 账面越亏、现金流却越爆棚”的反直觉奇观。" data-i18n-en="When a player spends $10 on durable virtual items (~90% of platform revenue), Roblox collects cash immediately in Bookings, yet GAAP amortizes revenue over 27 months while expensing DevEx, R&amp;D, and safety upfront—creating the paradox where faster growth deepens GAAP losses even as cash flow surges.">当玩家花 $10 购买耐用品虚拟道具（占平台收入 ~90%），Roblox 当天收到现金并计入 Bookings，但 GAAP 要求按付费用户平均生命周期（27 个月）分期确认为营收；而 DevEx 与研发/安全费用几乎全额当期费用化，造成“增速越快、GAAP 账面越亏、现金流却越爆棚”的反直觉奇观。</p>
-            <div class="panel-inset" style="font-family:var(--font-mono); font-size:0.76rem;">
-              FY2025: Bookings $6,788M − GAAP Rev $4,891M = +$1,934M Deferred Rev Change → OCF $1,796M vs GAAP Net Loss -$1,072M
+            <div class="eyebrow"><span class="badge-tint">CASE 01</span><span>ACCOUNTING ENGINE</span></div>
+            <h3 style="margin:0 0 8px; font-size:1.02rem; color:var(--ink-1);" data-i18n-zh="为何 Bookings 比 GAAP 营收多出 $19 亿？27 个月递延机制拆解" data-i18n-en="Why Bookings Exceed GAAP Revenue by $1.9B: 27-Month Deferral">为何 Bookings 比 GAAP 营收多出 $19 亿？27 个月递延机制拆解</h3>
+            <p style="margin:0 0 12px; font-size:0.82rem; color:var(--ink-2); line-height:1.68;" data-i18n-zh="用户购买耐用品虚拟道具（占平台收入 ~90%）即刻产生现金流入计入 Bookings，但 GAAP 准则要求按 27 个月付费生命周期分摊确认收入，而 DevEx、研发与安全投入全额当期费用化——导致增速越快、GAAP 账面越亏、自由现金流却越爆棚。" data-i18n-en="Durable virtual items (~90% of platform revenue) collect upfront cash in Bookings yet amortize over 27 months under GAAP while DevEx, R&amp;D, and safety are expensed immediately—so faster growth deepens GAAP losses while boosting cash flow.">
+              用户购买耐用品虚拟道具（占平台收入 ~90%）即刻产生现金流入计入 Bookings，但 GAAP 准则要求按 27 个月付费生命周期分摊确认收入，而 DevEx、研发与安全投入全额当期费用化——导致增速越快、GAAP 账面越亏、自由现金流却越爆棚。
+            </p>
+            <div class="panel-inset" style="font-family:var(--font-sans); font-variant-numeric:tabular-nums; font-size:0.78rem;">
+              FY2025: Bookings <strong>$6,788M</strong> − GAAP Rev <strong>$4,891M</strong> → Deferred Rev +$1,934M → OCF <strong style="color:var(--green);">$1,796M</strong>
             </div>
           </div>
           <div class="panel">
-            <div class="strip-kicker" data-i18n-zh="深度案例 02 · 所有者盈余" data-i18n-en="CASE STUDY 02 · OWNER EARNINGS">深度案例 02 · 所有者盈余</div>
-            <h3 class="chart-title" style="margin:4px 0 8px;" data-i18n-zh="$13.5 亿 FCF 减去 $11.3 亿 SBC：巴菲特眼中的真实盈利" data-i18n-en="$1.35B FCF Minus $1.13B SBC: Buffett’s True Owner Earnings"> $13.5 亿 FCF 减去 $11.3 亿 SBC：巴菲特眼中的真实盈利</h3>
-            <p style="font-size:0.84rem;color:var(--ink-2);line-height:1.65;margin-bottom:10px;" data-i18n-zh="华尔街常以 Non-GAAP FCF 为 Roblox 估值，但巴菲特明确指出股权激励（SBC）是真实成本。FY2025 Roblox FCF 达 $13.53 亿，扣除 $11.29 亿 SBC 后真实自由现金流仅 $2.24 亿；但令人振奋的是 9M FY26 扣除 SBC 后的净现金流已扩大至 $3.99 亿（FCF $1,254M − SBC $855M），叠加 $30 亿回购，正跨过真正的所有者盈余拐点。" data-i18n-en="Wall Street values Roblox on Non-GAAP FCF, but Buffett insists SBC is a real expense. In FY25, FCF ($1,353M) minus SBC ($1,129M) yielded just $224M in true owner earnings; notably, in 9M FY26 that post-SBC spread widened to +$399M ($1,254M − $855M), marking a genuine inflection alongside the $3B buyback.">华尔街常以 Non-GAAP FCF 为 Roblox 估值，但巴菲特明确指出股权激励（SBC）是真实成本。FY2025 Roblox FCF 达 $13.53 亿，扣除 $11.29 亿 SBC 后真实自由现金流仅 $2.24 亿；但令人振奋的是 9M FY26 扣除 SBC 后的净现金流已扩大至 $3.99 亿（FCF $1,254M − SBC $855M），叠加 $30 亿回购，正跨过真正的所有者盈余拐点。</p>
-            <div class="panel-inset" style="font-family:var(--font-mono); font-size:0.76rem;">
-              Post-SBC FCF: FY23 -$744M → FY24 -$375M → FY25 +$224M → 9M FY26 +$399M (Inflection Confirmed)
+            <div class="eyebrow"><span class="badge-tint">CASE 02</span><span>OWNER EARNINGS</span></div>
+            <h3 style="margin:0 0 8px; font-size:1.02rem; color:var(--ink-1);" data-i18n-zh="$13.5 亿 FCF 减去 $11.3 亿 SBC：巴菲特眼中的真实盈利拐点" data-i18n-en="$1.35B FCF Minus $1.13B SBC: Buffett’s True Owner Earnings">$13.5 亿 FCF 减去 $11.3 亿 SBC：巴菲特眼中的真实盈利拐点</h3>
+            <p style="margin:0 0 12px; font-size:0.82rem; color:var(--ink-2); line-height:1.68;" data-i18n-zh="巴菲特坚持股权激励（SBC）是真实成本。FY25 Roblox FCF 扣除 $11.29 亿 SBC 后真实所有者盈余仅 $2.24 亿；但 9M FY26 这一正差额已扩大至 +$3.99 亿（FCF $1,254M − SBC $855M），配合 $30 亿回购授权，公司正跨过真实自由现金流拐点。" data-i18n-en="Buffett treats SBC as a real expense. In FY25, FCF ($1,353M) minus SBC ($1,129M) left $224M in true owner earnings; in 9M FY26 that spread expanded to +$399M ($1,254M − $855M) alongside the $3B buyback program.">
+              巴菲特坚持股权激励（SBC）是真实成本。FY25 Roblox FCF 扣除 $11.29 亿 SBC 后真实所有者盈余仅 $2.24 亿；但 9M FY26 这一正差额已扩大至 +$3.99 亿（FCF $1,254M − SBC $855M），配合 $30 亿回购授权，公司正跨过真实自由现金流拐点。
+            </p>
+            <div class="panel-inset" style="font-family:var(--font-sans); font-variant-numeric:tabular-nums; font-size:0.78rem;">
+              Post-SBC FCF: FY23 <strong>-$744M</strong> → FY24 <strong>-$375M</strong> → FY25 <strong style="color:var(--green);">+$224M</strong> → 9M26 <strong style="color:var(--green);">+$399M</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CH 04: BUFFETT 24-POINT AUDIT & SEC EDGAR ==================== -->
+    <!-- ==================== CH 04: BUFFETT 24-POINT CHECKLIST & SEC EDGAR ==================== -->
     <section class="chapter" id="ch-04" data-chapter="4">
       <div class="chapter-inner">
         <div class="chapter-head">
-          <div class="chapter-kicker" data-i18n-zh="CHAPTER 04 · 沃伦·巴菲特 24 项商业质量终审与 SEC 原始档案" data-i18n-en="CHAPTER 04 · WARREN BUFFETT 24-POINT AUDIT &amp; SEC EDGAR INDEX">CHAPTER 04 · 沃伦·巴菲特 24 项商业质量终审与 SEC 原始档案</div>
-          <h2 class="chapter-h2" data-i18n-zh="24 项护城河与所有者盈余核查清单（可交互勾选）" data-i18n-en="Interactive 24-Point Moat &amp; Owner Earnings Audit">24 项护城河与所有者盈余核查清单（可交互勾选）</h2>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <div>
+            <div class="ch-kicker" data-i18n-zh="CHAPTER 04 · VALUE AUDIT &amp; PRIMARY FILINGS" data-i18n-en="CHAPTER 04 · VALUE AUDIT &amp; PRIMARY FILINGS">CHAPTER 04 · VALUE AUDIT &amp; PRIMARY FILINGS</div>
+            <h2 class="ch-title" data-i18n-zh="沃伦·巴菲特 24 条投资核查清单与 SEC EDGAR 索引" data-i18n-en="Warren Buffett 24-Point Audit &amp; SEC EDGAR Index">沃伦·巴菲特 24 条投资核查清单与 SEC EDGAR 索引</h2>
+            <div class="ch-sub" data-i18n-zh="逐条交互核验护城河、所有者盈余与治理风险，直链 SEC 10-K / 10-Q / 8-K 与官方数据表原件" data-i18n-en="Interactive 24-point audit of moat, owner earnings, and governance with direct SEC EDGAR filing links">逐条交互核验护城河、所有者盈余与治理风险，直链 SEC 10-K / 10-Q / 8-K 与官方数据表原件</div>
+          </div>
+          <div class="chip-row">
             <button class="btn" id="btnCheckReset" type="button" data-i18n-zh="Roblox 预置 (15/24)" data-i18n-en="Roblox Preset (15/24)">Roblox 预置 (15/24)</button>
             <button class="btn" id="btnCheckAll" type="button" data-i18n-zh="全部勾选" data-i18n-en="Check All">全部勾选</button>
             <button class="btn btn--ghost" id="btnCheckClear" type="button" data-i18n-zh="清空" data-i18n-en="Clear">清空</button>
@@ -4945,38 +4982,47 @@
         </div>
 
         <div class="panel" style="margin-bottom:18px;">
-          <div class="check-head">
+          <div class="wb-banner">
+            <div data-i18n-zh="<strong>RBLX 巴菲特清单评估：</strong>顶级 UGC 网络护城河与 $70.4B 递延浮存金，但因 GAAP 亏损、高额 SBC 稀释、双层投票权与青少年安全诉讼触发 4 项红旗。" data-i18n-en="<strong>RBLX Buffett Audit:</strong> Elite UGC moat and $7.04B deferred float, balanced by 4 red flags: GAAP losses, SBC dilution, dual-class voting control, and youth safety litigation."><strong>RBLX 巴菲特清单评估：</strong>顶级 UGC 网络护城河与 $70.4B 递延浮存金，但因 GAAP 亏损、高额 SBC 稀释、双层投票权与青少年安全诉讼触发 4 项红旗。</div>
             <span class="badge-tint" id="wbVerdictChip">15 / 24 已通过 · 4 项红旗警示</span>
-            <div style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--ink-1);" id="checkScore">15 / 24 (62.5%)</div>
           </div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:62.5%;"></div></div>
-          <div class="chip-row" id="wbBandFilters" role="group" aria-label="检查清单分组筛选" style="margin-top:12px;margin-bottom:14px;">
-            <button class="chip is-active" data-band="all" type="button" data-i18n-zh="全部 24 项" data-i18n-en="All 24">全部 24 项</button>
-            <button class="chip" data-band="moat" type="button" data-i18n-zh="护城河 (6)" data-i18n-en="Moat (6)">护城河 (6)</button>
-            <button class="chip" data-band="profit" type="button" data-i18n-zh="盈利现金流 (6)" data-i18n-en="Cash Flow (6)">盈利现金流 (6)</button>
-            <button class="chip" data-band="capital" type="button" data-i18n-zh="资本治理 (6)" data-i18n-en="Governance (6)">资本治理 (6)</button>
-            <button class="chip" data-band="risk" type="button" data-i18n-zh="风险估值 (6)" data-i18n-en="Risk Floor (6)">风险估值 (6)</button>
-            <button class="chip" data-band="flagged" type="button" data-i18n-zh="仅看红旗" data-i18n-en="Red Flags">仅看红旗</button>
+          <div class="check-progress">
+            <div style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--ink-1);" id="checkScore">15 / 24 (62.5%)</div>
+            <div class="check-track"><div class="check-fill" id="checkFill" style="width:62.5%;"></div></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div class="chip-row" id="wbBandFilters" role="group" aria-label="检查清单分组筛选">
+              <button class="chip-btn" data-band="all" aria-pressed="false" type="button" data-i18n-zh="全部 24 条" data-i18n-en="All 24">全部 24 条</button>
+              <button class="chip-btn" data-band="unchecked" aria-pressed="true" type="button" data-i18n-zh="未勾选 (9)" data-i18n-en="Unchecked (9)">未勾选 (9)</button>
+              <button class="chip-btn" data-band="moat" aria-pressed="false" type="button" data-i18n-zh="护城河 (1–6)" data-i18n-en="Moat (1–6)">护城河 (1–6)</button>
+              <button class="chip-btn" data-band="profit" aria-pressed="false" type="button" data-i18n-zh="盈利现金流 (7–12)" data-i18n-en="Cash Flow (7–12)">盈利现金流 (7–12)</button>
+              <button class="chip-btn" data-band="capital" aria-pressed="false" type="button" data-i18n-zh="资本治理 (13–18)" data-i18n-en="Governance (13–18)">资本治理 (13–18)</button>
+              <button class="chip-btn" data-band="risk" aria-pressed="false" type="button" data-i18n-zh="风险估值 (19–24)" data-i18n-en="Risk Floor (19–24)">风险估值 (19–24)</button>
+              <button class="chip-btn" data-band="flagged" aria-pressed="false" type="button" data-i18n-zh="红旗警示" data-i18n-en="Red Flags">红旗警示</button>
+            </div>
+            <div style="font-size:0.72rem; color:var(--ink-3);" data-i18n-zh="点击左侧勾选通过 · ⚑ 标记红旗 · 点击正文展开 Roblox 实证说明" data-i18n-en="Click left box to pass · ⚑ Flag · Click text to expand Roblox notes">点击左侧勾选通过 · ⚑ 标记红旗 · 点击正文展开 Roblox 实证说明</div>
           </div>
           <div id="checkList"></div>
         </div>
 
-        <div style="margin-bottom:12px;">
+        <div class="sec-toggle-bar">
           <button class="btn sec-toggle-btn" id="btnToggleSec" type="button" aria-expanded="false" aria-controls="secCollapsible">
-            <span data-i18n-zh="SEC EDGAR 会计口径说明与原始申报文件索引（CIK: 0001315098）" data-i18n-en="SEC EDGAR Accounting Basis &amp; Primary Filings Index (CIK: 0001315098)">SEC EDGAR 会计口径说明与原始申报文件索引（CIK: 0001315098）</span>
+            <span data-i18n-zh="SEC EDGAR 会计口径与 8 份官方原件索引（CIK: 0001315098）" data-i18n-en="SEC EDGAR Accounting Basis &amp; 8 Primary Filings (CIK: 0001315098)">SEC EDGAR 会计口径与 8 份官方原件索引（CIK: 0001315098）</span>
             <span class="sec-toggle-meta" id="secToggleLabel">打开索引 ▾</span>
           </button>
         </div>
 
         <div class="sec-collapsible is-collapsed" id="secCollapsible" hidden>
           <div class="panel" style="margin-bottom:14px;">
-            <p style="font-size:0.83rem;color:var(--ink-2);line-height:1.65;" data-i18n-zh="会计口径声明：本专论所有历史年度（FY2020–FY2025）与季度（Q1 FY24–Q3 FY26）财务数据均严格采自 Roblox Corporation 向美国证监会（SEC）提交的 Form 10-K、Form 10-Q、Form 8-K 及官方 Q3 2026 Investor Data Sheet（自然年财年，12 月 31 日止）。Non-GAAP 指标（Bookings、Adjusted EBITDA、Free Cash Flow）按公司官方调节口径列示；自 Q2 FY24 起耐用品付费用户估计生命周期由 28 个月调整为 27 个月。对标同行数据采自 EA FY26 8-K、AppLovin FY25 10-K 及 Unity FY25 10-K。" data-i18n-en="Accounting Basis: All FY2020–FY2025 annual and Q1 FY24–Q3 FY26 quarterly figures are sourced verbatim from Roblox Corporation’s SEC Forms 10-K, 10-Q, 8-K, and official Q3 2026 Investor Data Sheet (calendar fiscal year ending Dec 31). Non-GAAP metrics (Bookings, Adjusted EBITDA, FCF) follow official reconciliations; estimated paying-user life changed from 28 to 27 months in Q2 FY24. Peer benchmarks are sourced from EA FY26 8-K, AppLovin FY25 10-K, and Unity FY25 10-K.">会计口径声明：本专论所有历史年度（FY2020–FY2025）与季度（Q1 FY24–Q3 FY26）财务数据均严格采自 Roblox Corporation 向美国证监会（SEC）提交的 Form 10-K、Form 10-Q、Form 8-K 及官方 Q3 2026 Investor Data Sheet（自然年财年，12 月 31 日止）。Non-GAAP 指标（Bookings、Adjusted EBITDA、Free Cash Flow）按公司官方调节口径列示；自 Q2 FY24 起耐用品付费用户估计生命周期由 28 个月调整为 27 个月。对标同行数据采自 EA FY26 8-K、AppLovin FY25 10-K 及 Unity FY25 10-K。</p>
+            <div style="font-size:0.82rem; color:var(--ink-2); line-height:1.68;" data-i18n-zh="<strong style='color:var(--ink-1);'>SEC EDGAR 会计口径：</strong>全部 FY2020–FY2025 年度及 Q1 FY24–Q3 FY26 季度数据提取自 Roblox Corporation（CIK 0001315098）Form 10-K、Form 10-Q、Form 8-K 与官方 Q3 2026 Investor Data Sheet；对标同行数据提取自 EA FY26 8-K、AppLovin FY25 10-K 与 Unity FY25 10-K。" data-i18n-en="<strong style='color:var(--ink-1);'>SEC EDGAR Basis:</strong> All FY2020–FY2025 annual and Q1 FY24–Q3 FY26 quarterly figures are sourced verbatim from Roblox Corporation (CIK 0001315098) Forms 10-K, 10-Q, 8-K, and Q3 2026 Investor Data Sheet; peer data from EA FY26 8-K, AppLovin FY25 10-K, and Unity FY25 10-K.">
+              <strong style="color:var(--ink-1);">SEC EDGAR 会计口径：</strong>全部 FY2020–FY2025 年度及 Q1 FY24–Q3 FY26 季度数据提取自 Roblox Corporation（CIK 0001315098）Form 10-K、Form 10-Q、Form 8-K 与官方 Q3 2026 Investor Data Sheet；对标同行数据提取自 EA FY26 8-K、AppLovin FY25 10-K 与 Unity FY25 10-K。
+            </div>
           </div>
           <div class="sec-grid" id="secGrid"></div>
         </div>
 
         <footer class="site-footer">
-          <div style="font-size:0.8rem;color:var(--ink-2);" data-i18n-zh="Roblox Corporation (NYSE: RBLX) · 独立可导出 2.5D 财务专论 · 仅供投研参考，不构成投资建议" data-i18n-en="Roblox Corporation (NYSE: RBLX) · Standalone Exportable 2.5D Monograph · Research only, not investment advice">Roblox Corporation (NYSE: RBLX) · 独立可导出 2.5D 财务专论 · 仅供投研参考，不构成投资建议</div>
+          <div>RBLX 7Y Financial Monograph · SEC EDGAR (CIK 0001315098)</div>
           <div><button class="btn btn--ghost" id="btnExportHtml" type="button" data-i18n-zh="下载完整独立 HTML" data-i18n-en="Download Standalone HTML">下载完整独立 HTML</button></div>
         </footer>
       </div>
@@ -4991,16 +5037,20 @@
   <aside class="sankey-drawer" id="sankeyDrawer" data-tone="profit" role="dialog" aria-modal="true" aria-labelledby="sdTitle" aria-hidden="true">
     <button class="sd-grabber-wrap" id="sdGrabber" type="button" aria-label="切换抽屉高度或关闭"><span class="sd-grabber" aria-hidden="true"></span></button>
     <div class="sd-head">
-      <div>
-        <div class="sd-meta">
-          <span class="sd-tag" data-i18n-zh="桑基节点深度对比" data-i18n-en="SANKEY DEEP COMPARISON">桑基节点深度对比</span>
+      <div class="sd-head-main">
+        <div class="sd-kicker">
+          <span class="sd-tag" data-i18n-zh="流向深度对比" data-i18n-en="FLOW DEEP COMPARISON">流向深度对比</span>
           <span class="sd-period-tag" id="sdPeriodTag">FY2025</span>
         </div>
         <h3 class="sd-title" id="sdTitle">自由现金流 (FCF)</h3>
       </div>
-      <button class="sd-close" id="sdClose" type="button" aria-label="关闭对比面板">✕</button>
+      <div class="sd-head-actions">
+        <button class="sd-close" id="sdClose" type="button" aria-label="关闭对比面板">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="sd-pills" id="sdPills" role="tablist" aria-label="切换对比指标"></div>
+    <div class="sd-pills-wrap"><div class="sd-pills" id="sdPills" role="tablist" aria-label="切换对比指标"></div></div>
     <div class="sd-body" id="sdBody"></div>
   </aside>
 
@@ -5009,16 +5059,20 @@
   <aside class="sankey-drawer" id="entityDrawer" data-tone="revenue" role="dialog" aria-modal="true" aria-labelledby="edTitle" aria-hidden="true">
     <button class="sd-grabber-wrap" id="edGrabber" type="button" aria-label="切换抽屉高度或关闭"><span class="sd-grabber" aria-hidden="true"></span></button>
     <div class="sd-head">
-      <div>
-        <div class="sd-meta">
+      <div class="sd-head-main">
+        <div class="sd-kicker">
           <span class="sd-tag" id="edKickerTag">管理层深度分析</span>
           <span class="sd-period-tag" id="edSubTag">2026</span>
         </div>
         <h3 class="sd-title" id="edTitle">David Baszucki</h3>
       </div>
-      <button class="sd-close" id="edClose" type="button" aria-label="关闭分析抽屉">✕</button>
+      <div class="sd-head-actions">
+        <button class="sd-close" id="edClose" type="button" aria-label="关闭分析抽屉">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="sd-pills" id="edPills" role="tablist" aria-label="快速切换分析对象"></div>
+    <div class="sd-pills-wrap"><div class="sd-pills" id="edPills" role="tablist" aria-label="快速切换分析对象"></div></div>
     <div class="sd-body" id="edBody"></div>
   </aside>
 
@@ -5041,7 +5095,6 @@
   const WB_BANDS = DATA.WB_BANDS;
   const CHECKLIST_ITEMS = DATA.CHECKLIST;
 
-  // Enrich records with computed margins
   function enrich(r) {
     r.gm = r.rev - r.cor;
     r.gm_pct = +(r.gm / Math.max(1, r.rev) * 100).toFixed(1);
@@ -5060,21 +5113,6 @@
   const Q_BY_ID = {}; QUARTERS.forEach(q => { Q_BY_ID[q.id] = q; });
   const A_BY_ID = {}; ANNUALS.forEach(a => { A_BY_ID[a.id] = a; });
 
-  const CUMULATIVE = (function () {
-    const sum = k => ANNUALS.reduce((s, a) => s + (a[k] || 0), 0);
-    return enrich({
-      id: 'CUMULATIVE', isCumulative: true, end: '2026-09-30',
-      rev: sum('rev'), bookings: sum('bookings'), cor: sum('cor'),
-      devex: sum('devex'), infra: sum('infra'), rd: sum('rd'), ga: sum('ga'), sm: sum('sm'),
-      op_inc: sum('op_inc'), ni: sum('ni'), ebitda: sum('ebitda'),
-      ocf: sum('ocf'), capex: sum('capex'), fcf: sum('fcf'), sbc: sum('sbc'),
-      dau: 138, hours: +(sum('hours')).toFixed(1), abpdau: 12.29, payers: 30.3,
-      us: sum('us'), eur: sum('eur'), apac: sum('apac'), row: sum('row'), eps: 0,
-      tag_zh: '七年四纪元 · FY2020–9M2026', tag_en: '7Y Four Eras · FY2020–9M2026',
-      hl_zh: '从青少年方块游戏到 1.38 亿日活 UGC 现金流引擎', hl_en: 'From Youth Sandbox to a 138M-DAU UGC Cash Engine'
-    });
-  })();
-
   let currentLang = 'zh';
   const STORAGE_LANG = 'rblx_report_lang_v1';
   const STORAGE_WB = 'rblx_buffett_24_v1';
@@ -5091,7 +5129,6 @@
     return v >= 1000 ? sign + '$' + (v / 1000).toFixed(2) + 'B' : sign + '$' + Math.round(v) + 'M';
   }
   function fmtM(m) { return (m < 0 ? '-' : '') + '$' + Math.abs(Math.round(m)).toLocaleString() + 'M'; }
-  function fmtPct(v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }
   function calcYoY(cur, prev) {
     if (prev === null || prev === undefined || Math.abs(prev) < 0.001) return null;
     return ((cur - prev) / Math.abs(prev)) * 100;
@@ -5111,26 +5148,25 @@
   const defaultFlagged = CHECKLIST_ITEMS.filter(x => x.flag_default).map(x => x.id);
 
   const state = {
-    mode: 'FY2025', // 'overview', 'FY2020'..'9M2026', 'FY24Q1'..'FY26Q3'
-    ch1Gran: 'annual', // 'annual' | 'quarter'
-    ch1View: 'rev', // 'rev' | 'margin'
+    mode: 'FY2025',
+    ch1Gran: 'annual',
+    ch1View: 'rev',
     subFilter: 'all',
     pillarId: 'p1',
     sim: { principal: 100000, years: 10, cagr: 16, boost: true },
-    wbBand: 'all',
+    wbBand: 'unchecked',
     wbChecked: savedWb && Array.isArray(savedWb.checked) ? savedWb.checked : defaultChecked.slice(),
     wbFlagged: savedWb && Array.isArray(savedWb.flagged) ? savedWb.flagged : defaultFlagged.slice(),
-    wbOpen: {},
+    wbOpen: { 7: true, 10: true, 16: true, 19: true },
   };
 
   function getActiveRecord() {
-    if (state.mode === 'overview') return A_BY_ID['FY2025'];
     return A_BY_ID[state.mode] || Q_BY_ID[state.mode] || A_BY_ID['FY2025'];
   }
   function getPriorRecord(rec) {
     if (!rec) return null;
     if (rec.isAnnual) {
-      if (rec.id === '9M2026') return null; // partial year vs full year not directly YoY
+      if (rec.id === '9M2026') return null;
       const idx = ANNUALS.indexOf(rec);
       return idx > 0 ? ANNUALS[idx - 1] : null;
     }
@@ -5169,39 +5205,29 @@
 
   // ==================== HERO & LEDGER ====================
   function renderHero() {
-    const rec = getActiveRecord();
-    const isCum = state.mode === 'overview';
-    const d = isCum ? CUMULATIVE : rec;
-    document.getElementById('heroEraTag').textContent = isCum
-      ? t(CUMULATIVE.tag_zh, CUMULATIVE.tag_en)
-      : (d.id + ' · ' + (d.isAnnual ? t(d.tag_zh, d.tag_en) : t('单季审计财报', 'Quarterly Audited')));
+    const d = getActiveRecord();
+    document.getElementById('heroEraTag').textContent = d.id + ' · ' + (d.isAnnual ? t(d.tag_zh, d.tag_en) : t('单季审计财报', 'Quarterly Audited'));
     document.getElementById('heroEndDate').textContent = t('截止 ', 'Ended ') + d.end;
-    document.getElementById('heroTitle').textContent = isCum
-      ? t(CUMULATIVE.hl_zh, CUMULATIVE.hl_en)
-      : (d.isAnnual ? t(d.hl_zh, d.hl_en) : (d.id + t('：Bookings ', ': Bookings ') + fmtB(d.bookings) + t(' · FCF ', ' · FCF ') + fmtB(d.fcf)));
-    document.getElementById('heroProse').textContent = isCum
-      ? t('FY2020 至 9M FY2026 七年间，Roblox 累计创造 $271.4 亿 Bookings 与 $208.4 亿 GAAP 营收，自由现金流从 2022 年基建重投低谷强势反转至 FY25 $13.53 亿与 9M26 $12.54 亿；公司手握 ~$50 亿净现金并启动 $30 亿股票回购，但高额 SBC（FY25 $11.29 亿）与青少年安全合规仍是估值折价核心。',
-          'From FY2020 through 9M FY2026, Roblox generated $27.14B in cumulative Bookings and $20.84B in GAAP revenue, flipping FCF from a FY22 CapEx trough to $1.35B in FY25 and $1.25B in 9M26. With ~$5B net cash and a $3B buyback authorization, the central investor debate pits its elite UGC network against $1.13B SBC and youth-safety compliance.')
-      : (d.isAnnual ? t(d.note_zh, d.note_en)
-         : t(d.id + ' 单季实现 GAAP 营收 ' + fmtM(d.rev) + '、Bookings ' + fmtM(d.bookings) + '、DAU ' + d.dau + 'M、互动时长 ' + d.hours + 'B 小时；经营现金流 ' + fmtM(d.ocf) + '，自由现金流 ' + fmtM(d.fcf) + '（利润率 ' + d.fcf_pct + '%），GAAP 净亏损 ' + fmtM(d.ni) + '。',
-             d.id + ' delivered ' + fmtM(d.rev) + ' GAAP revenue, ' + fmtM(d.bookings) + ' Bookings, ' + d.dau + 'M DAUs, and ' + d.hours + 'B hours engaged; OCF reached ' + fmtM(d.ocf) + ' and FCF ' + fmtM(d.fcf) + ' (' + d.fcf_pct + '% margin) against a GAAP net loss of ' + fmtM(d.ni) + '.'));
+    document.getElementById('heroTitle').textContent = d.isAnnual
+      ? t(d.hl_zh, d.hl_en)
+      : (d.id + t('：Bookings ', ': Bookings ') + fmtB(d.bookings) + t(' · FCF ', ' · FCF ') + fmtB(d.fcf));
+    document.getElementById('heroProse').textContent = d.isAnnual
+      ? t(d.note_zh, d.note_en)
+      : t(d.id + ' 单季实现 GAAP 营收 ' + fmtM(d.rev) + '、Bookings ' + fmtM(d.bookings) + '、DAU ' + d.dau + 'M、互动时长 ' + d.hours + 'B 小时；经营现金流 ' + fmtM(d.ocf) + '，自由现金流 ' + fmtM(d.fcf) + '（利润率 ' + d.fcf_pct + '%），GAAP 净亏损 ' + fmtM(d.ni) + '。',
+          d.id + ' delivered ' + fmtM(d.rev) + ' GAAP revenue, ' + fmtM(d.bookings) + ' Bookings, ' + d.dau + 'M DAUs, and ' + d.hours + 'B hours engaged; OCF reached ' + fmtM(d.ocf) + ' and FCF ' + fmtM(d.fcf) + ' (' + d.fcf_pct + '% margin) against a GAAP net loss of ' + fmtM(d.ni) + '.');
 
     document.getElementById('ledgerHeadLeft').textContent = t('审计总账', 'Audited Ledger');
-    document.getElementById('ledgerHeadRight').textContent = isCum ? t('FY20–9M26 累计', 'FY20–9M26 Cum.') : d.id;
+    document.getElementById('ledgerHeadRight').textContent = d.id;
 
+    const prev = getPriorRecord(d);
     const rows = [
-      [t('Bookings (预收现金流口径)', 'Bookings (Non-GAAP)'), fmtB(d.bookings)],
-      [t('GAAP 营业收入', 'GAAP Revenue'), fmtB(d.rev)],
-      [t('创作者分成 (DevEx)', 'Developer Exchange (DevEx)'), fmtB(d.devex) + ' (' + d.devex_pct + '%)'],
-      [t('GAAP 营业利润 / 亏损', 'GAAP Operating Income'), fmtB(d.op_inc) + ' (' + d.opm_pct + '%)'],
-      [t('GAAP 合并净利润 / 亏损', 'GAAP Consolidated Net Loss'), fmtB(d.ni)],
-      [t('经营现金流 (OCF)', 'Operating Cash Flow'), fmtB(d.ocf)],
-      [t('自由现金流 (FCF)', 'Free Cash Flow'), fmtB(d.fcf) + ' (' + d.fcf_pct + '%)'],
-      [t('股权激励费用 (SBC)', 'Stock-Based Comp (SBC)'), fmtB(d.sbc) + ' (' + d.sbc_pct + '%)'],
-      [t('日活跃用户 (DAU) / 时长', 'DAUs / Hours Engaged'), d.dau + 'M / ' + d.hours + 'B'],
+      { focal: true, label: t('Bookings（预收现金流口径）', 'Bookings (Non-GAAP Cash)'), sub: t('DAU ', 'DAUs ') + d.dau + 'M · ' + d.hours + t('B 互动小时', 'B Hours Engaged'), val: fmtB(d.bookings), delta: prev ? badgeHtml(calcYoY(d.bookings, prev.bookings)) : '<span class="sig-pos">+29% CAGR</span>' },
+      { label: t('GAAP 营收 / 创作者 DevEx', 'GAAP Revenue / DevEx'), sub: 'DevEx ' + fmtB(d.devex) + ' (' + d.devex_pct + '%) · ' + t('27 个月递延', '27-Mo Deferred'), val: fmtB(d.rev), delta: prev ? badgeHtml(calcYoY(d.rev, prev.rev)) : '' },
+      { label: t('自由现金流 (FCF) / OCF', 'Free Cash Flow (FCF)'), sub: 'OCF ' + fmtB(d.ocf) + ' · FCF ' + d.fcf_pct + '% · ' + t('递延浮存金 $7.04B', 'Deferred Float $7.04B'), val: fmtB(d.fcf), delta: prev ? badgeHtml(calcYoY(d.fcf, prev.fcf)) : '' },
+      { label: t('股权激励 (SBC) / GAAP 亏损', 'SBC / GAAP Operating Loss'), sub: 'GAAP OpInc ' + fmtB(d.op_inc) + ' · FCF−SBC ' + fmtM(d.fcf - d.sbc), val: fmtB(d.sbc), delta: '<span class="sig-neg">SBC ' + d.sbc_pct + '%</span>' },
     ];
     document.getElementById('ledgerBody').innerHTML = rows.map(r =>
-      '<div class="ledger-row"><span class="ledger-k">' + r[0] + '</span><span class="ledger-v">' + r[1] + '</span></div>'
+      '<div class="ledger-row' + (r.focal ? ' focal' : '') + '"><div><div class="ledger-label">' + r.label + '</div><div class="ledger-sub">' + r.sub + '</div></div><div class="ledger-right"><div class="ledger-val">' + r.val + '</div><div class="ledger-delta">' + r.delta + '</div></div></div>'
     ).join('');
   }
 
@@ -5245,10 +5271,10 @@
 
       let svg = '<div class="chart-scroll-inner"><svg class="ch1-svg-annual" viewBox="0 0 ' + W + ' ' + H + '">';
       svg += '<defs>' +
-        '<linearGradient id="rblxRevF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ea8dc" stop-opacity="0.92"/><stop offset="100%" stop-color="#35669a" stop-opacity="0.72"/></linearGradient>' +
-        '<linearGradient id="rblxRevS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4376a8" stop-opacity="0.88"/><stop offset="100%" stop-color="#224163" stop-opacity="0.78"/></linearGradient>' +
-        '<linearGradient id="rblxDefF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ec49c" stop-opacity="0.95"/><stop offset="100%" stop-color="#3b8f6b" stop-opacity="0.8"/></linearGradient>' +
-        '<linearGradient id="rblxDefS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ca37c" stop-opacity="0.85"/><stop offset="100%" stop-color="#2a684d" stop-opacity="0.78"/></linearGradient>' +
+        '<linearGradient id="rblxRevF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3c96ff" stop-opacity="0.98"/><stop offset="100%" stop-color="#1959c8" stop-opacity="0.88"/></linearGradient>' +
+        '<linearGradient id="rblxRevS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2167d6" stop-opacity="0.95"/><stop offset="100%" stop-color="#0f3478" stop-opacity="0.92"/></linearGradient>' +
+        '<linearGradient id="rblxDefF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#44e59c" stop-opacity="0.98"/><stop offset="100%" stop-color="#1aa065" stop-opacity="0.90"/></linearGradient>' +
+        '<linearGradient id="rblxDefS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22b573" stop-opacity="0.95"/><stop offset="100%" stop-color="#126b43" stop-opacity="0.92"/></linearGradient>' +
         '</defs>';
 
       ticks.forEach(v => {
@@ -5257,42 +5283,53 @@
         svg += '<text x="' + (pad.l - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="rgba(255,255,255,0.48)" font-size="10.5" font-family="var(--font-mono)">$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'B' : v + 'M') + '</text>';
       });
 
+      const splitPts = [];
+      items.forEach((it, i) => {
+        const cx = pad.l + i * step + step / 2;
+        const hRev = (it.rev / maxV) * ch;
+        splitPts.push([cx, baseY - hRev]);
+      });
+      svg += '<path d="' + buildSmoothSpline(splitPts) + '" fill="none" stroke="rgba(231,188,116,0.45)" stroke-width="1.4" stroke-dasharray="4 4"/>';
+
       items.forEach((it, i) => {
         const cx = pad.l + i * step + step / 2;
         const x = cx - bw / 2 - dx3 * 0.35;
         const hTot = (it.bookings / maxV) * ch;
         const hRev = (it.rev / maxV) * ch;
-        const hDef = Math.max(2, hTot - hRev);
+        const hDef = Math.max(3, hTot - hRev);
         const yDef = baseY - hTot;
         const yRev = yDef + hDef;
         const isSel = it.id === activeId;
-        const op = isSel ? 1 : 0.62;
+        const op = isSel ? 1 : 0.88;
+        const defPct = Math.max(0, Math.round((it.bookings - it.rev) / Math.max(1, it.bookings) * 100));
 
         svg += '<g class="iso-bar-grp" data-id="' + it.id + '" style="cursor:pointer;opacity:' + op + ';transition:opacity .2s;">';
         if (isSel) {
-          svg += '<rect x="' + (x - 8).toFixed(1) + '" y="' + pad.t + '" width="' + (bw + dx3 + 16).toFixed(1) + '" height="' + ch + '" rx="8" fill="rgba(110,168,220,0.08)" stroke="rgba(110,168,220,0.28)" stroke-width="1"/>';
+          svg += '<rect x="' + (x - 8).toFixed(1) + '" y="' + (pad.t - 6) + '" width="' + (bw + dx3 + 16).toFixed(1) + '" height="' + (ch + 6) + '" rx="10" fill="rgba(60,150,255,0.08)" stroke="rgba(231,188,116,0.36)" stroke-width="1"/>';
         }
-        // Bottom GAAP Revenue prism
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + yRev.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hRev.toFixed(1) + '" fill="url(#rblxRevF)" stroke="rgba(255,255,255,0.16)" stroke-width="0.6"/>';
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + yRev.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hRev.toFixed(1) + '" fill="url(#rblxRevF)" stroke="rgba(255,255,255,0.14)" stroke-width="0.6"/>';
         svg += '<polygon points="' + (x + bw).toFixed(1) + ',' + yRev.toFixed(1) + ' ' + (x + bw + dx3).toFixed(1) + ',' + (yRev - dy3).toFixed(1) + ' ' + (x + bw + dx3).toFixed(1) + ',' + (baseY - dy3).toFixed(1) + ' ' + (x + bw).toFixed(1) + ',' + baseY.toFixed(1) + '" fill="url(#rblxRevS)"/>';
-        // Top Deferred Spread prism (Bookings - Rev)
         svg += '<rect x="' + x.toFixed(1) + '" y="' + yDef.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hDef.toFixed(1) + '" fill="url(#rblxDefF)" stroke="rgba(255,255,255,0.22)" stroke-width="0.6"/>';
         svg += '<polygon points="' + (x + bw).toFixed(1) + ',' + yDef.toFixed(1) + ' ' + (x + bw + dx3).toFixed(1) + ',' + (yDef - dy3).toFixed(1) + ' ' + (x + bw + dx3).toFixed(1) + ',' + (yRev - dy3).toFixed(1) + ' ' + (x + bw).toFixed(1) + ',' + yRev.toFixed(1) + '" fill="url(#rblxDefS)"/>';
-        svg += '<polygon points="' + x.toFixed(1) + ',' + yDef.toFixed(1) + ' ' + (x + dx3).toFixed(1) + ',' + (yDef - dy3).toFixed(1) + ' ' + (x + bw + dx3).toFixed(1) + ',' + (yDef - dy3).toFixed(1) + ' ' + (x + bw).toFixed(1) + ',' + yDef.toFixed(1) + '" fill="rgba(162,232,198,0.92)"/>';
+        svg += '<polygon points="' + x.toFixed(1) + ',' + yDef.toFixed(1) + ' ' + (x + dx3).toFixed(1) + ',' + (yDef - dy3).toFixed(1) + ' ' + (x + bw + dx3).toFixed(1) + ',' + (yDef - dy3).toFixed(1) + ' ' + (x + bw).toFixed(1) + ',' + yDef.toFixed(1) + '" fill="rgba(128,248,195,0.95)"/>';
 
         const lblX = x + bw / 2 + dx3 * 0.4;
-        svg += '<text x="' + lblX.toFixed(1) + '" y="' + (yDef - dy3 - 8).toFixed(1) + '" text-anchor="middle" fill="' + (isSel ? '#fff' : 'rgba(255,255,255,0.78)') + '" font-size="' + (isAnnual ? '11' : '9.8') + '" font-weight="700" font-family="var(--font-mono)">' + fmtB(it.bookings) + '</text>';
-        svg += '<text x="' + (cx).toFixed(1) + '" y="' + (baseY + 20).toFixed(1) + '" text-anchor="middle" fill="' + (isSel ? '#8ec5fc' : 'rgba(255,255,255,0.62)') + '" font-size="' + (isAnnual ? '11.2' : '10') + '" font-weight="' + (isSel ? '700' : '500') + '" font-family="var(--font-mono)">' + it.id + '</text>';
-        svg += '<text x="' + (cx).toFixed(1) + '" y="' + (baseY + 34).toFixed(1) + '" text-anchor="middle" fill="rgba(255,255,255,0.42)" font-size="9" font-family="var(--font-mono)">' + it.dau + 'M DAU</text>';
+        svg += '<text x="' + lblX.toFixed(1) + '" y="' + (yDef - dy3 - 17).toFixed(1) + '" text-anchor="middle" fill="#e7bc74" font-size="' + (isAnnual ? '11.5' : '10') + '" font-weight="700" font-family="var(--font-mono)">' + fmtB(it.bookings) + '</text>';
+        svg += '<text x="' + lblX.toFixed(1) + '" y="' + (yDef - dy3 - 5).toFixed(1) + '" text-anchor="middle" fill="#42db91" font-size="' + (isAnnual ? '9.2' : '8.4') + '" font-weight="600" font-family="var(--font-sans)">' + defPct + '% ' + t('递延', 'Def') + '</text>';
+        svg += '<text x="' + (cx).toFixed(1) + '" y="' + (baseY + 20).toFixed(1) + '" text-anchor="middle" fill="' + (isSel ? '#ffffff' : 'rgba(255,255,255,0.72)') + '" font-size="' + (isAnnual ? '11.2' : '10') + '" font-weight="' + (isSel ? '700' : '500') + '" font-family="var(--font-mono)">' + it.id + '</text>';
+        svg += '<text x="' + (cx).toFixed(1) + '" y="' + (baseY + 34).toFixed(1) + '" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="9" font-family="var(--font-mono)">' + it.dau + 'M DAU</text>';
         svg += '</g>';
       });
 
-      // Legend
-      svg += '<g transform="translate(' + (pad.l + 8) + ', 14)">' +
-        '<rect width="10" height="10" rx="2" fill="#6ea8dc"/><text x="15" y="9" fill="rgba(255,255,255,0.75)" font-size="10.5">' + t('GAAP 营业收入', 'GAAP Revenue') + '</text>' +
-        '<rect x="128" width="10" height="10" rx="2" fill="#6ec49c"/><text x="143" y="9" fill="rgba(255,255,255,0.75)" font-size="10.5">' + t('递延收入增量（总高 = Bookings）', 'Deferred Spread (Total = Bookings)') + '</text>' +
-        '</g>';
-      svg += '</svg></div>';
+      svg += '</svg></div>' +
+        '<div class="ch1-legend-bar">' +
+        '<div class="ch1-legend-items">' +
+        '<span class="ch1-legend-pill"><span class="ch1-legend-dot" style="background:#3c96ff;"></span>' + t('GAAP 营业收入', 'GAAP Revenue') + '</span>' +
+        '<span class="ch1-legend-pill"><span class="ch1-legend-dot" style="background:#42db91;"></span>' + t('递延收入增量（总高 = Bookings）', 'Deferred Spread (Total = Bookings)') + '</span>' +
+        '<span class="ch1-legend-pill"><span style="color:#e7bc74;font-weight:700;">—</span>' + t('GAAP 确认分界线', 'GAAP Recognition Boundary') + '</span>' +
+        '</div>' +
+        '<span class="ch1-summary-pill">' + t('Bookings $1.88B → $6.79B (3.61×) · FCF 27.7%', 'Bookings $1.88B → $6.79B (3.61×) · FCF 27.7%') + '</span>' +
+        '</div>';
       el.innerHTML = svg;
 
       el.querySelectorAll('.iso-bar-grp').forEach(g => {
@@ -5309,7 +5346,6 @@
         g.addEventListener('click', () => setMode(id));
       });
     } else {
-      // Margin & Cash Flow Curves
       titleEl.textContent = isAnnual
         ? t('FY2020 – 9M FY2026 自由现金流率、DevEx 占比与 GAAP 营业利润率曲线',
             'FY2020 – 9M FY2026 FCF Margin, DevEx % of Rev & GAAP Operating Margin')
@@ -5352,7 +5388,7 @@
           svg += '<text x="' + x.toFixed(1) + '" y="' + (fcfPts[i][1] - 10).toFixed(1) + '" text-anchor="middle" fill="#8ce0b7" font-size="10" font-weight="700" font-family="var(--font-mono)">' + it.fcf_pct + '%</text>';
           svg += '<text x="' + x.toFixed(1) + '" y="' + (opmPts[i][1] + 15).toFixed(1) + '" text-anchor="middle" fill="#eba09c" font-size="10" font-weight="700" font-family="var(--font-mono)">' + it.opm_pct + '%</text>';
         }
-        svg += '<text x="' + x.toFixed(1) + '" y="' + (baseY + 20).toFixed(1) + '" text-anchor="middle" fill="' + (isSel ? '#8ec5fc' : 'rgba(255,255,255,0.62)') + '" font-size="10.5" font-family="var(--font-mono)">' + it.id + '</text>';
+        svg += '<text x="' + x.toFixed(1) + '" y="' + (baseY + 20).toFixed(1) + '" text-anchor="middle" fill="' + (isSel ? '#8ec5fc' : 'rgba(255,255,255,0.65)') + '" font-size="10.5" font-family="var(--font-mono)">' + it.id + '</text>';
         svg += '</g>';
       });
 
@@ -5384,70 +5420,62 @@
   function renderBreakdowns() {
     const d = getActiveRecord();
     const prev = getPriorRecord(d);
-    const lbl = d.id + (prev ? t(' · 同比 YoY', ' · YoY') : t(' · 当期明细', ' · Snapshot'));
+    const lbl = d.id + (prev ? ' YoY' : '');
 
-    // 1. GAAP P&L
     document.getElementById('bdPnl').innerHTML =
-      '<div class="bd-head"><span class="bd-title">' + t('GAAP 损益结构', 'GAAP Income Statement') + '</span><span class="bd-tag">' + lbl + '</span></div>' +
-      '<div class="bd-rows">' +
+      '<h3 class="bd-title">' + t('GAAP 损益结构', 'GAAP P&L') + ' <span>' + lbl + '</span></h3>' +
       [
-        [t('GAAP 营业收入', 'GAAP Revenue'), fmtM(d.rev), prev ? badgeHtml(calcYoY(d.rev, prev.rev)) : ''],
-        [t('收入成本 (COR / 渠道抽成)', 'Cost of Revenue'), fmtM(d.cor) + ' (' + ((d.cor / d.rev) * 100).toFixed(1) + '%)', prev ? badgeHtml(calcYoY(d.cor, prev.cor), true) : ''],
-        [t('创作者分成 (DevEx)', 'Developer Exchange Fees'), fmtM(d.devex) + ' (' + d.devex_pct + '%)', prev ? badgeHtml(calcYoY(d.devex, prev.devex), true) : ''],
-        [t('基建与信任安全 (Infra & T&S)', 'Infra & Trust & Safety'), fmtM(d.infra) + ' (' + ((d.infra / d.rev) * 100).toFixed(1) + '%)', prev ? badgeHtml(calcYoY(d.infra, prev.infra), true) : ''],
-        [t('研发费用 (R&D)', 'Research & Development'), fmtM(d.rd) + ' (' + ((d.rd / d.rev) * 100).toFixed(1) + '%)', prev ? badgeHtml(calcYoY(d.rd, prev.rd), true) : ''],
-        [t('管理与销售 (G&A + S&M)', 'G&A + Sales & Marketing'), fmtM(d.ga + d.sm), prev ? badgeHtml(calcYoY(d.ga + d.sm, prev.ga + prev.sm), true) : ''],
-        [t('GAAP 营业亏损 / 净亏损', 'GAAP Op / Net Loss'), fmtM(d.op_inc) + ' / ' + fmtM(d.ni), ''],
-      ].map(r => '<div class="bd-row"><span>' + r[0] + '</span><span class="bd-val">' + r[1] + ' ' + r[2] + '</span></div>').join('') + '</div>';
+        [t('GAAP 营收', 'GAAP Rev'), '<span class="kv-v accent">' + fmtM(d.rev) + '</span>', prev ? badgeHtml(calcYoY(d.rev, prev.rev)) : ''],
+        [t('渠道成本 COR', 'Cost of Rev'), '<span class="kv-v">' + fmtM(d.cor) + '</span>', prev ? badgeHtml(calcYoY(d.cor, prev.cor), true) : ''],
+        [t('创作者 DevEx', 'DevEx'), '<span class="kv-v">' + fmtM(d.devex) + '</span>', prev ? badgeHtml(calcYoY(d.devex, prev.devex), true) : ''],
+        [t('基建安全 Infra', 'Infra & T&S'), '<span class="kv-v">' + fmtM(d.infra) + '</span>', prev ? badgeHtml(calcYoY(d.infra, prev.infra), true) : ''],
+        [t('研发 R&D', 'R&D'), '<span class="kv-v">' + fmtM(d.rd) + '</span>', prev ? badgeHtml(calcYoY(d.rd, prev.rd), true) : ''],
+        [t('管理+销售', 'G&A + S&M'), '<span class="kv-v">' + fmtM(d.ga + d.sm) + '</span>', ''],
+        [t('GAAP 营业亏损', 'Op Loss'), '<span class="kv-v" style="color:var(--red);">' + fmtM(d.op_inc) + '</span>', ''],
+      ].map(r => '<div class="kv-row"><span class="kv-k">' + r[0] + '</span><span class="kv-v-wrap">' + r[1] + r[2] + '</span></div>').join('');
 
-    // 2. Platform & Engagement Metrics
     document.getElementById('bdProducts').innerHTML =
-      '<div class="bd-head"><span class="bd-title">' + t('平台活跃与商业化指标', 'Platform Engagement & Monetization') + '</span><span class="bd-tag">' + lbl + '</span></div>' +
-      '<div class="bd-rows">' +
+      '<h3 class="bd-title">' + t('平台活跃与变现', 'Platform KPIs') + ' <span>' + lbl + '</span></h3>' +
       [
-        [t('Bookings (预收总额)', 'Total Bookings'), fmtM(d.bookings), prev ? badgeHtml(calcYoY(d.bookings, prev.bookings)) : ''],
-        [t('日活跃用户 (Average DAUs)', 'Average DAUs'), d.dau + 'M', prev ? badgeHtml(calcYoY(d.dau, prev.dau)) : ''],
-        [t('互动总时长 (Hours Engaged)', 'Hours Engaged'), d.hours + 'B', prev ? badgeHtml(calcYoY(d.hours, prev.hours)) : ''],
-        [t('单 DAU 贡献 (ABPDAU)', 'ABPDAU'), '$' + d.abpdau.toFixed(2), prev ? badgeHtml(calcYoY(d.abpdau, prev.abpdau)) : ''],
-        [t('月均付费用户 (MUP)', 'Avg Monthly Unique Payers'), d.payers > 0 ? d.payers + 'M' : t('年度未单列', 'N/A (Annual)'), ''],
-        [t('Adj. EBITDA (非 GAAP)', 'Adjusted EBITDA'), d.ebitda !== 0 ? fmtM(d.ebitda) : t('见 10-K 调节表', 'See 10-K'), ''],
-      ].map(r => '<div class="bd-row"><span>' + r[0] + '</span><span class="bd-val">' + r[1] + ' ' + r[2] + '</span></div>').join('') + '</div>';
+        ['Bookings', '<span class="kv-v accent">' + fmtM(d.bookings) + '</span>', prev ? badgeHtml(calcYoY(d.bookings, prev.bookings)) : ''],
+        ['Average DAUs', '<span class="kv-v">' + d.dau + 'M</span>', prev ? badgeHtml(calcYoY(d.dau, prev.dau)) : ''],
+        [t('互动时长', 'Hours Engaged'), '<span class="kv-v">' + d.hours + 'B</span>', prev ? badgeHtml(calcYoY(d.hours, prev.hours)) : ''],
+        ['ABPDAU', '<span class="kv-v">$' + d.abpdau.toFixed(2) + '</span>', prev ? badgeHtml(calcYoY(d.abpdau, prev.abpdau)) : ''],
+        [t('月付费用户', 'Monthly Payers'), '<span class="kv-v">' + (d.payers > 0 ? d.payers + 'M' : '—') + '</span>', ''],
+        ['Adj. EBITDA', '<span class="kv-v">' + (d.ebitda !== 0 ? fmtM(d.ebitda) : '—') + '</span>', ''],
+      ].map(r => '<div class="kv-row"><span class="kv-k">' + r[0] + '</span><span class="kv-v-wrap">' + r[1] + r[2] + '</span></div>').join('');
 
-    // 3. Regional Revenue Breakdown
     const regs = [
-      { k: 'us', n: t('美国与加拿大 (US & Canada)', 'US & Canada'), v: d.us, c: '#6ea8dc' },
-      { k: 'eur', n: t('欧洲 (Europe)', 'Europe'), v: d.eur, c: '#6ec49c' },
-      { k: 'apac', n: t('亚太 (APAC)', 'Asia-Pacific (APAC)'), v: d.apac, c: '#8e96c9' },
-      { k: 'row', n: t('世界其他地区 (ROW)', 'Rest of World (ROW)'), v: d.row, c: '#cfa16b' },
+      { k: 'us', n: t('美加 US&CA', 'US & Canada'), v: d.us, c: '#6ea8dc' },
+      { k: 'eur', n: t('欧洲 Europe', 'Europe'), v: d.eur, c: '#6ec49c' },
+      { k: 'apac', n: t('亚太 APAC', 'APAC'), v: d.apac, c: '#8e96c9' },
+      { k: 'row', n: t('其他 ROW', 'Rest of World'), v: d.row, c: '#cfa16b' },
     ];
     document.getElementById('bdRegions').innerHTML =
-      '<div class="bd-head"><span class="bd-title">' + t('全球四大区域营收分布', 'Regional Revenue Breakdown') + '</span><span class="bd-tag">' + lbl + '</span></div>' +
-      '<div class="bd-bars">' + regs.map(rg => {
+      '<h3 class="bd-title">' + t('四大区域营收', 'Regional Revenue') + ' <span>' + lbl + '</span></h3>' +
+      regs.map(rg => {
         const pct = (rg.v / Math.max(1, d.rev)) * 100;
         const yoy = prev ? badgeHtml(calcYoY(rg.v, prev[rg.k])) : '';
-        return '<div class="bd-bar-item"><div class="bd-bar-top"><span>' + rg.n + '</span><span class="bd-val">' + fmtM(rg.v) + ' (' + pct.toFixed(1) + '%) ' + yoy + '</span></div>' +
-          '<div class="bd-bar-track"><div class="bd-bar-fill" style="width:' + pct.toFixed(1) + '%;background:' + rg.c + ';"></div></div></div>';
-      }).join('') + '</div>';
+        return '<div class="mix-item"><div class="mix-top"><span class="mix-name">' + rg.n + '</span><span class="mix-num">' + fmtM(rg.v) + ' · ' + pct.toFixed(0) + '%' + yoy + '</span></div>' +
+          '<div class="mix-track"><div class="mix-fill" style="width:' + pct.toFixed(1) + '%;background:' + rg.c + ';"></div></div></div>';
+      }).join('');
 
-    // 4. Cash Flow & SBC
     const postSbc = d.fcf - d.sbc;
     document.getElementById('bdCash').innerHTML =
-      '<div class="bd-head"><span class="bd-title">' + t('现金流、资本开支与 SBC 拆解', 'Cash Flow, CapEx & SBC Bridge') + '</span><span class="bd-tag">' + lbl + '</span></div>' +
-      '<div class="bd-rows">' +
+      '<h3 class="bd-title">' + t('现金流与 SBC', 'Cash Flow & SBC') + ' <span>' + lbl + '</span></h3>' +
       [
-        [t('经营现金流 (OCF)', 'Operating Cash Flow'), fmtM(d.ocf), prev ? badgeHtml(calcYoY(d.ocf, prev.ocf)) : ''],
-        [t('资本开支 (CapEx & 无形资产)', 'CapEx & Intangibles'), '-' + fmtM(d.capex), prev ? badgeHtml(calcYoY(d.capex, prev.capex), true) : ''],
-        [t('自由现金流 (FCF)', 'Free Cash Flow'), fmtM(d.fcf) + ' (' + d.fcf_pct + '%)', prev ? badgeHtml(calcYoY(d.fcf, prev.fcf)) : ''],
-        [t('股权激励费用 (SBC)', 'Stock-Based Comp (SBC)'), fmtM(d.sbc) + ' (' + d.sbc_pct + '%)', prev ? badgeHtml(calcYoY(d.sbc, prev.sbc), true) : ''],
-        [t('扣除 SBC 后净现金流 (FCF − SBC)', 'Post-SBC FCF (Owner Earnings)'), '<strong style="color:' + (postSbc >= 0 ? '#6ec49c' : '#d67b77') + '">' + fmtM(postSbc) + '</strong>', ''],
-        [t('GAAP 摊薄每股亏损 (EPS)', 'Diluted EPS (GAAP)'), '$' + d.eps.toFixed(2), ''],
-      ].map(r => '<div class="bd-row"><span>' + r[0] + '</span><span class="bd-val">' + r[1] + ' ' + r[2] + '</span></div>').join('') + '</div>';
+        [t('经营现金流 OCF', 'OCF'), '<span class="kv-v">' + fmtM(d.ocf) + '</span>', prev ? badgeHtml(calcYoY(d.ocf, prev.ocf)) : ''],
+        [t('资本开支 CapEx', 'CapEx'), '<span class="kv-v">-' + fmtM(d.capex) + '</span>', prev ? badgeHtml(calcYoY(d.capex, prev.capex), true) : ''],
+        [t('自由现金流 FCF', 'FCF'), '<span class="kv-v" style="color:var(--green);">' + fmtM(d.fcf) + '</span>', prev ? badgeHtml(calcYoY(d.fcf, prev.fcf)) : ''],
+        [t('股权激励 SBC', 'SBC'), '<span class="kv-v">' + fmtM(d.sbc) + '</span>', prev ? badgeHtml(calcYoY(d.sbc, prev.sbc), true) : ''],
+        ['FCF − SBC', '<span class="kv-v" style="color:' + (postSbc >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + fmtM(postSbc) + '</span>', ''],
+        ['GAAP EPS', '<span class="kv-v">$' + d.eps.toFixed(2) + '</span>', ''],
+      ].map(r => '<div class="kv-row"><span class="kv-k">' + r[0] + '</span><span class="kv-v-wrap">' + r[1] + r[2] + '</span></div>').join('');
   }
 
   // ==================== 5-STAGE INTERACTIVE SANKEY ====================
   function renderSankey() {
     const d = getActiveRecord();
-    const prev = getPriorRecord(d);
     document.getElementById('sankeyTitle').textContent = t('收入来源、成本结构与现金流拆解（' + d.id + '）', 'Revenue, Cost Structure & Cash Flow Sankey (' + d.id + ')');
     document.getElementById('sankeyRevPill').textContent = 'GAAP Rev ' + fmtB(d.rev) + ' · FCF ' + fmtB(d.fcf);
 
@@ -5493,13 +5521,11 @@
       curInY += ch;
     });
 
-    // Center GAAP Revenue Node
     nodes += '<g class="sankey-node" data-metric="rev" style="cursor:pointer;">' +
       '<rect x="' + x2 + '" y="' + revY + '" width="' + (nw + 2) + '" height="' + revH.toFixed(1) + '" rx="3" fill="#6ea8dc"/>' +
       '<text x="' + (x2 + 7) + '" y="' + (revY - 12) + '" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">' + t('GAAP 营收', 'GAAP Revenue') + '</text>' +
       '<text x="' + (x2 + 7) + '" y="' + (revY + revH + 18) + '" text-anchor="middle" fill="#8ec5fc" font-size="11" font-weight="700" font-family="var(--font-mono)">' + fmtB(d.rev) + '</text></g>';
 
-    // Stage 3: Cost Breakdown (scaled proportionally to fit height)
     const costScale = 190 / Math.max(1, totCost);
     let curCY = 28, curOutY = revY;
     costItems.forEach(c => {
@@ -5514,23 +5540,21 @@
       curOutY += srcH;
     });
 
-    // Stage 4: Right-hand Cash Flow & GAAP Bridge Cards
-    const fcfCol = d.fcf >= 0 ? '#6ec49c' : '#d67b77';
     nodes += '<g class="sankey-node" data-metric="fcf" style="cursor:pointer;">' +
-      '<rect x="' + x4 + '" y="48" width="215" height="74" rx="12" fill="rgba(110,196,156,0.12)" stroke="rgba(110,196,156,0.45)"/>' +
+      '<rect x="' + x4 + '" y="48" width="225" height="74" rx="12" fill="rgba(110,196,156,0.14)" stroke="rgba(110,196,156,0.48)"/>' +
       '<text x="' + (x4 + 14) + '" y="70" fill="#8ce0b7" font-size="10.5" font-weight="700">' + t('自由现金流 (FCF) · 含递延浮存金', 'Free Cash Flow (incl. Deferred)') + '</text>' +
-      '<text x="' + (x4 + 14) + '" y="96" fill="#fff" font-size="18" font-weight="800" font-family="var(--font-mono)">' + fmtM(d.fcf) + '</text>' +
-      '<text x="' + (x4 + 14) + '" y="112" fill="rgba(255,255,255,0.68)" font-size="10" font-family="var(--font-mono)">FCF Margin ' + d.fcf_pct + '% · OCF ' + fmtM(d.ocf) + '</text></g>';
+      '<text x="' + (x4 + 14) + '" y="96" fill="#fff" font-size="18" font-weight="700" font-family="var(--font-mono)">' + fmtM(d.fcf) + '</text>' +
+      '<text x="' + (x4 + 14) + '" y="112" fill="rgba(255,255,255,0.7)" font-size="10" font-family="var(--font-mono)">FCF Margin ' + d.fcf_pct + '% · OCF ' + fmtM(d.ocf) + '</text></g>';
 
     nodes += '<g class="sankey-node" data-metric="sbc" style="cursor:pointer;">' +
-      '<rect x="' + x4 + '" y="138" width="215" height="66" rx="12" fill="rgba(207,161,107,0.12)" stroke="rgba(207,161,107,0.4)"/>' +
+      '<rect x="' + x4 + '" y="138" width="225" height="66" rx="12" fill="rgba(207,161,107,0.14)" stroke="rgba(207,161,107,0.42)"/>' +
       '<text x="' + (x4 + 14) + '" y="159" fill="#e6be8a" font-size="10.5" font-weight="700">' + t('非现金股权激励 (SBC)', 'Stock-Based Compensation') + '</text>' +
-      '<text x="' + (x4 + 14) + '" y="184" fill="#fff" font-size="16" font-weight="800" font-family="var(--font-mono)">' + fmtM(d.sbc) + ' (' + d.sbc_pct + '%)</text></g>';
+      '<text x="' + (x4 + 14) + '" y="184" fill="#fff" font-size="16" font-weight="700" font-family="var(--font-mono)">' + fmtM(d.sbc) + ' (' + d.sbc_pct + '%)</text></g>';
 
     nodes += '<g class="sankey-node" data-metric="op_inc" style="cursor:pointer;">' +
-      '<rect x="' + x4 + '" y="220" width="215" height="66" rx="12" fill="rgba(214,123,119,0.12)" stroke="rgba(214,123,119,0.42)"/>' +
+      '<rect x="' + x4 + '" y="220" width="225" height="66" rx="12" fill="rgba(214,123,119,0.14)" stroke="rgba(214,123,119,0.45)"/>' +
       '<text x="' + (x4 + 14) + '" y="241" fill="#eba09c" font-size="10.5" font-weight="700">' + t('GAAP 营业亏损 (Operating Loss)', 'GAAP Operating Loss') + '</text>' +
-      '<text x="' + (x4 + 14) + '" y="266" fill="#fff" font-size="16" font-weight="800" font-family="var(--font-mono)">' + fmtM(d.op_inc) + ' (' + d.opm_pct + '%)</text></g>';
+      '<text x="' + (x4 + 14) + '" y="266" fill="#fff" font-size="16" font-weight="700" font-family="var(--font-mono)">' + fmtM(d.op_inc) + ' (' + d.opm_pct + '%)</text></g>';
 
     document.getElementById('sankeyContainer').innerHTML = '<svg class="sankey-svg" viewBox="0 0 ' + W + ' ' + H + '">' + paths + nodes + '</svg>';
     document.getElementById('sankeyHint').textContent = t('点击任意流向或右侧卡片，打开前 3 季趋势与 EA / AppLovin / Unity 同行深度对比抽屉', 'Click any ribbon or right-side card to open Prior-3Q & Peer Comparison Drawer');
@@ -5554,15 +5578,15 @@
     });
   }
 
-  // ==================== SANKEY DEEP COMPARISON DRAWER ====================
+  // ==================== SANKEY DEEP COMPARISON DRAWER (uses .open!) ====================
   const SANKEY_DEFS = {
-    fcf: { label_zh: '自由现金流 (FCF)', label_en: 'Free Cash Flow', peerKey: 'fcf', mode: 'margin' },
-    rev: { label_zh: 'GAAP 营业收入', label_en: 'GAAP Revenue', peerKey: 'rev', mode: 'scale' },
-    devex: { label_zh: '创作者分成 (DevEx)', label_en: 'DevEx Payouts', peerKey: 'cor', mode: 'margin' },
-    rd: { label_zh: '研发费用 (R&D)', label_en: 'R&D Expense', peerKey: 'rd', mode: 'margin' },
-    cor: { label_zh: '渠道成本 (COR)', label_en: 'Cost of Revenue', peerKey: 'cor', mode: 'margin' },
-    op_inc: { label_zh: 'GAAP 营业利润', label_en: 'GAAP Operating Income', peerKey: 'op_inc', mode: 'margin' },
-    sbc: { label_zh: '股权激励 (SBC)', label_en: 'Stock-Based Comp', peerKey: 'op_inc', mode: 'margin' },
+    fcf: { label_zh: '自由现金流 (FCF)', label_en: 'Free Cash Flow', peerKey: 'fcf', mode: 'margin', tone: 'profit' },
+    rev: { label_zh: 'GAAP 营业收入', label_en: 'GAAP Revenue', peerKey: 'rev', mode: 'scale', tone: 'revenue' },
+    devex: { label_zh: '创作者分成 (DevEx)', label_en: 'DevEx Payouts', peerKey: 'cor', mode: 'margin', tone: 'amber' },
+    rd: { label_zh: '研发费用 (R&D)', label_en: 'R&D Expense', peerKey: 'rd', mode: 'margin', tone: 'segment' },
+    cor: { label_zh: '渠道成本 (COR)', label_en: 'Cost of Revenue', peerKey: 'cor', mode: 'margin', tone: 'cost' },
+    op_inc: { label_zh: 'GAAP 营业利润', label_en: 'GAAP Operating Income', peerKey: 'op_inc', mode: 'margin', tone: 'cost' },
+    sbc: { label_zh: '股权激励 (SBC)', label_en: 'Stock-Based Comp', peerKey: 'op_inc', mode: 'margin', tone: 'amber' },
   };
   let sdState = { open: false, key: 'fcf' };
 
@@ -5570,15 +5594,18 @@
     sdState.key = SANKEY_DEFS[key] ? key : 'fcf';
     sdState.open = true;
     renderSankeyDrawer();
-    document.getElementById('sankeyDrawer').classList.add('is-open');
-    document.getElementById('sankeyDrawer').setAttribute('aria-hidden', 'false');
-    document.getElementById('sankeyDrawerBackdrop').classList.add('is-open');
+    const drawer = document.getElementById('sankeyDrawer');
+    drawer.setAttribute('data-tone', (SANKEY_DEFS[sdState.key] || SANKEY_DEFS.fcf).tone);
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.getElementById('sankeyDrawerBackdrop').classList.add('open'); document.body.classList.add('rblx-drawer-open');
   }
   function closeSankeyDrawer() {
     sdState.open = false;
-    document.getElementById('sankeyDrawer').classList.remove('is-open');
-    document.getElementById('sankeyDrawer').setAttribute('aria-hidden', 'true');
-    document.getElementById('sankeyDrawerBackdrop').classList.remove('is-open');
+    const drawer = document.getElementById('sankeyDrawer');
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.getElementById('sankeyDrawerBackdrop').classList.remove('open'); document.body.classList.remove('rblx-drawer-open');
   }
   function renderSankeyDrawer() {
     const rec = getActiveRecord();
@@ -5599,8 +5626,8 @@
       const pct = (v / Math.max(1, q.rev) * 100).toFixed(1);
       const w = Math.max(8, Math.round(Math.abs(v) / maxQ * 100));
       const col = v >= 0 ? '#6ec49c' : '#d67b77';
-      return '<div class="bd-bar-item"><div class="bd-bar-top"><span>' + q.id + ' (' + q.end + ')</span><span class="bd-val">' + fmtM(v) + ' (' + pct + '% Rev)</span></div>' +
-        '<div class="bd-bar-track"><div class="bd-bar-fill" style="width:' + w + '%;background:' + col + ';"></div></div></div>';
+      return '<div class="mix-item"><div class="mix-top"><span class="mix-name">' + q.id + ' (' + q.end + ')</span><span class="mix-num">' + fmtM(v) + ' · ' + pct + '% Rev</span></div>' +
+        '<div class="mix-track"><div class="mix-fill" style="width:' + w + '%;background:' + col + ';"></div></div></div>';
     }).join('');
 
     const rblxRef = A_BY_ID['FY2025'];
@@ -5624,33 +5651,41 @@
     }).join('');
 
     document.getElementById('sdBody').innerHTML =
-      '<div class="sd-sec-title" style="font-size:0.78rem;color:var(--ink-2);margin-bottom:10px;text-transform:uppercase;">' + t('近 4 个审计季度纵向轨迹', 'Trailing 4-Quarter Trajectory') + '</div>' +
+      '<div style="font-size:0.76rem;color:var(--ink-2);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;">' + t('近 4 个审计季度纵向轨迹', 'Trailing 4-Quarter Trajectory') + '</div>' +
       '<div class="bd-bars" style="margin-bottom:20px;">' + qHtml + '</div>' +
-      '<div class="sd-sec-title" style="font-size:0.78rem;color:var(--ink-2);margin-bottom:10px;text-transform:uppercase;">' + t('SEC 审计同行横向对标（EA / AppLovin / Unity）', 'SEC-Audited Peer Benchmarks (EA / AppLovin / Unity)') + '</div>' +
+      '<div style="font-size:0.76rem;color:var(--ink-2);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;">' + t('SEC 审计同行横向对标（EA / AppLovin / Unity）', 'SEC-Audited Peer Benchmarks (EA / AppLovin / Unity)') + '</div>' +
       peerHtml;
   }
 
   // ==================== CH 02: SUBSCORES, 5D RADAR, PILLARS & ANNUAL TABLE ====================
+  const SUB_CATS = [
+    ['增长引擎', 'Growth'], ['现金质量', 'Cash Flow'], ['生态护城河', 'Network'],
+    ['供给飞轮', 'Creators'], ['资产安全', 'Balance Sheet'], ['第二曲线', 'Monetization'],
+    ['毛利结构', 'Margins'], ['盈利质量', 'GAAP Profit'], ['治理与稀释', 'Governance']
+  ];
   function renderSubscores() {
-    const list = SUBSCORES.filter(s => state.subFilter === 'all' || s.tier === state.subFilter);
+    const list = SUBSCORES.map((s, idx) => Object.assign({}, s, { cat: SUB_CATS[idx] || ['维度', 'Metric'] }))
+      .filter(s => state.subFilter === 'all' || s.tier === state.subFilter);
     const tbl = document.getElementById('subscoreTable');
-    tbl.innerHTML = '<thead><tr><th>' + t('评估维度', 'Dimension') + '</th><th>' + t('评级', 'Grade') + '</th><th>' + t('关键实证指标', 'Verified Evidence') + '</th></tr></thead><tbody>' +
+    tbl.innerHTML = '<thead><tr><th>' + t('维度', 'Category') + '</th><th>' + t('细分审计指标', 'Audited Metric') + '</th><th>' + t('核心数值', 'Key Value') + '</th><th>' + t('评级', 'Grade') + '</th></tr></thead><tbody>' +
       list.map(s => {
-        const gCls = s.tier === 'high' ? 'pos' : (s.tier === 'low' ? 'neg' : 'flat');
-        return '<tr><td><strong>' + t(s.dim, s.dim_en) + '</strong><div style="font-size:0.74rem;color:var(--ink-2);margin-top:3px;">' + t(s.note, s.note_en) + '</div></td>' +
-          '<td><span class="bd-badge ' + gCls + '">' + s.grade + ' · ' + s.score + '</span></td>' +
-          '<td style="font-family:var(--font-mono);font-size:0.76rem;">' + t(s.metric, s.metric_en) + '</td></tr>';
+        const gCls = s.tier === 'high' ? 'g-high' : (s.tier === 'low' ? 'g-low' : 'g-mid');
+        return '<tr title="' + t(s.note, s.note_en).replace(/"/g, '&quot;') + '">' +
+          '<td>' + t(s.cat[0], s.cat[1]) + '</td>' +
+          '<td>' + t(s.dim, s.dim_en) + '</td>' +
+          '<td>' + t(s.metric, s.metric_en) + '</td>' +
+          '<td><span class="grade-pill ' + gCls + '">' + s.grade + '</span></td></tr>';
       }).join('') + '</tbody>';
   }
 
   function renderRadar() {
     const W = 420, H = 286, cx = 210, cy = 146, R = 92;
     const axes = [
-      { lbl: t('营收增速', 'Growth'), vR: 94, vE: 32, vA: 96, vU: 28, d: 'RBLX +36% | APP +70% | EA +1% | U +2%' },
-      { lbl: t('自由现金流率', 'FCF Margin'), vR: 72, vE: 76, vA: 98, vU: 60, d: 'RBLX 28% | EA 31% | APP 72% | U 22%' },
-      { lbl: t('用户网络效应', 'Network Moat'), vR: 96, vE: 78, vA: 82, vU: 74, d: 'RBLX 138M DAU | EA Sports | APP Axon | U Engine' },
-      { lbl: t('资产负债安全', 'Balance Sheet'), vR: 88, vE: 82, vA: 72, vU: 58, d: 'RBLX ~$5B Net Cash | EA $3.0B Cash' },
-      { lbl: t('GAAP 盈利质量', 'GAAP Margin'), vR: 28, vE: 68, vA: 98, vU: 24, d: 'RBLX -25% | EA +15% | APP +76% | U -26%' },
+      { lbl: t('营收增速', 'Growth'), vR: 94, vE: 32, vA: 96, d: 'RBLX +36% | APP +70% | EA +1% | U +2%' },
+      { lbl: t('自由现金流率', 'FCF Margin'), vR: 72, vE: 76, vA: 98, d: 'RBLX 28% | EA 31% | APP 72% | U 22%' },
+      { lbl: t('用户网络效应', 'Network Moat'), vR: 96, vE: 78, vA: 82, d: 'RBLX 138M DAU | EA Sports | APP Axon | U Engine' },
+      { lbl: t('资产负债安全', 'Balance Sheet'), vR: 88, vE: 82, vA: 72, d: 'RBLX ~$5B Net Cash | EA $3.0B Cash' },
+      { lbl: t('GAAP 盈利质量', 'GAAP Margin'), vR: 28, vE: 68, vA: 98, d: 'RBLX -25% | EA +15% | APP +76% | U -26%' },
     ];
     const pt = (i, val) => {
       const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
@@ -5666,22 +5701,22 @@
     axes.forEach((ax, i) => {
       const p = pt(i, 100), lp = pt(i, 122);
       svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="rgba(255,255,255,0.12)"/>';
-      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 4).toFixed(1) + '" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-size="11" font-weight="600">' + ax.lbl + '</text>';
+      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 4).toFixed(1) + '" text-anchor="middle" fill="rgba(255,255,255,0.84)" font-size="11" font-weight="600">' + ax.lbl + '</text>';
     });
-    svg += '<polygon points="' + poly('vA') + '" fill="rgba(207,161,107,0.12)" stroke="#cfa16b" stroke-width="1.6" stroke-dasharray="4 3"/>';
-    svg += '<polygon points="' + poly('vE') + '" fill="rgba(142,150,201,0.14)" stroke="#8e96c9" stroke-width="1.6"/>';
-    svg += '<polygon points="' + poly('vR') + '" fill="rgba(110,168,220,0.28)" stroke="#6ea8dc" stroke-width="2.5"/>';
+    svg += '<polygon points="' + poly('vA') + '" fill="rgba(231,188,116,0.14)" stroke="#e7bc74" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    svg += '<polygon points="' + poly('vE') + '" fill="rgba(59,139,246,0.15)" stroke="#3b8bf6" stroke-width="1.8"/>';
+    svg += '<polygon points="' + poly('vR') + '" fill="rgba(66,219,145,0.24)" stroke="#42db91" stroke-width="2.4"/>';
     axes.forEach((ax, i) => {
       const p = pt(i, ax.vR);
-      svg += '<circle class="radar-pt" data-ax="' + i + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="#6ea8dc" stroke="#0d1117" stroke-width="1.5" style="cursor:pointer;"/>';
+      svg += '<circle class="radar-pt" data-ax="' + i + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="#42db91" stroke="#0d1117" stroke-width="1.5" style="cursor:pointer;"/>';
     });
-    svg += '<g transform="translate(14, 14)">' +
-      '<rect width="10" height="4" y="4" fill="#6ea8dc"/><text x="14" y="9" fill="#fff" font-size="10">RBLX</text>' +
-      '<rect x="58" width="10" height="4" y="4" fill="#8e96c9"/><text x="72" y="9" fill="rgba(255,255,255,0.75)" font-size="10">EA</text>' +
-      '<rect x="100" width="10" height="4" y="4" fill="#cfa16b"/><text x="114" y="9" fill="rgba(255,255,255,0.75)" font-size="10">AppLovin</text></g>';
     svg += '</svg>';
     const box = document.getElementById('radarChart');
-    box.innerHTML = svg;
+    box.innerHTML = '<div class="radar-legend">' +
+      '<span><i style="background:#42db91;"></i><strong style="color:var(--ink-1);">Roblox (FY25)</strong></span>' +
+      '<span><i style="background:#3b8bf6;"></i>EA (FY26)</span>' +
+      '<span><i style="background:#e7bc74;"></i>AppLovin (FY25)</span>' +
+      '</div>' + svg;
     box.querySelectorAll('.radar-pt').forEach(el => {
       const ax = axes[+el.getAttribute('data-ax')];
       el.addEventListener('mousemove', e => showTip(e, '<strong>' + ax.lbl + '</strong><br/>' + ax.d));
@@ -5691,14 +5726,16 @@
 
   function renderPillars() {
     document.getElementById('pillarTabs').innerHTML = PILLARS.map(p =>
-      '<button class="pillar-tab ' + (p.id === state.pillarId ? 'is-active' : '') + '" data-p="' + p.id + '" type="button">' +
-      '<span class="pillar-num">' + p.num + '</span><span class="pillar-name">' + t(p.name, p.name_en) + '</span><span class="pillar-kpi">' + t(p.kpi, p.kpi_en) + '</span></button>'
+      '<button class="pillar-btn" data-p="' + p.id + '" aria-pressed="' + (p.id === state.pillarId) + '" type="button">' +
+      '<div class="pillar-k">PILLAR ' + p.num + '</div>' +
+      '<div class="pillar-t">' + t(p.name, p.name_en) + '</div>' +
+      '<div class="pillar-m">' + t(p.kpi, p.kpi_en) + '</div></button>'
     ).join('');
     const cur = PILLARS.find(p => p.id === state.pillarId) || PILLARS[0];
     document.getElementById('pillarProof').innerHTML =
-      '<div class="strip-kicker">' + cur.num + ' · ' + t(cur.name, cur.name_en) + '</div>' +
-      '<h3 class="chart-title" style="margin:4px 0 8px;">' + t(cur.title, cur.title_en) + '</h3>' +
-      '<p style="font-size:0.86rem;color:var(--ink-2);line-height:1.7;">' + t(cur.body, cur.body_en) + '</p>';
+      '<div style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;color:var(--gold);margin-bottom:4px;">PILLAR ' + cur.num + ' · ' + t(cur.name, cur.name_en) + '</div>' +
+      '<h3 class="chart-title" style="margin:0 0 8px;">' + t(cur.title, cur.title_en) + '</h3>' +
+      '<p style="margin:0;font-size:0.84rem;color:var(--ink-2);line-height:1.7;">' + t(cur.body, cur.body_en) + '</p>';
   }
 
   function renderAnnualTable() {
@@ -5709,10 +5746,10 @@
         const sel = a.id === activeId ? ' class="is-selected"' : '';
         return '<tr data-mode="' + a.id + '"' + sel + '>' +
           '<td><strong>' + a.id + '</strong></td>' +
-          '<td>' + fmtM(a.bookings) + '</td><td>' + fmtM(a.rev) + '</td><td>' + fmtM(a.devex) + '</td>' +
-          '<td style="color:#eba09c;">' + fmtM(a.op_inc) + '</td><td>' + fmtM(a.ocf) + '</td>' +
-          '<td style="color:' + (a.fcf >= 0 ? '#8ce0b7' : '#eba09c') + ';font-weight:700;">' + fmtM(a.fcf) + '</td>' +
-          '<td>' + a.fcf_pct + '%</td><td>' + fmtM(a.sbc) + '</td><td>' + a.dau + '</td><td>' + a.hours + '</td></tr>';
+          '<td class="num">' + fmtM(a.bookings) + '</td><td class="num">' + fmtM(a.rev) + '</td><td class="num">' + fmtM(a.devex) + '</td>' +
+          '<td class="num" style="color:#fca5a5;">' + fmtM(a.op_inc) + '</td><td class="num">' + fmtM(a.ocf) + '</td>' +
+          '<td class="num" style="color:' + (a.fcf >= 0 ? '#6ee7b7' : '#fca5a5') + ';font-weight:700;">' + fmtM(a.fcf) + '</td>' +
+          '<td class="num">' + a.fcf_pct + '%</td><td class="num">' + fmtM(a.sbc) + '</td><td class="num">' + a.dau + '</td><td class="num">' + a.hours + '</td></tr>';
       }).join('') + '</tbody>';
   }
 
@@ -5743,8 +5780,8 @@
     });
     const bPts = baseArr.map((v, i) => [xOf(i), yOf(v)]);
     const gPts = boostArr.map((v, i) => [xOf(i), yOf(v)]);
-    svg += '<path d="' + buildSmoothSpline(bPts) + '" fill="none" stroke="#6ea8dc" stroke-width="2.4"/>';
-    if (state.sim.boost) svg += '<path d="' + buildSmoothSpline(gPts) + '" fill="none" stroke="#6ec49c" stroke-width="2.6"/>';
+    svg += '<path d="' + buildSmoothSpline(bPts) + '" fill="none" stroke="#6ea8dc" stroke-width="2.4" stroke-dasharray="5 3"/>';
+    if (state.sim.boost) svg += '<path d="' + buildSmoothSpline(gPts) + '" fill="none" stroke="#6ec49c" stroke-width="2.8"/>';
     svg += '<text x="' + pad.l + '" y="' + (H - 8) + '" fill="rgba(255,255,255,0.5)" font-size="10">Y0</text>';
     svg += '<text x="' + (W - pad.r) + '" y="' + (H - 8) + '" text-anchor="end" fill="rgba(255,255,255,0.5)" font-size="10">Y' + Y + '</text>';
     svg += '</svg>';
@@ -5752,17 +5789,17 @@
 
     document.getElementById('simKpis').innerHTML =
       '<div class="sim-kpi"><div class="sim-kpi-l">' + t('基准期末价值', 'Base Ending Value') + '</div><div class="sim-kpi-v">$' + Math.round(endBase).toLocaleString() + '</div></div>' +
-      '<div class="sim-kpi"><div class="sim-kpi-l">' + t('叠加杠杆+回购终值', 'With Leverage + Buyback') + '</div><div class="sim-kpi-v" style="color:#6ec49c;">$' + Math.round(endBoost).toLocaleString() + '</div></div>' +
-      '<div class="sim-kpi"><div class="sim-kpi-l">' + t('反稀释与广告超额增益', 'Margin &amp; Buyback Alpha') + '</div><div class="sim-kpi-v" style="color:#8ec5fc;">+$' + Math.round(extra).toLocaleString() + '</div></div>';
+      '<div class="sim-kpi focal"><div class="sim-kpi-l">' + t('叠加杠杆+回购终值', 'With Leverage + Buyback') + '</div><div class="sim-kpi-v">$' + Math.round(endBoost).toLocaleString() + '</div></div>' +
+      '<div class="sim-kpi"><div class="sim-kpi-l">' + t('反稀释与广告超额增益', 'Margin &amp; Buyback Alpha') + '</div><div class="sim-kpi-v" style="color:#6ee7b7;">+$' + Math.round(extra).toLocaleString() + '</div></div>';
   }
 
   function renderEras() {
     document.getElementById('eraCards').innerHTML = ERAS.map(e =>
       '<div class="panel era-card" data-jump="' + e.jump + '" style="cursor:pointer;">' +
-      '<div class="strip-kicker">' + e.span + '</div>' +
-      '<h4 style="font-size:0.95rem;margin:6px 0 6px;color:var(--ink-1);">' + t(e.title, e.title_en) + '</h4>' +
-      '<div style="font-family:var(--font-mono);font-size:0.75rem;color:#8ec5fc;margin-bottom:8px;">' + t(e.metric, e.metric_en) + '</div>' +
-      '<p style="font-size:0.78rem;color:var(--ink-2);line-height:1.55;">' + t(e.desc, e.desc_en) + '</p></div>'
+      '<div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--gold);letter-spacing:0.04em;">' + e.span + '</div>' +
+      '<div style="font-family:var(--font-display);font-size:0.94rem;font-weight:700;margin:6px 0 6px;color:var(--ink-1);line-height:1.35;">' + t(e.title, e.title_en) + '</div>' +
+      '<div style="font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:0.74rem;font-weight:600;color:#8ec5fc;margin-bottom:8px;">' + t(e.metric, e.metric_en) + '</div>' +
+      '<p style="margin:0;font-size:0.78rem;color:var(--ink-2);line-height:1.58;">' + t(e.desc, e.desc_en) + '</p></div>'
     ).join('');
   }
 
@@ -5778,23 +5815,31 @@
     document.getElementById('checkScore').textContent = passed + ' / ' + total + ' (' + pct + '%)';
     document.getElementById('checkFill').style.width = pct + '%';
 
-    const bands = (state.wbBand === 'all' || state.wbBand === 'flagged') ? WB_BANDS : WB_BANDS.filter(b => b.key === state.wbBand);
+    const bands = (state.wbBand === 'all' || state.wbBand === 'flagged' || state.wbBand === 'unchecked') ? WB_BANDS : WB_BANDS.filter(b => b.key === state.wbBand);
     let html = '';
     bands.forEach(b => {
-      const items = CHECKLIST_ITEMS.filter(it => it.band === b.key && (state.wbBand !== 'flagged' || state.wbFlagged.includes(it.id)));
+      const items = CHECKLIST_ITEMS.filter(it => it.band === b.key && (state.wbBand === 'flagged' ? state.wbFlagged.includes(it.id) : (state.wbBand === 'unchecked' ? !state.wbChecked.includes(it.id) : true)));
       if (!items.length) return;
-      html += '<div class="wb-band-head" style="font-size:0.78rem;font-weight:700;color:#8ec5fc;margin:14px 0 8px;">' + t(b.label, b.label_en) + '</div>';
+      html += '<div class="wb-band-hd">' + t(b.label, b.label_en) + '</div><div class="wb-grid">';
       items.forEach(it => {
         const on = state.wbChecked.includes(it.id), fl = state.wbFlagged.includes(it.id), op = !!state.wbOpen[it.id];
-        html += '<div class="wb-item ' + (on ? 'is-checked' : '') + ' ' + (fl ? 'is-flagged' : '') + '" data-wbid="' + it.id + '">' +
-          '<div class="wb-row">' +
-          '<button class="wb-chk" data-wbact="toggle" type="button" aria-pressed="' + on + '">' + (on ? '✓' : '') + '</button>' +
-          '<div class="wb-title" data-wbact="expand" style="cursor:pointer;flex:1;">' + it.id + '. ' + t(it.title, it.title_en) + '</div>' +
-          '<button class="wb-flag-btn ' + (fl ? 'is-on' : '') + '" data-wbact="flag" type="button">' + (fl ? t('红旗', 'Flag') : t('标记', 'Mark')) + '</button>' +
+        html += '<div class="wb-item ' + (on ? 'is-checked' : '') + ' ' + (fl ? 'is-flagged' : '') + ' ' + (op ? 'is-open' : '') + '" data-wbid="' + it.id + '">' +
+          '<div class="wb-head">' +
+            '<div class="wb-head-l">' +
+              '<button class="wb-check-btn" data-wbact="toggle" type="button" aria-pressed="' + on + '">' + (on ? '✓' : '') + '</button>' +
+              '<span class="wb-num">#' + String(it.id).padStart(2, '0') + '</span>' +
+            '</div>' +
+            '<div class="wb-head-r">' +
+              '<button class="wb-act-btn wb-flag-btn" data-wbact="flag" type="button" title="红旗标记">⚑</button>' +
+            '</div>' +
           '</div>' +
-          (op ? '<div class="wb-note" style="font-size:0.78rem;color:var(--ink-2);padding:8px 0 2px 34px;line-height:1.6;">' + t(it.note_zh, it.note_en) + '</div>' : '') +
-          '</div>';
+          '<div class="wb-body" data-wbact="expand">' +
+            '<div class="wb-q">' + t(it.title, it.title_en) + '</div>' +
+            '<div class="wb-insight"><div class="wb-note">' + t(it.note_zh, it.note_en) + '</div></div>' +
+          '</div>' +
+        '</div>';
       });
+      html += '</div>';
     });
     document.getElementById('checkList').innerHTML = html || '<div style="font-size:0.82rem;color:var(--ink-2);padding:12px 0;">' + t('当前筛选下无匹配项', 'No matching items') + '</div>';
   }
@@ -5802,48 +5847,54 @@
   function renderSecGrid() {
     document.getElementById('secGrid').innerHTML = SEC_FILINGS.map(f =>
       '<a class="sec-card" href="' + f.url + '" target="_blank" rel="noopener noreferrer">' +
-      '<div class="sec-card-top"><span class="badge-tint">' + f.form + '</span><span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-2);">' + f.date + '</span></div>' +
-      '<div style="font-weight:700;font-size:0.88rem;color:var(--ink-1);margin:6px 0 4px;">' + f.period + '</div>' +
-      '<div style="font-size:0.76rem;color:var(--ink-2);line-height:1.5;">' + t(f.desc, f.desc_en) + '</div></a>'
+      '<div class="sec-card-k">' + f.form + ' · ' + f.date + '</div>' +
+      '<div class="sec-card-d"><strong>' + f.period + '</strong> — ' + t(f.desc, f.desc_en) + '</div>' +
+      '<div class="sec-card-u">SEC.gov ↗</div></a>'
     ).join('');
   }
 
-  // ==================== EXEC & BUSINESS STRIPS + ENTITY DRAWER ====================
+  // ==================== EXEC & BUSINESS STRIPS + ENTITY DRAWER (.open + .is-inview!) ====================
   function buildExecAvatarSvg(exec) {
     const a = exec.avatar;
-    const glasses = a.glasses ? '<g stroke="#9fb4cc" stroke-width="1.6" fill="none"><rect x="33" y="42" width="13" height="9" rx="3"/><rect x="54" y="42" width="13" height="9" rx="3"/><line x1="46" y1="46" x2="54" y2="46"/></g>' : '';
-    const beard = a.beard && a.beard !== 'none' ? '<path d="M36 58 Q50 68 64 58 Q61 66 50 67 Q39 66 36 58 Z" fill="' + a.hair + '" opacity="0.45"/>' : '';
-    return '<svg viewBox="0 0 100 100" class="exec-avatar-svg" aria-hidden="true">' +
-      '<rect width="100" height="100" rx="22" fill="' + a.bg + '"/>' +
-      '<path d="M18 100 C22 76 34 70 50 70 C66 70 78 76 82 100 Z" fill="' + a.suit + '"/>' +
-      '<polygon points="46,72 54,72 52,96 48,96" fill="' + a.tie + '"/>' +
-      '<circle cx="50" cy="46" r="19" fill="' + a.skin + '"/>' +
-      '<path d="M31 44 C31 28 40 23 50 23 C60 23 69 28 69 44 C64 36 57 34 50 34 C43 34 36 36 31 44 Z" fill="' + a.hair + '"/>' +
-      '<circle cx="42" cy="46" r="2" fill="#1e222a"/><circle cx="58" cy="46" r="2" fill="#1e222a"/>' +
+    const glasses = a.glasses ? '<g stroke="#1b2638" stroke-width="2" fill="rgba(255,255,255,0.22)"><rect x="31" y="42" width="15" height="10" rx="4"/><rect x="54" y="42" width="15" height="10" rx="4"/><line x1="46" y1="47" x2="54" y2="47"/></g>' : '';
+    const beard = a.beard && a.beard !== 'none' ? '<path d="M35 58 Q50 70 65 58 Q61 68 50 69 Q39 68 35 58 Z" fill="' + a.hair + '" opacity="0.5"/>' : '';
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+      '<defs><radialGradient id="avBg_' + exec.id + '" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#3b8eff"/><stop offset="100%" stop-color="#1962e0"/></radialGradient></defs>' +
+      '<circle cx="50" cy="50" r="50" fill="url(#avBg_' + exec.id + ')"/>' +
+      '<path d="M16 100 C20 75 33 68 50 68 C67 68 80 75 84 100 Z" fill="' + a.suit + '"/>' +
+      '<polygon points="44,69 56,69 50,86" fill="#eef4ff"/>' +
+      '<polygon points="47,72 53,72 52,96 48,96" fill="' + a.tie + '"/>' +
+      '<circle cx="50" cy="46" r="20" fill="' + a.skin + '"/>' +
+      '<path d="M29 44 C29 25 39 20 50 20 C61 20 71 25 71 44 C65 34 58 32 50 32 C42 32 35 34 29 44 Z" fill="' + a.hair + '"/>' +
+      '<circle cx="42" cy="46" r="2.2" fill="#18202c"/><circle cx="58" cy="46" r="2.2" fill="#18202c"/>' +
       glasses + beard +
-      '<path d="M44 56 Q50 60 56 56" stroke="#8a5a44" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M44 56 Q50 61 56 56" stroke="#8a5a44" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
       '</svg>';
   }
 
   function renderExecStrip() {
     document.getElementById('execGrid').innerHTML = RBLX_EXECS.map(ex => {
       const r = t(ex.role, ex.role_en).split(' · ');
-      return '<article class="exec-card" data-exec-id="' + ex.id + '" tabindex="0">' +
-        '<div class="exec-avatar-wrap">' + buildExecAvatarSvg(ex) + '</div>' +
+      const roleHtml = r.length > 1
+        ? '<span class="exec-role-title">' + r[0] + '</span><span class="exec-role-desc">' + r.slice(1).join(' · ') + '</span>'
+        : '<span class="exec-role-title">' + r[0] + '</span><span class="exec-role-desc">' + t(ex.profile.kpi, ex.profile.kpi_en) + '</span>';
+      return '<article class="exec-card is-inview" data-exec-id="' + ex.id + '" role="button" tabindex="0" aria-expanded="false">' +
+        '<div class="exec-avatar">' + buildExecAvatarSvg(ex) + '</div>' +
         '<div class="exec-name">' + ex.name + '</div>' +
-        '<div class="exec-role">' + r[0] + '</div>' +
-        '<div class="exec-sub">' + (r[1] || t(ex.profile.kpi, ex.profile.kpi_en)) + '</div>' +
+        '<div class="exec-role">' + roleHtml + '</div>' +
         '</article>';
     }).join('');
   }
 
+  const BIZ_CODES = ['RBX', 'DEV', 'DAU', 'ADS', 'AI', '3D', 'CON', 'SAF'];
   function renderBizStrip() {
-    document.getElementById('bizGrid').innerHTML = RBLX_BUSINESSES.map(b =>
-      '<article class="biz-card" data-biz-id="' + b.id + '" tabindex="0">' +
-      '<div class="biz-tag">' + t(b.tag, b.tag_en) + '</div>' +
+    document.getElementById('bizGrid').innerHTML = RBLX_BUSINESSES.map((b, idx) =>
+      '<article class="biz-card is-inview" data-biz-id="' + b.id + '" role="button" tabindex="0" aria-expanded="false">' +
+      '<div class="biz-badge">' + (BIZ_CODES[idx] || 'R' + (idx + 1)) + '</div>' +
+      '<div class="biz-meta">' +
       '<div class="biz-name">' + t(b.name, b.name_en) + '</div>' +
       '<div class="biz-stat">' + t(b.stat, b.stat_en) + '</div>' +
-      '<div class="biz-dna">' + t(b.dna, b.dna_en) + '</div>' +
+      '</div>' +
       '</article>'
     ).join('');
   }
@@ -5852,53 +5903,131 @@
   function openEntityDrawer(type, id) {
     edState.type = type; edState.id = id; edState.open = true;
     renderEntityDrawer();
-    document.getElementById('entityDrawer').classList.add('is-open');
-    document.getElementById('entityDrawer').setAttribute('aria-hidden', 'false');
-    document.getElementById('entityDrawerBackdrop').classList.add('is-open');
+    const drawer = document.getElementById('entityDrawer');
+    drawer.setAttribute('data-tone', type === 'exec' ? 'revenue' : 'profit');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.getElementById('entityDrawerBackdrop').classList.add('open'); document.body.classList.add('rblx-drawer-open');
   }
   function closeEntityDrawer() {
     edState.open = false;
-    document.getElementById('entityDrawer').classList.remove('is-open');
-    document.getElementById('entityDrawer').setAttribute('aria-hidden', 'true');
-    document.getElementById('entityDrawerBackdrop').classList.remove('is-open');
+    const drawer = document.getElementById('entityDrawer');
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.getElementById('entityDrawerBackdrop').classList.remove('open'); document.body.classList.remove('rblx-drawer-open');
   }
   function renderEntityDrawer() {
     const isExec = edState.type === 'exec';
     const list = isExec ? RBLX_EXECS : RBLX_BUSINESSES;
-    const item = list.find(x => x.id === edState.id) || list[0];
-    document.getElementById('edKickerTag').textContent = isExec ? t('管理层深度分析', 'EXECUTIVE DOSSIER') : t('业务支柱深度拆解', 'BUSINESS PILLAR DOSSIER');
-    document.getElementById('edSubTag').textContent = 'NYSE: RBLX · 2026';
+    const itemIdx = Math.max(0, list.findIndex(x => x.id === edState.id));
+    const item = list[itemIdx];
+    const pillsEl = document.getElementById('edPills');
+    const bodyEl = document.getElementById('edBody');
+
+    document.getElementById('edKickerTag').textContent = isExec ? t('管理层深度分析', 'Executive Deep Dive') : t('业务支柱深度分析', 'Business Pillar Deep Dive');
+    document.getElementById('edSubTag').textContent = isExec ? t('核心执委会 · FY2026', 'Executive Team · FY2026') : t(item.tag, item.tag_en);
     document.getElementById('edTitle').textContent = isExec ? item.name : t(item.name, item.name_en);
-    document.getElementById('edPills').innerHTML = list.map(x =>
-      '<button class="sd-pill ' + (x.id === item.id ? 'active' : '') + '" data-ed-id="' + x.id + '" type="button">' + (isExec ? x.name : t(x.name, x.name_en).replace(/^\d+\.\s*/, '')) + '</button>'
-    ).join('');
+
+    if (isExec) {
+      pillsEl.innerHTML = list.map(x => {
+        const rTxt = t(x.role, x.role_en).split(' · ')[0];
+        return '<button type="button" class="ed-switch-card is-exec' + (x.id === item.id ? ' active' : '') + '" role="tab" aria-selected="' + (x.id === item.id) + '" data-ed-id="' + x.id + '">' +
+          '<span class="ed-sw-avatar">' + buildExecAvatarSvg(x) + '</span>' +
+          '<span class="ed-sw-meta"><span class="ed-sw-name">' + x.name + '</span><span class="ed-sw-sub">' + rTxt + '</span></span>' +
+          '</button>';
+      }).join('');
+    } else {
+      pillsEl.innerHTML = list.map((x, idx) => {
+        const cleanName = t(x.name, x.name_en).replace(/^\d+\.\s*/, '');
+        const shortStat = t(x.stat, x.stat_en).split('·')[0].trim();
+        return '<button type="button" class="ed-switch-card is-biz' + (x.id === item.id ? ' active' : '') + '" role="tab" aria-selected="' + (x.id === item.id) + '" data-ed-id="' + x.id + '">' +
+          '<span class="ed-sw-badge">' + (BIZ_CODES[idx] || 'R' + (idx + 1)) + '</span>' +
+          '<span class="ed-sw-meta"><span class="ed-sw-name">' + cleanName + '</span><span class="ed-sw-sub">' + shortStat + '</span></span>' +
+          '</button>';
+      }).join('');
+    }
 
     const prof = item.profile;
-    const profCards = isExec
-      ? [[t('任职资历', 'Tenure'), t(prof.tenure, prof.tenure_en)], [t('核心履历', 'Prior'), t(prof.prev, prof.prev_en)], [t('战略聚焦', 'Focus'), t(prof.focus, prof.focus_en)], [t('核心指标', 'Key KPI'), t(prof.kpi, prof.kpi_en)]]
-      : [[t('业务体量', 'Scale'), t(prof.scale, prof.scale_en)], [t('利润结构', 'Economics'), t(prof.margin, prof.margin_en)], [t('核心驱动', 'Driver'), t(prof.driver, prof.driver_en)], [t('关键风险', 'Key Risk'), t(prof.risk, prof.risk_en)]];
+    const profRows = isExec
+      ? [[t('任职资历', 'Tenure'), t(prof.tenure, prof.tenure_en)], [t('核心履历', 'Prior Track'), t(prof.prev, prof.prev_en)], [t('战略聚焦', 'Strategic Focus'), t(prof.focus, prof.focus_en)], [t('核心指标', 'Key KPI'), t(prof.kpi, prof.kpi_en)]]
+      : [[t('业务体量', 'Scale'), t(prof.scale, prof.scale_en)], [t('利润结构', 'Unit Economics'), t(prof.margin, prof.margin_en)], [t('核心驱动', 'Growth Driver'), t(prof.driver, prof.driver_en)], [t('关键风险', 'Key Risk'), t(prof.risk, prof.risk_en)]];
 
-    const tlHtml = item.timeline.map(tl =>
-      '<div class="panel-inset" style="margin-bottom:8px;">' +
-      '<div style="font-family:var(--font-mono);font-size:0.72rem;color:#8ec5fc;margin-bottom:3px;">' + tl.era + ' · ' + t(tl.title, tl.title_en) + '</div>' +
-      '<div style="font-size:0.8rem;color:var(--ink-2);line-height:1.55;">' + t(tl.desc, tl.desc_en) + '</div></div>'
-    ).join('');
+    const heroTags = isExec
+      ? t(prof.focus, prof.focus_en).split(/[·、,/]+/).map(s => s.trim()).filter(Boolean).slice(0, 4)
+      : [t(item.tag, item.tag_en), ...t(item.stat, item.stat_en).split('·').map(s => s.trim()).filter(Boolean)].slice(0, 4);
 
-    const peersHtml = '<div class="ed-peer-stack">' + item.peers.map(p =>
-      '<div class="ed-peer-card"><div class="ed-peer-hd"><span class="ed-peer-name">' + t(p.name_zh, p.name_en) + '</span><span class="ed-peer-badge">' + t(p.badge_zh, p.badge_en) + '</span></div>' +
-      '<div class="ed-peer-row"><strong>' + t('共性：', 'Overlap: ') + '</strong>' + t(p.same_zh, p.same_en) + '</div>' +
-      '<div class="ed-peer-row"><strong>' + t('Roblox 差异：', 'RBLX Contrast: ') + '</strong>' + t(p.diff_zh, p.diff_en) + '</div></div>'
+    const heroHtml = isExec
+      ? '<div class="ed-hero-card"><div class="ed-hero-top"><div class="ed-avatar-lg">' + buildExecAvatarSvg(item) + '</div><div class="ed-hero-info">' +
+        '<div class="ed-hero-name">' + item.name + '</div>' +
+        '<div class="ed-hero-sub">' + t(item.role, item.role_en) + '</div>' +
+        '<div class="ed-hero-en">' + item.role_en + '</div>' +
+        '</div></div><div class="ed-tags">' + heroTags.map(tg => '<span class="ed-tag">' + tg + '</span>').join('') + '</div></div>'
+      : '<div class="ed-hero-card"><div class="ed-hero-top"><div class="ed-badge-lg">' + (BIZ_CODES[itemIdx] || 'RBX') + '</div><div class="ed-hero-info">' +
+        '<div class="ed-hero-name">' + t(item.name, item.name_en) + '</div>' +
+        '<div class="ed-hero-sub">' + t(item.stat, item.stat_en) + '</div>' +
+        '<div class="ed-hero-en">' + t(item.tag, item.tag_en) + ' · NYSE: RBLX</div>' +
+        '</div></div><div class="ed-tags">' + heroTags.map(tg => '<span class="ed-tag">' + tg + '</span>').join('') + '</div></div>';
+
+    const profileHtml = '<div class="ed-profile-card">' + profRows.map(r =>
+      '<div class="ed-profile-row"><span class="ed-pk"><span class="ed-pk-dot" aria-hidden="true"></span>' + r[0] + '</span><div class="ed-pv">' + r[1] + '</div></div>'
     ).join('') + '</div>';
 
-    document.getElementById('edBody').innerHTML =
-      '<div class="panel-inset" style="margin-bottom:14px;">' +
-      '<div style="font-weight:700;color:#fff;margin-bottom:6px;">' + (isExec ? t(item.role, item.role_en) : t(item.stat, item.stat_en)) + '</div>' +
-      '<p style="font-size:0.83rem;color:var(--ink-2);line-height:1.65;">' + (isExec ? t(item.bio, item.bio_en) : t(item.dna, item.dna_en)) + '</p>' +
-      '<p style="font-size:0.82rem;color:#8ce0b7;margin-top:8px;line-height:1.55;"><strong>' + (isExec ? t('核心授权：', 'Mandate: ') : t('护城河：', 'Moat: ')) + '</strong>' + (isExec ? t(item.mandate, item.mandate_en) : t(item.moat, item.moat_en)) + '</p>' +
-      '<p style="font-size:0.82rem;color:#e6be8a;margin-top:6px;line-height:1.55;"><strong>' + t('投研追踪点：', 'Watchlist: ') + '</strong>' + t(item.watch, item.watch_en) + '</p></div>' +
-      '<div class="grid-2" style="margin-bottom:14px;">' + profCards.map(c => '<div class="panel-inset"><div style="font-size:0.72rem;color:var(--ink-2);">' + c[0] + '</div><div style="font-size:0.84rem;font-weight:700;color:#fff;margin-top:3px;">' + c[1] + '</div></div>').join('') + '</div>' +
-      '<div style="font-size:0.76rem;color:var(--ink-2);text-transform:uppercase;margin:12px 0 8px;">' + t('三幕演进时间线', '3-Act Evolution Timeline') + '</div>' + tlHtml +
-      '<div style="font-size:0.76rem;color:var(--ink-2);text-transform:uppercase;margin:14px 0 8px;">' + t('行业同行横向对标', 'Industry Peer Contrast') + '</div>' + peersHtml;
+    const metricHtml = '<div class="ed-metric-card">' +
+      '<div class="ed-metric-row"><span class="ed-mk">' + (isExec ? t('核心管辖与授权', 'Core Mandate') : t('核心护城河壁垒', 'Core Moat')) + '</span><span class="ed-mv is-green">' + (isExec ? t(item.mandate, item.mandate_en) : t(item.moat, item.moat_en)) + '</span></div>' +
+      '<div class="ed-metric-row"><span class="ed-mk">' + (isExec ? t('关键业绩锚点', 'Key Financial Anchor') : t('核心规模与变现', 'Scale & Monetization')) + '</span><span class="ed-mv is-accent">' + (isExec ? t(prof.kpi, prof.kpi_en) : t(item.stat, item.stat_en)) + '</span></div>' +
+      '<div class="ed-metric-row"><span class="ed-mk">' + t('投研追踪要点', 'Investor Watchlist') + '</span><span class="ed-mv">' + t(item.watch, item.watch_en) + '</span></div>' +
+      '</div>';
+
+    const summaryHtml = '<div class="ed-summary-card">' + (isExec ? t(item.bio, item.bio_en) : t(item.dna, item.dna_en)) + '</div>';
+
+    const tlHtml = '<div class="ed-timeline">' + item.timeline.map((tl, idx) => {
+      const isGreen = tl.tone === 'green' || idx === item.timeline.length - 1;
+      const badgeCls = tl.tone === 'green' ? 'is-green' : (tl.tone === 'blue' ? 'is-blue' : 'is-neutral');
+      return '<div class="ed-tl-item' + (isGreen ? ' is-green' : '') + '">' +
+        '<span class="ed-tl-node" aria-hidden="true"></span>' +
+        '<div class="ed-tl-card">' +
+        '<div class="ed-tl-title">' + t(tl.title, tl.title_en) + '</div>' +
+        '<span class="ed-tl-badge ' + badgeCls + '">' + tl.era + '</span>' +
+        '<div class="ed-tl-desc">' + t(tl.desc, tl.desc_en) + '</div>' +
+        '</div></div>';
+    }).join('') + '</div>';
+
+    const peersHtml = '<div class="ed-peer-stack" role="region" aria-label="' + t('同行对标横向滑动列表', 'Peer benchmark horizontal list') + '">' + item.peers.map((p, idx) => {
+      const nm = t(p.name_zh, p.name_en);
+      const tickerMatch = nm.match(/\(([^)]+)\)/);
+      const ticker = tickerMatch ? tickerMatch[1].slice(0, 6).toUpperCase() : ('P' + (idx + 1));
+      const tones = ['blue', 'green', 'gold'];
+      const idxTag = '0' + (idx + 1) + ' / 0' + item.peers.length;
+      return '<div class="ed-peer-card">' +
+        '<div class="ed-peer-head"><div class="ed-peer-id">' +
+        '<span class="ed-peer-ticker tone-' + tones[idx % tones.length] + '">' + ticker + '</span>' +
+        '<div class="ed-peer-name">' + nm + '</div></div>' +
+        '<span class="ed-peer-idx">' + idxTag + '</span></div>' +
+        '<div class="ed-peer-badge-row"><span class="ed-peer-badge">' + t(p.badge_zh, p.badge_en) + '</span></div>' +
+        '<div class="ed-peer-rows">' +
+        '<div class="ed-peer-row"><span class="ed-peer-k">' + t('核心共性', 'Overlap') + '</span><span class="ed-peer-v">' + t(p.same_zh, p.same_en) + '</span></div>' +
+        '<div class="ed-peer-row"><span class="ed-peer-k">' + t('Roblox 差异', 'Contrast') + '</span><span class="ed-peer-v">' + t(p.diff_zh, p.diff_en) + '</span></div>' +
+        '</div></div>';
+    }).join('') + '</div>';
+
+    bodyEl.innerHTML =
+      heroHtml +
+      '<div class="ed-section-hd"><span>' + (isExec ? t('人物背景与核心档案', 'Biography & Executive Profile') : t('业务基因与经济档案', 'Product DNA & Economics')) + '</span><span>' + (isExec ? t('资历 · 履历 · 指标', 'Tenure · Track · KPI') : t('体量 · 利润 · 风险', 'Scale · Margin · Risk')) + '</span></div>' +
+      profileHtml +
+      '<div class="ed-section-hd"><span>' + (isExec ? t('核心定位与财务杠杆', 'Mandate & Financial Lever') : t('核心护城河与生态锚点', 'Moat & Ecosystem Anchors')) + '</span><span>' + t('FY2026 投研视角', 'FY2026 Lens') + '</span></div>' +
+      metricHtml +
+      '<div class="ed-section-hd"><span>' + (isExec ? t('深度投资视角分析', 'Investment Perspective') : t('商业模式与核心壁垒', 'Business Model & Moat')) + '</span><span>' + t('七年复利视角', '7Y Compounding Lens') + '</span></div>' +
+      summaryHtml +
+      '<div class="ed-section-hd"><span>' + (isExec ? t('关键履历与战略时间线', 'Career & Strategic Timeline') : t('核心里程碑与演进时间线', 'Key Milestones & Evolution')) + '</span><span>' + t('三幕演进轨迹', 'Three-Act Arc') + '</span></div>' +
+      tlHtml +
+      '<div class="ed-section-hd"><span>' + (isExec ? t('同行对标高管对比', 'Peer Executive Benchmark') : t('同行对标业务对比', 'Peer Business Benchmark')) + '</span><span>' + item.peers.length + t(' 项对标 · 左右滑动', ' Counterparts · Swipe') + '</span></div>' +
+      peersHtml;
+
+    bodyEl.scrollTop = 0;
+    const activePill = pillsEl.querySelector('.ed-switch-card.active');
+    if (activePill && activePill.scrollIntoView) {
+      requestAnimationFrame(() => activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }));
+    }
   }
 
   // ==================== STATIC I18N & MASTER RENDER ====================
@@ -5907,7 +6036,7 @@
     document.querySelectorAll('[data-i18n-zh]').forEach(el => {
       const val = isEn() ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
       if (val !== null) {
-        if (val.includes('<strong>')) el.innerHTML = val;
+        if (val.includes('<strong')) el.innerHTML = val;
         else el.textContent = val;
       }
     });
@@ -5987,15 +6116,18 @@
   document.getElementById('btnSankeyCompare').addEventListener('click', () => openSankeyDrawer('fcf'));
   document.getElementById('sdClose').addEventListener('click', closeSankeyDrawer);
   document.getElementById('sankeyDrawerBackdrop').addEventListener('click', closeSankeyDrawer);
+  document.getElementById('sdGrabber').addEventListener('click', closeSankeyDrawer);
   document.getElementById('sdPills').addEventListener('click', e => {
     const p = e.target.closest('[data-sd-key]');
     if (!p) return;
     sdState.key = p.getAttribute('data-sd-key');
+    document.getElementById('sankeyDrawer').setAttribute('data-tone', (SANKEY_DEFS[sdState.key] || SANKEY_DEFS.fcf).tone);
     renderSankeyDrawer();
   });
 
   document.getElementById('edClose').addEventListener('click', closeEntityDrawer);
   document.getElementById('entityDrawerBackdrop').addEventListener('click', closeEntityDrawer);
+  document.getElementById('edGrabber').addEventListener('click', closeEntityDrawer);
   document.getElementById('edPills').addEventListener('click', e => {
     const p = e.target.closest('[data-ed-id]');
     if (!p) return;
@@ -6020,7 +6152,7 @@
     const b = e.target.closest('[data-sf]');
     if (!b) return;
     state.subFilter = b.getAttribute('data-sf');
-    document.querySelectorAll('#subscoreFilters .chip').forEach(x => x.classList.toggle('is-active', x === b));
+    document.querySelectorAll('#subscoreFilters .chip-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     renderSubscores();
   });
 
@@ -6033,9 +6165,8 @@
 
   document.getElementById('btnToggleAnnual').addEventListener('click', () => {
     const w = document.getElementById('annualTableWrap');
-    const hidden = w.style.display === 'none';
-    w.style.display = hidden ? '' : 'none';
-    document.getElementById('btnToggleAnnual').textContent = hidden ? t('收起年度表', 'Collapse Table') : t('展开年度表', 'Expand Table');
+    const isCol = w.classList.toggle('is-collapsed');
+    document.getElementById('btnToggleAnnual').textContent = isCol ? t('展开年度表', 'Expand Table') : t('收起年度表', 'Collapse Table');
   });
 
   document.getElementById('annualTable').addEventListener('click', e => {
@@ -6074,7 +6205,7 @@
     const b = e.target.closest('[data-band]');
     if (!b) return;
     state.wbBand = b.getAttribute('data-band');
-    document.querySelectorAll('#wbBandFilters .chip').forEach(x => x.classList.toggle('is-active', x === b));
+    document.querySelectorAll('#wbBandFilters .chip-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     renderChecklist();
   });
   document.getElementById('checkList').addEventListener('click', e => {
