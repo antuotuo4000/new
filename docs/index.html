@@ -2523,10 +2523,15 @@
 
     /* Scrollable Editorial Body */
     .sd-body {
-      padding: 18px 20px 26px;
+      padding: 18px 20px 28px;
       gap: 20px;
+      min-height: 0;
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+    .sd-body > * {
+      flex-shrink: 0;
+      min-width: 0;
     }
     .sd-body::-webkit-scrollbar { width: 5px; }
     .sd-body::-webkit-scrollbar-thumb {
@@ -2537,6 +2542,7 @@
     /* Hero Focal Card with Feathered Contrast Veil & Subtle Depth Drift */
     .sd-hero {
       position: relative;
+      flex-shrink: 0;
       padding: 18px 18px 16px;
       border-radius: 18px;
       background: linear-gradient(155deg, rgba(16, 22, 36, 0.88) 0%, rgba(10, 14, 24, 0.92) 100%);
@@ -2545,7 +2551,7 @@
         0 14px 34px rgba(0, 0, 0, 0.36),
         inset 0 1px 0 rgba(255, 255, 255, 0.09);
       overflow: hidden;
-      transform: translate3d(0, calc(var(--sd-p) * -6px), 0);
+      transform: translate3d(0, calc(var(--sd-p) * -4px), 0);
       will-change: transform;
     }
     .sd-hero::before {
@@ -2625,11 +2631,12 @@
     .sd-sec-hd {
       position: relative;
       padding: 2px 0;
+      gap: 8px;
     }
     .sd-sec-hd::before {
       content: "";
       position: absolute;
-      inset: -10px -12px;
+      inset: -8px 0;
       background: radial-gradient(closest-side, rgba(6, 10, 18, 0.74) 0%, transparent 100%);
       z-index: 0;
       pointer-events: none;
