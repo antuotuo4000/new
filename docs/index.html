@@ -6953,8 +6953,25 @@
     var btn = e.target.closest('[data-jump-sec]');
     if (btn) jumpTo(btn.getAttribute('data-jump-sec'));
   });
-  document.addEventListener('touchstart', function (e) {
-    if (!e.target.closest('#sankeyContainer') && !e.target.closest('#ch1Chart') && !e.target.closest('#sankeyHoverCard')) hideSankeyCard();
+  function dismissFloatingTipsOnOutside(e) {
+    var tgt = e.target;
+    if (tipEl && tipEl.classList.contains('show')) {
+      if (!tgt || !tgt.closest || !tgt.closest('#chartTooltip')) {
+        hideTip();
+      }
+    }
+    var hoverCard = document.getElementById('sankeyHoverCard');
+    if (hoverCard && hoverCard.classList.contains('show')) {
+      if (!tgt || !tgt.closest || (!tgt.closest('#sankeyHoverCard') && !tgt.closest('.sankey-flow, .sankey-node'))) {
+        hideSankeyCard();
+      }
+    }
+  }
+  document.addEventListener('touchstart', dismissFloatingTipsOnOutside, { passive: true, capture: true });
+  document.addEventListener('pointerdown', dismissFloatingTipsOnOutside, { passive: true, capture: true });
+  window.addEventListener('scroll', function () {
+    if (tipEl && tipEl.classList.contains('show')) hideTip();
+    hideSankeyCard();
   }, { passive: true });
 
   document.getElementById('btnSankeyCompare').addEventListener('click', function () {
