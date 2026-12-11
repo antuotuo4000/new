@@ -388,7 +388,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 24px 12px 24px;
+      padding: 24px 12px 14px;
       position: relative;
     }
     .cover-title-depth {
@@ -476,6 +476,16 @@
       letter-spacing: 0.04em;
     }
     .scroll-cue:hover { background: rgba(231, 188, 116, 0.16); }
+    .cover-cta-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 12px auto 30px;
+      width: 100%;
+    }
+    .cover-cta-wrap .scroll-cue {
+      margin-top: 0;
+    }
 
     /* Editorial Chapter Intro Header (with feathered radial contrast veil) */
     .chapter-head {
@@ -1261,6 +1271,8 @@
       .anchor-v { font-size: 1.08rem; }
       .anchor-s { font-size: 0.66rem; }
       .scroll-cue { margin-top: 16px; padding: 7px 14px; font-size: 0.76rem; }
+      .cover-cta-wrap { margin: 8px auto 20px; }
+      .cover-cta-wrap .scroll-cue { margin-top: 0; }
 
       .chapter-head { margin-bottom: 14px; gap: 10px; padding: 4px 2px; }
       .ch-title { font-size: 1.32rem; }
@@ -3218,6 +3230,745 @@
       }
     }
 
+
+    /* === Apple Executive Leadership Strip (Frameless Single-Row Horizontal Reveal) === */
+    .exec-strip-section {
+      position: relative;
+      width: 100%;
+      margin: 8px auto 20px;
+      padding: 6px 0 8px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      text-align: center;
+    }
+    .exec-strip-hd {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 12px;
+      padding: 0 84px;
+      min-height: 32px;
+      text-align: center;
+    }
+    .exec-strip-label {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      text-align: center;
+    }
+    .exec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .exec-sub-inline {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+    .exec-nav-btns {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exec-nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0.5px solid var(--border-hairline);
+      background: rgba(14, 19, 32, 0.52);
+      color: var(--ink-1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+    }
+    .exec-nav-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-strong);
+      transform: scale(1.05);
+    }
+    .exec-nav-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+    .exec-viewport {
+      position: relative;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+    .exec-track {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      justify-content: safe center;
+      gap: 18px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 10px 28px 12px;
+      cursor: grab;
+      user-select: none;
+    }
+    .exec-track::-webkit-scrollbar {
+      display: none;
+    }
+    .exec-track.is-dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+    }
+    .exec-card {
+      flex: 0 0 182px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px 4px;
+      background: transparent;
+      border: none;
+      scroll-snap-align: center;
+      opacity: 0.18;
+      transform: translateY(8px) scale(0.94);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .exec-card.is-inview {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .exec-card.is-inview:hover .exec-avatar {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow:
+        0 12px 24px rgba(37, 123, 230, 0.36),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
+        0 0 0 1.5px rgba(130, 184, 255, 0.42);
+    }
+    .exec-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #56a8e8 0%, #4b86de 52%, #536bd4 100%);
+      box-shadow:
+        0 8px 18px rgba(37, 123, 230, 0.28),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.34),
+        0 0 0 1px rgba(130, 184, 255, 0.26);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .exec-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    .exec-name {
+      margin-top: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-1);
+      letter-spacing: -0.01em;
+      line-height: 1.28;
+      text-shadow: 0 1px 10px rgba(4, 7, 14, 0.72);
+    }
+    .exec-role {
+      margin-top: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--ink-2);
+      line-height: 1.38;
+      max-width: 184px;
+      text-shadow: 0 1px 8px rgba(4, 7, 14, 0.78);
+    }
+    .exec-role-title {
+      color: var(--ink-2);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .exec-role-desc {
+      color: var(--ink-3);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .exec-strip-hd { padding: 0 74px; }
+      .exec-card { flex: 0 0 154px; }
+      .exec-track { gap: 12px; padding: 8px 16px 10px; }
+      .exec-avatar { width: 64px; height: 64px; }
+      .exec-name { font-size: 0.88rem; }
+      .exec-role { font-size: 0.72rem; }
+      .exec-sub-inline { display: none; }
+    }
+
+    /* === Apple All-Business Ecosystem Strip (Frameless Single-Row Horizontal Reveal) === */
+    .biz-strip-section {
+      position: relative;
+      width: 100%;
+      margin: 4px auto 12px;
+      padding: 2px 0 6px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      text-align: center;
+    }
+    .biz-track {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: safe center;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 6px 28px 10px;
+      cursor: grab;
+      user-select: none;
+    }
+    .biz-track::-webkit-scrollbar {
+      display: none;
+    }
+    .biz-track.is-dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+    }
+    .biz-card {
+      flex: 0 0 258px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 0.5px solid var(--border-hairline);
+      background: rgba(10, 14, 24, 0.42);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      text-align: left;
+      cursor: pointer;
+      scroll-snap-align: center;
+      opacity: 0.18;
+      transform: translateY(8px) scale(0.95);
+      transition:
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+    .biz-card.is-inview {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .biz-card.is-inview:hover {
+      border-color: rgba(98, 174, 255, 0.45);
+      background: rgba(16, 23, 38, 0.62);
+      transform: translateY(-2px);
+    }
+    .biz-card.is-selected {
+      border-color: #3b8ef3;
+      background: rgba(37, 123, 230, 0.14);
+      box-shadow: 0 0 0 1px rgba(59, 142, 243, 0.42), 0 8px 22px rgba(37, 123, 230, 0.18);
+    }
+    .biz-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--blue);
+      background: rgba(98, 174, 255, 0.11);
+      border: 0.5px solid rgba(98, 174, 255, 0.24);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .biz-card.is-selected .biz-badge {
+      background: var(--blue-fill);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 123, 230, 0.36);
+    }
+    .biz-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .biz-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-1);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .biz-stat {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-2);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 560px) {
+      .biz-card { flex: 0 0 228px; padding: 10px 12px; gap: 10px; }
+      .biz-track { gap: 10px; padding: 6px 16px 8px; }
+      .biz-badge { width: 36px; height: 36px; font-size: 0.78rem; }
+      .biz-name { font-size: 0.83rem; }
+      .biz-stat { font-size: 0.70rem; }
+    }
+
+    /* =========================================================================
+       APPLE DESIGN SKILL (HIG) REDESIGN — LEADERSHIP & BUSINESS STRIPS
+       Scoped strictly to #execLeadershipPanel & #bizEcosystemPanel below .hero-detail-grid,
+       preserving the original editorial obsidian hero & audited ledger header above.
+       ========================================================================= */
+    #execLeadershipPanel,
+    #bizEcosystemPanel {
+      --hig-bg-cell: #1c1c1e;
+      --hig-bg-elevated: #2c2c2e;
+      --hig-bg-hover: #252528;
+      --hig-label: #ffffff;
+      --hig-label-2: rgba(235, 235, 245, 0.68);
+      --hig-border: rgba(255, 255, 255, 0.11);
+      --hig-accent: #0a84ff;
+      --hig-accent-fill: #0974df;
+      --hig-accent-text: #4da3ff;
+      --hig-accent-tint: rgba(10, 132, 255, 0.16);
+      --hig-glass-bg: rgba(44, 44, 46, 0.68);
+      --hig-glass-bg-hover: rgba(68, 68, 72, 0.78);
+      --hig-glass-border: rgba(255, 255, 255, 0.18);
+      --hig-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --hig-ease: cubic-bezier(0.32, 0.72, 0, 1);
+      font-family: var(--hig-font);
+    }
+
+    /* Original cover spacing with CTA button centered above .hero-detail-grid */
+    #ch-00 .cover-stage-open {
+      padding: 24px 12px 14px;
+    }
+    #ch-00 .cover-cta-wrap {
+      margin: 18px auto 26px;
+    }
+
+    /* Section Headers & Liquid Glass Scroll Controls */
+    #execLeadershipPanel {
+      margin: 28px auto 22px;
+      padding: 0;
+    }
+    #bizEcosystemPanel {
+      margin: 4px auto 12px;
+      padding: 0;
+    }
+    #execLeadershipPanel .exec-strip-hd,
+    #bizEcosystemPanel .exec-strip-hd {
+      padding: 0 96px;
+      margin: 0 auto 14px;
+      min-height: 38px;
+    }
+    #execLeadershipPanel .exec-strip-label,
+    #bizEcosystemPanel .exec-strip-label {
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(12, 12, 14, 0.62);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+    }
+    #execLeadershipPanel .exec-kicker,
+    #bizEcosystemPanel .exec-kicker {
+      font-family: var(--hig-font);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--hig-accent-text);
+    }
+    #execLeadershipPanel .exec-sub-inline,
+    #bizEcosystemPanel .exec-sub-inline {
+      font-family: var(--hig-font);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: rgba(235, 235, 245, 0.76);
+    }
+    #execLeadershipPanel .exec-nav-btns,
+    #bizEcosystemPanel .exec-nav-btns {
+      gap: 8px;
+    }
+    #execLeadershipPanel .exec-nav-btn,
+    #bizEcosystemPanel .exec-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--hig-glass-bg);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 0.5px solid var(--hig-glass-border);
+      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+      color: var(--hig-label);
+      font-size: 1.125rem;
+      line-height: 1;
+      transition: background 0.2s var(--hig-ease), transform 0.2s var(--hig-ease), opacity 0.2s var(--hig-ease);
+    }
+    #execLeadershipPanel .exec-nav-btn:hover:not(:disabled),
+    #bizEcosystemPanel .exec-nav-btn:hover:not(:disabled) {
+      background: var(--hig-glass-bg-hover);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: scale(1.04);
+    }
+    #execLeadershipPanel .exec-nav-btn:active:not(:disabled),
+    #bizEcosystemPanel .exec-nav-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    #execLeadershipPanel .exec-nav-btn:disabled,
+    #bizEcosystemPanel .exec-nav-btn:disabled {
+      opacity: 0.32;
+    }
+
+    /* Leadership Opaque Grouped Cards */
+    #execLeadershipPanel .exec-track {
+      gap: 12px;
+      padding: 6px 28px 10px;
+    }
+    #execLeadershipPanel .exec-card {
+      flex: 0 0 176px;
+      padding: 18px 14px 16px;
+      border-radius: 20px;
+      background: var(--hig-bg-cell);
+      border: 0.5px solid var(--hig-border);
+      box-shadow: none;
+      transition:
+        opacity 0.35s var(--hig-ease),
+        transform 0.35s var(--hig-ease),
+        background 0.2s var(--hig-ease),
+        border-color 0.2s var(--hig-ease);
+    }
+    #execLeadershipPanel .exec-card.is-inview:hover {
+      background: var(--hig-bg-hover);
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+    #execLeadershipPanel .exec-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #3a8dff 0%, #0974df 100%);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.28);
+      transition: transform 0.25s var(--hig-ease);
+    }
+    #execLeadershipPanel .exec-card.is-inview:hover .exec-avatar {
+      transform: scale(1.03);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.36);
+    }
+    #execLeadershipPanel .exec-name {
+      margin-top: 12px;
+      font-family: var(--hig-font);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--hig-label);
+      text-shadow: none;
+    }
+    #execLeadershipPanel .exec-role {
+      margin-top: 3px;
+      font-family: var(--hig-font);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: rgba(235, 235, 245, 0.82);
+      text-shadow: none;
+    }
+    #execLeadershipPanel .exec-role-desc {
+      margin-top: 4px;
+      font-family: var(--hig-font);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--hig-label-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Business Pillars Opaque Grouped Cards */
+    #bizEcosystemPanel .biz-track {
+      gap: 12px;
+      padding: 6px 28px 10px;
+    }
+    #bizEcosystemPanel .biz-card {
+      flex: 0 0 264px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--hig-bg-cell);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: 0.5px solid var(--hig-border);
+      box-shadow: none;
+      transition:
+        opacity 0.35s var(--hig-ease),
+        transform 0.35s var(--hig-ease),
+        background 0.2s var(--hig-ease),
+        border-color 0.2s var(--hig-ease);
+    }
+    #bizEcosystemPanel .biz-card.is-inview:hover {
+      background: var(--hig-bg-hover);
+      border-color: rgba(255, 255, 255, 0.20);
+      transform: translateY(-1px);
+    }
+    #bizEcosystemPanel .biz-card.is-selected {
+      background: var(--hig-bg-elevated);
+      border-color: var(--hig-accent);
+      box-shadow: none;
+    }
+    #bizEcosystemPanel .biz-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-family: var(--hig-font);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--hig-accent-text);
+      background: var(--hig-accent-tint);
+      border: none;
+    }
+    #bizEcosystemPanel .biz-card.is-selected .biz-badge {
+      background: var(--hig-accent-fill);
+      color: var(--hig-label);
+      border: none;
+    }
+    #bizEcosystemPanel .biz-name {
+      font-family: var(--hig-font);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--hig-label);
+      letter-spacing: -0.01em;
+    }
+    #bizEcosystemPanel .biz-stat {
+      font-family: var(--hig-font);
+      font-size: 0.75rem;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--hig-label-2);
+      margin-top: 3px;
+    }
+
+    @media (max-width: 720px) {
+      #execLeadershipPanel .exec-nav-btn,
+      #bizEcosystemPanel .exec-nav-btn {
+        width: 44px;
+        height: 44px;
+      }
+      #execLeadershipPanel .exec-strip-hd,
+      #bizEcosystemPanel .exec-strip-hd {
+        padding: 0 104px;
+        min-height: 44px;
+      }
+    }
+    @media (max-width: 560px) {
+      #execLeadershipPanel .exec-card {
+        flex: 0 0 156px;
+        padding: 14px 12px;
+      }
+      #execLeadershipPanel .exec-avatar {
+        width: 60px;
+        height: 60px;
+      }
+      #bizEcosystemPanel .biz-card {
+        flex: 0 0 236px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #execLeadershipPanel .exec-card,
+      #execLeadershipPanel .exec-avatar,
+      #bizEcosystemPanel .biz-card,
+      #execLeadershipPanel .exec-nav-btn,
+      #bizEcosystemPanel .exec-nav-btn {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* === Entity Analysis Sheet (PC Right Drawer / Mobile Bottom Sheet, matches .sankey-drawer) === */
+    #execLeadershipPanel .exec-card {
+      cursor: pointer;
+    }
+    #execLeadershipPanel .exec-card.is-selected {
+      background: var(--hig-bg-elevated);
+      border-color: var(--hig-accent);
+      box-shadow: none;
+    }
+    #execLeadershipPanel .exec-card:focus-visible,
+    #bizEcosystemPanel .biz-card:focus-visible {
+      outline: 2px solid var(--hig-accent);
+      outline-offset: 2px;
+    }
+    .ed-hero-card {
+      background: #1c1c1e;
+      border: 0.5px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ed-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ed-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #3a8dff 0%, #0974df 100%);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.28);
+    }
+    .ed-avatar svg { width: 100%; height: 100%; display: block; }
+    .ed-code {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0974df;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .ed-hero-meta { min-width: 0; flex: 1; }
+    .ed-hero-name {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .ed-hero-role {
+      margin-top: 3px;
+      font-size: 0.8125rem;
+      color: rgba(235, 235, 245, 0.72);
+      line-height: 1.4;
+    }
+    .ed-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ed-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #2c2c2e;
+      color: rgba(235, 235, 245, 0.86);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .ed-section-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(235, 235, 245, 0.65);
+      padding: 2px 2px 0;
+    }
+    .ed-grouped-card {
+      background: #1c1c1e;
+      border: 0.5px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .ed-metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 0.5px solid rgba(84, 84, 88, 0.58);
+    }
+    .ed-metric-row:last-child { border-bottom: none; }
+    .ed-mk {
+      font-size: 0.8125rem;
+      color: rgba(235, 235, 245, 0.68);
+      flex-shrink: 0;
+    }
+    .ed-mv {
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-align: right;
+      line-height: 1.38;
+    }
+    .ed-mv.is-accent { color: #4da3ff; }
+    .ed-mv.is-green { color: #30d158; }
+    .ed-mv.is-orange { color: #ff9f0a; }
+    .ed-callout {
+      background: rgba(10, 132, 255, 0.11);
+      border: 0.5px solid rgba(77, 163, 255, 0.28);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgba(235, 235, 245, 0.92);
+    }
+    .ed-point-row {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 0.5px solid rgba(84, 84, 88, 0.55);
+      font-size: 0.84rem;
+      line-height: 1.56;
+      color: rgba(235, 235, 245, 0.86);
+    }
+    .ed-point-row:last-child { border-bottom: none; }
+    .ed-pnum {
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #4da3ff;
+      padding-top: 2px;
+    }
   </style>
 </head>
 <body>
@@ -3300,8 +4051,11 @@
                 <div class="anchor-s">缩股 -31.3% · EPS 3.90×</div>
               </div>
             </div>
-            <button class="scroll-cue" id="btnStartExplore" type="button">直达 40 季度动态图表 ↓</button>
           </div>
+        </div>
+
+        <div class="cover-cta-wrap">
+          <button class="scroll-cue" id="btnStartExplore" type="button">直达 40 季度动态图表 ↓</button>
         </div>
 
         <div class="hero-detail-grid">
@@ -3326,6 +4080,38 @@
               <span id="ledgerHeadRight">FY17–FY26 (40Q)</span>
             </div>
             <div class="ledger-list" id="ledgerBody"></div>
+          </div>
+        </div>
+
+        <div class="exec-strip-section" id="execLeadershipPanel" aria-label="苹果全部高管团队">
+          <div class="exec-strip-hd">
+            <div class="exec-strip-label">
+              <span class="exec-kicker">APPLE LEADERSHIP · 17 EXECUTIVES</span>
+              <span class="exec-sub-inline">横向滑动 · 点击任意高管展开深度分析</span>
+            </div>
+            <div class="exec-nav-btns" aria-label="横向滚动控制">
+              <button class="exec-nav-btn" id="execPrevBtn" type="button" aria-label="向左滚动高管">‹</button>
+              <button class="exec-nav-btn" id="execNextBtn" type="button" aria-label="向右滚动高管">›</button>
+            </div>
+          </div>
+          <div class="exec-viewport">
+            <div class="exec-track" id="execGrid" tabindex="0" aria-label="苹果全部 17 位高管横向列表"></div>
+          </div>
+        </div>
+
+        <div class="biz-strip-section" id="bizEcosystemPanel" aria-label="苹果全部业务矩阵">
+          <div class="exec-strip-hd">
+            <div class="exec-strip-label">
+              <span class="exec-kicker">APPLE BUSINESSES · 12 CORE PILLARS</span>
+              <span class="exec-sub-inline">横向滑动 · 点击任意业务展开深度分析（FY26 审计口径）</span>
+            </div>
+            <div class="exec-nav-btns" aria-label="业务横向滚动控制">
+              <button class="exec-nav-btn" id="bizPrevBtn" type="button" aria-label="向左滚动业务">‹</button>
+              <button class="exec-nav-btn" id="bizNextBtn" type="button" aria-label="向右滚动业务">›</button>
+            </div>
+          </div>
+          <div class="exec-viewport">
+            <div class="biz-track" id="bizGrid" tabindex="0" aria-label="苹果全部 12 大业务横向列表"></div>
           </div>
         </div>
       </div>
@@ -3691,6 +4477,31 @@
       <div class="sd-pills" id="sdPills" role="tablist" aria-label="切换对比指标"></div>
     </div>
     <div class="sd-body" id="sdBody"></div>
+  </aside>
+  <div class="sankey-drawer-backdrop" id="entityDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="sankey-drawer" id="entityDrawer" data-tone="revenue" role="dialog" aria-modal="true" aria-labelledby="edTitle" aria-hidden="true">
+    <button class="sd-grabber-wrap" id="edGrabber" type="button" aria-label="切换抽屉高度或向下轻扫关闭"><span class="sd-grabber" aria-hidden="true"></span></button>
+    <div class="sd-head">
+      <div class="sd-head-main">
+        <div class="sd-kicker">
+          <span class="sd-tag" id="edKickerTag">管理层深度分析</span>
+          <span class="sd-period-tag" id="edSubTag">FY2026</span>
+        </div>
+        <h3 class="sd-title" id="edTitle">Tim Cook</h3>
+      </div>
+      <div class="sd-head-actions">
+        <button class="sd-close" id="edClose" type="button" aria-label="关闭分析抽屉">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="2.5" y1="2.5" x2="11.5" y2="11.5"/>
+            <line x1="11.5" y1="2.5" x2="2.5" y2="11.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="sd-pills-wrap">
+      <div class="sd-pills" id="edPills" role="tablist" aria-label="快速切换分析对象"></div>
+    </div>
+    <div class="sd-body" id="edBody"></div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -5976,7 +6787,973 @@
     });
   })();
 
+  // === Apple Executive Leadership Showcase (17 Verified Leaders, Late 2026) ===
+  const APPLE_EXECS = [
+    {
+      id: 'tim-cook',
+      name: 'Tim Cook',
+      role: '执行董事长 · 前任 CEO 与战略舵手',
+      enTitle: 'Executive Chair, Board of Directors',
+      group: 'core',
+      avatar: { skin: '#f6d8c0', hair: '#d8dce3', style: 'short-part', glasses: true, beard: false, jacket: '#495a88', shirt: '#ffffff' }
+    },
+    {
+      id: 'john-ternus',
+      name: 'John Ternus',
+      role: '首席执行官 CEO · 硬件出身新掌门',
+      enTitle: 'Chief Executive Officer',
+      group: 'core',
+      avatar: { skin: '#f5d5bb', hair: '#5a4638', style: 'short-crop', glasses: false, beard: 'stubble', jacket: '#3d517f', shirt: '#eef4ff' }
+    },
+    {
+      id: 'kevan-parekh',
+      name: 'Kevan Parekh',
+      role: '高级副总裁兼 CFO · 资本与毛利大管家',
+      enTitle: 'Senior Vice President, Chief Financial Officer',
+      group: 'core',
+      avatar: { skin: '#d8a67e', hair: '#2e2b2b', style: 'short-part', glasses: true, beard: false, jacket: '#455785', shirt: '#ffffff' }
+    },
+    {
+      id: 'sabih-khan',
+      name: 'Sabih Khan',
+      role: '首席运营官 COO · 全球供应链总控',
+      enTitle: 'Chief Operating Officer',
+      group: 'core',
+      avatar: { skin: '#d5a078', hair: '#525660', style: 'short-side', glasses: false, beard: false, jacket: '#42527c', shirt: '#f0f4ff' }
+    },
+    {
+      id: 'johny-srouji',
+      name: 'Johny Srouji',
+      role: '首席硬件官 CHO · 自研芯片架构师',
+      enTitle: 'Chief Hardware Officer',
+      group: 'core',
+      avatar: { skin: '#e8be9c', hair: '#8d929c', style: 'receding', glasses: false, beard: false, jacket: '#3b4a73', shirt: '#dbe7ff' }
+    },
+    {
+      id: 'craig-federighi',
+      name: 'Craig Federighi',
+      role: '软件工程 SVP · iOS 与 AI 系统总师',
+      enTitle: 'Senior Vice President, Software Engineering',
+      group: 'core',
+      avatar: { skin: '#f4d3b8', hair: '#9da5b4', style: 'wavy-swept', glasses: false, beard: false, jacket: '#465889', shirt: '#ffffff' }
+    },
+    {
+      id: 'eddy-cue',
+      name: 'Eddy Cue',
+      role: '服务与健康 SVP · 千亿服务飞轮推手',
+      enTitle: 'Senior Vice President, Services and Health',
+      group: 'core',
+      avatar: { skin: '#ecc3a0', hair: '#7c818c', style: 'short-crop', glasses: false, beard: false, jacket: '#4a5d8c', shirt: '#eef4ff' }
+    },
+    {
+      id: 'greg-joswiak',
+      name: 'Greg “Joz” Joswiak',
+      role: '全球营销 SVP · 产品叙事核心操盘',
+      enTitle: 'Senior Vice President, Worldwide Marketing',
+      group: 'core',
+      avatar: { skin: '#f5d6bc', hair: '#cfd5df', style: 'short-part', glasses: false, beard: false, jacket: '#3e507c', shirt: '#ffffff' }
+    },
+    {
+      id: 'deirdre-obrien',
+      name: "Deirdre O'Brien",
+      role: '零售与人力 SVP · 全球门店与组织掌舵',
+      enTitle: 'Senior Vice President, Retail + People',
+      group: 'core',
+      avatar: { skin: '#f6d8c0', hair: '#d9a94f', style: 'bob-soft', glasses: false, beard: false, jacket: '#4c5f91', shirt: '#ffffff' }
+    },
+    {
+      id: 'jennifer-newstead',
+      name: 'Jennifer Newstead',
+      role: '法务与政企 SVP · 全球合规与监管总顾问',
+      enTitle: 'Senior Vice President, General Counsel and Government Affairs',
+      group: 'core',
+      avatar: { skin: '#f7d9c2', hair: '#e8c057', style: 'bob-long', glasses: false, beard: false, jacket: '#475987', shirt: '#ffffff' }
+    },
+    {
+      id: 'phil-schiller',
+      name: 'Phil Schiller',
+      role: 'Apple Fellow · App Store 与发布会元老',
+      enTitle: 'Apple Fellow',
+      group: 'vp',
+      avatar: { skin: '#f3d1b6', hair: '#c8ced8', style: 'receding', glasses: false, beard: false, jacket: '#3f517e', shirt: '#eef4ff' }
+    },
+    {
+      id: 'molly-anderson',
+      name: 'Molly Anderson',
+      role: '工业设计 VP · 硬件美学领衔人',
+      enTitle: 'Vice President, Industrial Design',
+      group: 'vp',
+      avatar: { skin: '#f6d8c0', hair: '#7e553b', style: 'bob-long', glasses: false, beard: false, jacket: '#485b8a', shirt: '#ffffff' }
+    },
+    {
+      id: 'steve-lemay',
+      name: 'Steve Lemay',
+      role: '人机交互设计 VP · 界面体验掌舵者',
+      enTitle: 'Vice President, Human Interface Design',
+      group: 'vp',
+      avatar: { skin: '#f4d3b8', hair: '#6c5a4b', style: 'short-side', glasses: true, beard: 'stubble', jacket: '#3e4f7a', shirt: '#eef4ff' }
+    },
+    {
+      id: 'isabel-ge-mahe',
+      name: 'Isabel Ge Mahe',
+      role: '大中华区董事总经理 · 区域业务掌门',
+      enTitle: 'Vice President and Managing Director of Greater China',
+      group: 'vp',
+      avatar: { skin: '#f4d4b7', hair: '#2c2c34', style: 'bob-soft', glasses: false, beard: false, jacket: '#4c5f91', shirt: '#ffffff' }
+    },
+    {
+      id: 'mike-fenger',
+      name: 'Mike Fenger',
+      role: '全球销售 VP · 商业渠道总负责人',
+      enTitle: 'Vice President, Worldwide Sales',
+      group: 'vp',
+      avatar: { skin: '#f2cfb4', hair: '#b7bec9', style: 'short-part', glasses: false, beard: false, jacket: '#435582', shirt: '#ffffff' }
+    },
+    {
+      id: 'tor-myhren',
+      name: 'Tor Myhren',
+      role: '营销传播 VP · 品牌创意总导演',
+      enTitle: 'Vice President, Marketing Communications',
+      group: 'vp',
+      avatar: { skin: '#f5d4b9', hair: '#4a3d34', style: 'short-crop', glasses: true, beard: 'full', jacket: '#3c4d78', shirt: '#eef4ff' }
+    },
+    {
+      id: 'kristin-huguet-quayle',
+      name: 'Kristin Huguet Quayle',
+      role: '全球传播 VP · 公关与声誉掌门',
+      enTitle: 'Vice President, Worldwide Communications',
+      group: 'vp',
+      avatar: { skin: '#f7d9c2', hair: '#c9934c', style: 'bob-soft', glasses: false, beard: false, jacket: '#4a5d8e', shirt: '#ffffff' }
+    }
+  ];
+
+  function buildExecAvatarSvg(exec) {
+    const a = exec.avatar;
+    const cid = 'exec-clip-' + exec.id;
+    let hairBack = '';
+    let hairFront = '';
+
+    if (a.style === 'bob-soft') {
+      hairBack = `<path d="M19 42 C19 20, 27 14, 40 14 C53 14, 61 20, 61 42 L60 52 C57 54, 52 54, 49 52 L31 52 C28 54, 23 54, 20 52 Z" fill="${a.hair}"/>`;
+      hairFront = `<path d="M25 32 C27 21, 34 18, 41 18 C49 18, 54 22, 55 32 C51 26, 46 24, 40 24 C34 24, 29 26, 25 32 Z" fill="${a.hair}"/>`;
+    } else if (a.style === 'bob-long') {
+      hairBack = `<path d="M18 45 C18 20, 26 13, 40 13 C54 13, 62 20, 62 45 L61 56 C57 57, 52 56, 50 53 L30 53 C28 56, 23 57, 19 56 Z" fill="${a.hair}"/>`;
+      hairFront = `<path d="M24 33 C26 20, 33 17, 40 17 C48 17, 54 21, 56 33 C51 26, 45 23, 39 24 C33 25, 28 27, 24 33 Z" fill="${a.hair}"/>`;
+    } else if (a.style === 'wavy-swept') {
+      hairBack = `<path d="M22 38 C20 20, 28 13, 41 13 C53 13, 60 20, 58 38 L55 43 L25 43 Z" fill="${a.hair}"/>`;
+      hairFront = `<path d="M24 33 C25 20, 34 16, 44 17 C52 18, 57 24, 56 33 C51 27, 45 25, 37 26 C31 27, 27 29, 24 33 Z" fill="${a.hair}"/>`;
+    } else if (a.style === 'receding') {
+      hairBack = `<path d="M23 39 C23 27, 27 21, 32 20 L48 20 C53 21, 57 27, 57 39 L54 42 L26 42 Z" fill="${a.hair}"/>`;
+      hairFront = `<path d="M24 33 C25 25, 28 22, 31 23 C28 26, 27 30, 26 34 Z M56 33 C55 25, 52 22, 49 23 C52 26, 53 30, 54 34 Z" fill="${a.hair}"/>`;
+    } else if (a.style === 'short-side') {
+      hairBack = `<path d="M23 39 C23 22, 30 16, 40 16 C50 16, 57 22, 57 39 Z" fill="${a.hair}"/>`;
+      hairFront = `<path d="M25 32 C27 22, 34 18, 43 19 C50 20, 55 24, 55 32 C49 26, 42 25, 34 26 C29 27, 27 29, 25 32 Z" fill="${a.hair}"/>`;
+    } else if (a.style === 'short-crop') {
+      hairBack = `<path d="M24 39 C24 22, 30 16, 40 16 C50 16, 56 22, 56 39 Z" fill="${a.hair}"/>`;
+      hairFront = `<path d="M25 31 C27 22, 33 19, 40 19 C47 19, 53 22, 55 31 C50 26, 45 25, 40 25 C35 25, 30 26, 25 31 Z" fill="${a.hair}"/>`;
+    } else {
+      // short-part
+      hairBack = `<path d="M23 39 C23 21, 30 15, 40 15 C50 15, 57 21, 57 39 Z" fill="${a.hair}"/>`;
+      hairFront = `<path d="M25 32 C26 22, 33 18, 42 18 C50 18, 55 23, 55 32 C50 26, 44 24, 37 25 C31 26, 27 28, 25 32 Z" fill="${a.hair}"/>`;
+    }
+
+    const glassesSvg = a.glasses
+      ? `<g stroke="#39445a" stroke-width="1.45" fill="rgba(255,255,255,0.16)">
+           <rect x="28.5" y="34.5" width="9.2" height="6.8" rx="3.1"/>
+           <rect x="42.3" y="34.5" width="9.2" height="6.8" rx="3.1"/>
+           <line x1="37.7" y1="37.8" x2="42.3" y2="37.8"/>
+         </g>`
+      : '';
+
+    const beardSvg = a.beard === 'full'
+      ? `<path d="M27.5 41 C28 49.5, 33.5 53.5, 40 53.5 C46.5 53.5, 52 49.5, 52.5 41 C50.5 45.5, 46 47.8, 40 47.8 C34 47.8, 29.5 45.5, 27.5 41 Z" fill="${a.hair}" opacity="0.82"/>`
+      : a.beard === 'stubble'
+      ? `<path d="M28.5 42.5 C29.5 49, 34 52.2, 40 52.2 C46 52.2, 50.5 49, 51.5 42.5 C49.5 46, 45.5 48, 40 48 C34.5 48, 30.5 46, 28.5 42.5 Z" fill="${a.hair}" opacity="0.24"/>`
+      : '';
+
+    return `<svg viewBox="0 0 80 80" role="img" aria-label="${exec.name}">
+      <defs>
+        <clipPath id="${cid}"><circle cx="40" cy="40" r="39"/></clipPath>
+      </defs>
+      <g clip-path="url(#${cid})">
+        ${hairBack}
+        <path d="M14 78 C15 62, 25 55, 40 55 C55 55, 65 62, 66 78 Z" fill="${a.jacket}"/>
+        <polygon points="34,55 46,55 40,65" fill="${a.shirt}"/>
+        <rect x="36" y="48" width="8" height="9" rx="3.5" fill="${a.skin}"/>
+        <ellipse cx="40" cy="38.5" rx="13.5" ry="15" fill="${a.skin}"/>
+        ${beardSvg}
+        ${hairFront}
+        <circle cx="34.5" cy="37.8" r="1.75" fill="#354259"/>
+        <circle cx="45.5" cy="37.8" r="1.75" fill="#354259"/>
+        <path d="M35.5 44.2 Q40 47.4 44.5 44.2" fill="none" stroke="#9e6d5c" stroke-width="1.8" stroke-linecap="round"/>
+        ${glassesSvg}
+      </g>
+    </svg>`;
+  }
+
+  const EXEC_ANALYSES = {
+    'tim-cook': {
+      domain: '董事会治理 · 长期资本与接班平稳过渡',
+      lever: '10 年累计回馈股东 $915.3B（102.2% FCF）',
+      weight: '最高战略锚点 · 治理延续性',
+      summary: '作为苹果从硬件周期股蜕变为 50% 毛利生态复利机器的总设计师，Tim Cook 转任执行董事长后聚焦资本配置纪律、全球地缘政治协调与核心管理层平稳交接，确保“自研芯片 + 服务飞轮 + 激进回购”三大底层飞轮不发生战略漂移。',
+      points: [
+        '任内推动苹果 10 年累计创收 $3.46 万亿，市值与稀释 EPS 实现跨周期复利扩张。',
+        '主导“净现金中性”资本政策，十年缩股 31.3%，把 2.09× 营收增长放大为 3.90× 稀释 EPS。',
+        '投资观察重点：董事会层面持续把关印度/东南亚供应链多元化与 AI 基础设施 CapEx 节奏。'
+      ],
+      tags: ['资本配置纪律', '供应链韧性', '治理平稳过渡']
+    },
+    'john-ternus': {
+      domain: '全公司战略与产品路线图总负责',
+      lever: '硬件高端化 + Apple Silicon 换机周期',
+      weight: '核心掌舵人 · 下一十年增长引擎',
+      summary: '硬件工程出身的新任 CEO，深度主导过 iPhone、iPad、Mac 全线向 Apple Silicon 迁移。其核心使命是在高毛利服务底座稳固的基础上，以端侧 AI 硬件换机潮与新形态终端（可折叠、空间计算与可穿戴 AI）开启下一轮硬件 ASP 与装机量双升。',
+      points: [
+        '深谙产品研发与成本工程平衡，保障 Pro 系列高端化对综合毛利率的持续正向拉动。',
+        '统筹硬件、芯片与 Apple Intelligence 协同落地，缩短从技术突破到规模化量产的周期。',
+        '投资观察重点：首任期内的 AI 换机周期兑现度，以及新硬件品类的商业化破局节奏。'
+      ],
+      tags: ['硬件出身 CEO', '端侧 AI 换机', '产品周期掌控']
+    },
+    'kevan-parekh': {
+      domain: '全球财务、毛利率管理与资本回报',
+      lever: 'FY26 综合毛利率 48.79%（Q3 破 50.06%）',
+      weight: '利润率与回购执行核心',
+      summary: '接棒 Luca Maestri 的首席财务官，长期深耕苹果财务规划、定价与投资者关系。面对 AI 时代算力投入上升与汇率波动，其核心价值在于守住 48%–50% 毛利率中枢，维持轻资产高 FCF 转化（105.4%）并精准执行每年近千亿美元规模的回购与分红。',
+      points: [
+        '将 CapEx 占营收比严控在 3.1% 左右，在科技巨头 AI 军备竞赛中保持罕见的资本效率。',
+        '通过产品组合定价与服务高毛利对冲，推动综合毛利率十年抬升 +1,032 bps。',
+        '投资观察重点：AI 云端算力折旧对毛利率的边际影响，以及净现金中性目标下的回购节奏。'
+      ],
+      tags: ['毛利率中枢', '105% FCF 转化', '轻资产 AI 策略']
+    },
+    'sabih-khan': {
+      domain: '全球供应链、制造与履约体系',
+      lever: '存货周转效率与 BOM 成本护城河',
+      weight: '全球制造与关税风险缓冲垫',
+      summary: '执掌苹果全球最复杂、最精密的硬件供应链与运营网络。在关税摩擦与地缘格局重塑背景下，通过“中国精密制造核心 + 印度/越南产能增量”的双轨布局，保障每年逾 2 亿部 iPhone 及全系新品的良率、交付与成本优势。',
+      points: [
+        '极致的负营运资本周期管理，是苹果 FCF 转化率长期高于 100% 的幕后关键支点。',
+        '主导高端钛金属、OLED 与先进封装产能锁定，构筑竞争对手难以复制的规模采购壁垒。',
+        '投资观察重点：跨区域制造迁移过程中的良率爬坡与单位制造成本控制。'
+      ],
+      tags: ['全球供应链', '负营运资本', '产能多元化']
+    },
+    'johny-srouji': {
+      domain: 'Apple Silicon 自研芯片与底层硬件架构',
+      lever: '自研 SoC 替代外购 · 硬件毛利跃升核心',
+      weight: '最深技术护城河 · 不可替代度极高',
+      summary: '苹果自研芯片帝国（A 系列、M 系列、自研基带与无线芯片）的灵魂架构师。芯片自研不仅在每瓦性能上建立代差，更直接将原本流向第三方芯片商的利润留在苹果体内，是驱动硬件毛利率系统性上台阶的根本引擎。',
+      points: [
+        'M1–M4 与 A 系列持续领先的 NPU/统一内存架构，为端侧本地大模型推理提供天然优势。',
+        '自研蜂窝基带与射频芯片逐步导入，进一步降低 BOM 成本并提升整机续航与集成度。',
+        '投资观察重点：先进制程（2nm/3nm）产能锁定成本及自研数据中心 AI 芯片进展。'
+      ],
+      tags: ['Apple Silicon', '每瓦性能代差', 'BOM 毛利释放']
+    },
+    'craig-federighi': {
+      domain: 'iOS / macOS / iPadOS 与 Apple Intelligence 系统工程',
+      lever: '23.5 亿+ 活跃设备生态粘性与换机门槛',
+      weight: '软件体验与端云 AI 融合总师',
+      summary: '统领苹果全平台操作系统与系统级 AI 落地。通过将 Apple Intelligence 深度嵌入 iOS 与 macOS 底层，并结合 Private Cloud Compute 隐私架构，把 AI 从单一聊天框转化为提升全生态留存率与 Pro 机型升级意愿的系统级能力。',
+      points: [
+        '跨设备无缝接力与生态闭环，是苹果维持行业最低用户流失率的核心软件护城河。',
+        '主导新一代 Siri 与端侧个人情境理解，决定苹果能否在 AI 入口争夺战中守住高频交互权。',
+        '投资观察重点：系统级 AI 功能的全球多语言落地节奏与用户日活渗透率。'
+      ],
+      tags: ['全平台 OS', 'Apple Intelligence', '生态高留存']
+    },
+    'eddy-cue': {
+      domain: 'Services 服务生态与数字健康平台',
+      lever: 'FY26 服务营收 $123.3B · 毛利率 75.95%',
+      weight: '估值重估的核心现金牛',
+      summary: '执掌苹果利润率最高、确定性最强的服务板块，涵盖 iCloud、Apple Music、TV+、Apple Pay、广告及健康服务。连续 40 季度实现同比零下滑，服务收入占比提升是苹果估值中枢从 15× 跃升至 30×+ 的最关键驱动力。',
+      points: [
+        '十年间服务年营收由 $29.98B 增至 $123.30B（4.11×），毛利率稳定在 75% 附近。',
+        '通过 Apple One 捆绑订阅与付费账户规模扩张，显著拉高单设备生命周期价值（LTV）。',
+        '投资观察重点：搜索授权分成与 App Store 费率监管变化下的服务增速韧性。'
+      ],
+      tags: ['40 季零下滑', '75.95% 毛利率', '订阅 LTV 扩张']
+    },
+    'greg-joswiak': {
+      domain: '全球产品营销、定价分层与新品叙事',
+      lever: 'Pro 系列高端定价权与 ASP 持续上移',
+      weight: '品牌溢价与高端心智操盘手',
+      summary: '拥有数十年苹果经验的全球营销总舵手，负责所有核心产品线的市场定位、阶梯定价与发布节奏。通过清晰的 Standard / Pro / Ultra 产品分层策略，成功引导存量用户在换机周期中持续向上迁移。',
+      points: [
+        '精准打造“芯片代差 + 影像系统 + 钛金属材质”价值锚点，稳固 iPhone 高端市场统治力。',
+        '将隐私安全与生态协同转化为具象消费心智，降低价格敏感度并减少促销折让。',
+        '投资观察重点：在成熟换机周期下，如何围绕 AI 体验构建足够强的新机升级理由。'
+      ],
+      tags: ['高端定价权', '产品阶梯分层', '品牌心智']
+    },
+    'deirdre-obrien': {
+      domain: '全球直营零售网络（Apple Store）与组织人才',
+      lever: '高坪效直营渠道 · 以旧换新与分期转化',
+      weight: '直达消费者的品牌体验终局',
+      summary: '同时掌管全球逾 500 家 Apple Store 线上线下直营零售与人力资源体系。直营体系不仅是全球单位坪效最高的零售标杆，更是以旧换新（Trade In）、分期金融与 AppleCare+ 高毛利附加服务的转化中枢。',
+      points: [
+        '通过线上线下无缝履约与专业体验服务，显著提升高端机型与生态配件的连带率。',
+        '在印度、拉美等新兴高增长市场加速布局直营旗舰店，直接收割中产消费升级红利。',
+        '投资观察重点：新兴市场直营扩店效率及核心研发人才在 AI 竞争中的留存率。'
+      ],
+      tags: ['全球直营零售', 'Trade In 转化', '组织稳定性']
+    },
+    'jennifer-newstead': {
+      domain: '全球法务、反垄断应对与政府事务',
+      lever: 'App Store 抽成体系与平台规则防线',
+      weight: '监管风险与合规护盾',
+      summary: '负责苹果在全球范围内最具挑战性的反垄断诉讼、欧盟 DMA 合规、美国司法部诉讼与数据隐私监管沟通。其谈判与合规架构设计直接关系到高毛利服务业务（特别是 App Store 与默认搜索合作）的长期盈利稳定性。',
+      points: [
+        '在欧盟、日本、美国多线监管压力下，通过分级技术费率与安全审核机制尽量保住生态变现。',
+        '深度参与全球 AI 监管与跨境数据合规框架，为 Apple Intelligence 全球上线扫清障碍。',
+        '投资观察重点：欧美反垄断裁决对服务业务抽成率及默认分发协议的实质财务影响。'
+      ],
+      tags: ['全球反垄断', 'DMA 合规', '服务利润防线']
+    },
+    'phil-schiller': {
+      domain: 'App Store 审核政策、生态治理与品牌元老',
+      lever: '全球开发者生态信任与平台安全溢价',
+      weight: '生态标准与开发者关系守门人',
+      summary: '作为苹果传奇级元老（Apple Fellow），长期把控 App Store 生态治理、隐私安全标准及重要活动方向。在监管开放第三方侧载的压力下，其坚持的“安全、隐私、高变现效率”仍是开发者与用户留在官方生态的核心理由。',
+      points: [
+        '维持全球百万级开发者的商业回报活力，确保 iOS 始终是优质应用与游戏的首发平台。',
+        '以严格的隐私与安全审查构筑差异化壁垒，强化用户对支付与订阅服务的付费意愿。',
+        '投资观察重点：全球应用商店费率结构微调后的开发者留存与生态流水增速。'
+      ],
+      tags: ['App Store 治理', '开发者生态', '隐私安全壁垒']
+    },
+    'molly-anderson': {
+      domain: '工业设计（ID）与硬件形态创新',
+      lever: '产品辨识度与高端溢价视觉锚点',
+      weight: '硬件美学与材料工艺领衔人',
+      summary: '领衔苹果传奇的工业设计团队，统筹 iPhone、Mac、iPad、Watch 及 Vision 系列的形态语言与材料工艺创新。从极简铝金属一体机身到超薄机身与新材质探索，工业设计始终是苹果维持高毛利溢价的第一眼护城河。',
+      points: [
+        '在性能、散热、电池与轻薄形态之间寻找最优工程美学，支撑高端机型代际辨识度。',
+        '主导下一代超薄机身、可穿戴新形态及空间计算头显的人体工学减重演进。',
+        '投资观察重点：新硬件形态能否重新激发大众消费级换机热情。'
+      ],
+      tags: ['工业设计', '材料工艺', '硬件形态创新']
+    },
+    'steve-lemay': {
+      domain: '人机交互设计（HIG）与全平台界面体验',
+      lever: '统一交互直觉 · 跨设备零学习成本闭环',
+      weight: '软件美学与交互范式定义者',
+      summary: '执掌苹果人机交互设计团队，主导 iOS、macOS、visionOS 乃至 Liquid Glass 新一代视觉语言与交互规范。高度一致、克制且直觉化的交互体系，是苹果让多设备协同无缝衔接、不断抬高用户迁移成本的隐形壁垒。',
+      points: [
+        '将复杂 AI 能力自然融入系统原生交互，而非堆砌冗杂按钮，保持苹果标志性的简洁克制。',
+        '统一手机、平板、电脑与空间计算的视觉语法，强化全家桶用户的多端粘性。',
+        '投资观察重点：AI 语音/多模态交互时代，苹果能否再次定义行业级交互标准。'
+      ],
+      tags: ['人机交互 HIG', '多端体验统一', 'AI 交互范式']
+    },
+    'isabel-ge-mahe': {
+      domain: '大中华区业务运营、政府与生态合作',
+      lever: '核心高端市场份额与本地化生态协同',
+      weight: '关键区域增长与供应链枢纽',
+      summary: '全面负责大中华区商业运营、本地生态合作及合规沟通。大中华区既是苹果全球最重要的高端消费市场之一，也是核心精密制造与开发者腹地，其本地化策略直接影响苹果在全球的营收波动与 AI 落地进度。',
+      points: [
+        '在激烈本土高端旗舰竞争中，稳住 iPhone Pro 系列心智与 Mac/iPad 教育及企业渗透。',
+        '推动本地化 AI 合作伙伴落地与合规审批，补齐大中华区端侧 AI 体验关键拼图。',
+        '投资观察重点：大中华区季度营收同比企稳回升节奏与高端机型份额变化。'
+      ],
+      tags: ['大中华区', '本地化 AI 合作', '高端份额攻防']
+    },
+    'mike-fenger': {
+      domain: '全球运营商、分销商与企业级 B2B 销售',
+      lever: '全球渠道铺货效率与企业端 Mac/iPad 渗透',
+      weight: '规模出货与渠道去库存中枢',
+      summary: '统筹苹果全球运营商合作、第三方零售渠道以及企业/教育机构大客户销售。通过全球运营商合约补贴与分期方案，大幅降低高端 iPhone 购机门槛，同时推动 Mac 与 iPad 在全球 500 强企业中的标准化部署。',
+      points: [
+        '深度绑定全球主流运营商的以旧换新与分期补贴政策，平滑旗舰机型销量季节性。',
+        '持续扩大 M 系列 Mac 在企业研发与创意办公中的装机份额，贡献高复购商业订单。',
+        '投资观察重点：新兴市场渠道下沉速度及运营商补贴力度变化。'
+      ],
+      tags: ['全球商业渠道', '运营商合约', '企业级 B2B']
+    },
+    'tor-myhren': {
+      domain: '全球品牌创意、广告传播与发布会视觉',
+      lever: '极低营销费率下的全球顶流品牌势能',
+      weight: '品牌资产与文化符号塑造者',
+      summary: '执掌苹果内部创意机构（Marcom），主导“Shot on iPhone”、隐私安全战役以及全球电影级新品发布会影像叙事。苹果以远低于同行的广告营收占比，持续保持全球最具价值消费科技品牌心智。',
+      points: [
+        '将硬件技术参数转化为直击情感的生活方式叙事，直接支撑产品高溢价与高转化率。',
+        '高水准线上发布会与零售视觉体系，使每次新品发布都成为全球级免费流量事件。',
+        '投资观察重点：围绕个人 AI 与健康守护的品牌心智占领效果。'
+      ],
+      tags: ['品牌创意', '低营销费率', '文化符号']
+    },
+    'kristin-huguet-quayle': {
+      domain: '全球公关、媒体关系与企业声誉管理',
+      lever: '隐私、环保与安全信任资产保护',
+      weight: '全球舆情与品牌护城河守卫者',
+      summary: '全面管理苹果全球媒体沟通、高管发声与危机公关策略。在大型科技公司面临全球反垄断、AI 伦理与供应链审视的当下，维护苹果“隐私优先、碳中和与用户安全”的长期信任资产，是品牌溢价得以延续的重要前提。',
+      points: [
+        '精准统筹新品评测口碑与全球媒体节奏，放大首发周期的正面传播势能。',
+        '在监管争议与行业风波中稳健管理公众预期，降低品牌声誉折损风险。',
+        '投资观察重点：AI 隐私叙事与全球碳中和目标推进中的公众信任度维护。'
+      ],
+      tags: ['全球公关', '隐私信任资产', '声誉管理']
+    }
+  };
+
+  // === Unified Entity Analysis Sheet (PC Right Drawer / Mobile Bottom Sheet) ===
+  const entityDrawerState = { open: false, type: null, id: null };
+
+  function syncEntitySelectionState() {
+    document.querySelectorAll('#execGrid .exec-card').forEach(c => {
+      const active = entityDrawerState.open && entityDrawerState.type === 'exec' && c.dataset.execId === entityDrawerState.id;
+      c.classList.toggle('is-selected', active);
+      c.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('#bizGrid .biz-card').forEach(c => {
+      const active = entityDrawerState.open && entityDrawerState.type === 'biz' && c.dataset.bizId === entityDrawerState.id;
+      c.classList.toggle('is-selected', active);
+      c.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+  }
+
+  function closeEntityDrawer() {
+    const drawer = document.getElementById('entityDrawer');
+    const backdrop = document.getElementById('entityDrawerBackdrop');
+    entityDrawerState.open = false;
+    entityDrawerState.type = null;
+    entityDrawerState.id = null;
+    if (drawer) {
+      drawer.classList.remove('open', 'is-medium', 'is-dragging');
+      drawer.style.transform = '';
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    if (backdrop) {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+    syncEntitySelectionState();
+  }
+
+  function renderEntityDrawerContent() {
+    const drawer = document.getElementById('entityDrawer');
+    const kickerEl = document.getElementById('edKickerTag');
+    const subEl = document.getElementById('edSubTag');
+    const titleEl = document.getElementById('edTitle');
+    const pillsEl = document.getElementById('edPills');
+    const bodyEl = document.getElementById('edBody');
+    if (!drawer || !bodyEl) return;
+
+    if (entityDrawerState.type === 'exec') {
+      const exec = APPLE_EXECS.find(x => x.id === entityDrawerState.id);
+      const info = EXEC_ANALYSES[entityDrawerState.id];
+      if (!exec || !info) return;
+      drawer.setAttribute('data-tone', 'revenue');
+      kickerEl.textContent = '管理层深度分析';
+      subEl.textContent = exec.group === 'core' ? '核心执委会' : '核心副总裁';
+      titleEl.textContent = exec.name;
+
+      pillsEl.innerHTML = APPLE_EXECS.map(item => {
+        const isAct = item.id === exec.id;
+        return `<button class="sd-pill${isAct ? ' active' : ''}" data-ed-type="exec" data-ed-id="${item.id}" role="tab" aria-selected="${isAct ? 'true' : 'false'}" type="button">${item.name}</button>`;
+      }).join('');
+
+      bodyEl.innerHTML = `
+        <div class="ed-hero-card">
+          <div class="ed-hero-top">
+            <div class="ed-avatar">${buildExecAvatarSvg(exec)}</div>
+            <div class="ed-hero-meta">
+              <div class="ed-hero-name">${exec.name}</div>
+              <div class="ed-hero-role">${exec.role}<br/>${exec.enTitle}</div>
+            </div>
+          </div>
+          <div class="ed-tags">${info.tags.map(t => `<span class="ed-tag">${t}</span>`).join('')}</div>
+        </div>
+        <div class="ed-section-hd"><span>核心定位与杠杆</span><span>FY2026 治理视角</span></div>
+        <div class="ed-grouped-card">
+          <div class="ed-metric-row"><span class="ed-mk">核心管辖板块</span><span class="ed-mv">${info.domain}</span></div>
+          <div class="ed-metric-row"><span class="ed-mk">财务与毛利杠杆</span><span class="ed-mv is-green">${info.lever}</span></div>
+          <div class="ed-metric-row"><span class="ed-mk">组织与战略权重</span><span class="ed-mv is-accent">${info.weight}</span></div>
+        </div>
+        <div class="ed-section-hd"><span>深度投资视角分析</span><span>10Y 复利视角</span></div>
+        <div class="ed-callout">${info.summary}</div>
+        <div class="ed-section-hd"><span>核心业绩抓手与观察要点</span><span>3 项关键指标</span></div>
+        <div class="ed-grouped-card">
+          ${info.points.map((pt, idx) => `
+            <div class="ed-point-row">
+              <span class="ed-pnum">0${idx + 1}</span>
+              <span>${pt}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else if (entityDrawerState.type === 'biz') {
+      const biz = APPLE_BUSINESSES.find(x => x.id === entityDrawerState.id);
+      if (!biz) return;
+      drawer.setAttribute('data-tone', biz.id === 'services' ? 'profit' : (biz.id === 'iphone' ? 'amber' : 'revenue'));
+      kickerEl.textContent = '业务支柱深度分析';
+      subEl.textContent = biz.tag;
+      titleEl.textContent = biz.name;
+
+      pillsEl.innerHTML = APPLE_BUSINESSES.map(item => {
+        const isAct = item.id === biz.id;
+        const shortLabel = item.name.replace(/^\d+\.\s*/, '').split(' ')[0];
+        return `<button class="sd-pill${isAct ? ' active' : ''}" data-ed-type="biz" data-ed-id="${item.id}" role="tab" aria-selected="${isAct ? 'true' : 'false'}" type="button">${shortLabel}</button>`;
+      }).join('');
+
+      bodyEl.innerHTML = `
+        <div class="ed-hero-card">
+          <div class="ed-hero-top">
+            <div class="ed-code">${biz.code}</div>
+            <div class="ed-hero-meta">
+              <div class="ed-hero-name">${biz.name}</div>
+              <div class="ed-hero-role">${biz.detail}</div>
+            </div>
+          </div>
+          <div class="ed-tags">${biz.tags.map(t => `<span class="ed-tag">${t}</span>`).join('')}</div>
+        </div>
+        <div class="ed-section-hd"><span>核心财务与生态锚点</span><span>FY26 审计口径</span></div>
+        <div class="ed-grouped-card">
+          <div class="ed-metric-row"><span class="ed-mk">${biz.m1k}</span><span class="ed-mv ${biz.m1c}">${biz.m1v}</span></div>
+          <div class="ed-metric-row"><span class="ed-mk">${biz.m2k}</span><span class="ed-mv ${biz.m2c}">${biz.m2v}</span></div>
+          <div class="ed-metric-row"><span class="ed-mk">${biz.m3k}</span><span class="ed-mv ${biz.m3c}">${biz.m3v}</span></div>
+        </div>
+        <div class="ed-section-hd"><span>商业模式与核心壁垒</span><span>护城河拆解</span></div>
+        <div class="ed-callout">${biz.summary}</div>
+        <div class="ed-section-hd"><span>财务驱动与投资观察</span><span>3 项核心要点</span></div>
+        <div class="ed-grouped-card">
+          ${biz.points.map((pt, idx) => `
+            <div class="ed-point-row">
+              <span class="ed-pnum">0${idx + 1}</span>
+              <span>${pt}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    bodyEl.scrollTop = 0;
+    const activePill = pillsEl.querySelector('.sd-pill.active');
+    if (activePill && activePill.scrollIntoView) {
+      activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
+
+  function openEntityDrawer(type, id) {
+    if (entityDrawerState.open && entityDrawerState.type === type && entityDrawerState.id === id) {
+      closeEntityDrawer();
+      return;
+    }
+    if (typeof closeSankeyDrawer === 'function' && typeof sankeyDrawerState !== 'undefined' && sankeyDrawerState.open) {
+      closeSankeyDrawer();
+    }
+    entityDrawerState.open = true;
+    entityDrawerState.type = type;
+    entityDrawerState.id = id;
+
+    renderEntityDrawerContent();
+
+    const drawer = document.getElementById('entityDrawer');
+    const backdrop = document.getElementById('entityDrawerBackdrop');
+    if (drawer) {
+      drawer.classList.remove('is-medium', 'is-dragging');
+      drawer.style.transform = '';
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+    if (backdrop) {
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+    syncEntitySelectionState();
+  }
+
+  function bindEntityDrawerEvents() {
+    const closeBtn = document.getElementById('edClose');
+    const backdrop = document.getElementById('entityDrawerBackdrop');
+    const pillsEl = document.getElementById('edPills');
+    const grabber = document.getElementById('edGrabber');
+    const drawer = document.getElementById('entityDrawer');
+
+    if (closeBtn) closeBtn.addEventListener('click', closeEntityDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeEntityDrawer);
+    if (pillsEl) {
+      pillsEl.addEventListener('click', function (e) {
+        const pill = e.target.closest('.sd-pill');
+        if (!pill) return;
+        entityDrawerState.type = pill.dataset.edType;
+        entityDrawerState.id = pill.dataset.edId;
+        renderEntityDrawerContent();
+        syncEntitySelectionState();
+      });
+    }
+    // Mobile bottom-sheet grabber detent toggle & swipe-to-dismiss
+    if (grabber && drawer) {
+      grabber.addEventListener('click', function () {
+        if (window.innerWidth > 720) return;
+        drawer.classList.toggle('is-medium');
+      });
+      let startY = 0, dragging = false, dy = 0;
+      grabber.addEventListener('touchstart', function (e) {
+        if (window.innerWidth > 720 || !entityDrawerState.open) return;
+        startY = e.touches[0].clientY;
+        dy = 0;
+        dragging = true;
+        drawer.classList.add('is-dragging');
+      }, { passive: true });
+      grabber.addEventListener('touchmove', function (e) {
+        if (!dragging) return;
+        dy = Math.max(0, e.touches[0].clientY - startY);
+        drawer.style.transform = 'translate3d(0,' + dy + 'px,0)';
+      }, { passive: true });
+      grabber.addEventListener('touchend', function () {
+        if (!dragging) return;
+        dragging = false;
+        drawer.classList.remove('is-dragging');
+        drawer.style.transform = '';
+        if (dy > 96) closeEntityDrawer();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && entityDrawerState.open) {
+        closeEntityDrawer();
+      }
+    });
+  }
+
+  function renderExecLeadership() {
+    const track = document.getElementById('execGrid');
+    if (!track) return;
+
+    track.innerHTML = APPLE_EXECS.map(exec => `
+      <div class="exec-card" data-exec-id="${exec.id}" role="button" tabindex="0" aria-expanded="false" title="${exec.name} — ${exec.enTitle}">
+        <div class="exec-avatar">${buildExecAvatarSvg(exec)}</div>
+        <div class="exec-name">${exec.name}</div>
+        <div class="exec-role">${(() => {
+          const parts = exec.role.split(' · ');
+          return parts.length > 1
+            ? `<span class="exec-role-title">${parts[0]}</span><span class="exec-role-desc">${parts.slice(1).join(' · ')}</span>`
+            : `<span class="exec-role-title">${exec.role}</span>`;
+        })()}</div>
+      </div>
+    `).join('');
+
+    const cards = Array.from(track.querySelectorAll('.exec-card'));
+    track.addEventListener('click', function (e) {
+      if (track.dataset.justDragged) return;
+      const card = e.target.closest('.exec-card');
+      if (!card) return;
+      openEntityDrawer('exec', card.dataset.execId);
+    });
+    track.addEventListener('keydown', function (e) {
+      const card = e.target.closest('.exec-card');
+      if (!card) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEntityDrawer('exec', card.dataset.execId);
+      }
+    });
+
+    setupHorizontalStrip(
+      track,
+      cards,
+      document.getElementById('execPrevBtn'),
+      document.getElementById('execNextBtn')
+    );
+  }
+
+  // === Apple All-Business Ecosystem Showcase (12 Core Pillars, FY26 Audited) ===
+  const APPLE_BUSINESSES = [
+    {
+      id: 'iphone', code: 'IP', name: '01. iPhone 核心旗舰', stat: '$254.1B/年 · 占比 53.1%',
+      detail: 'FY26 全年营收 $254.10B，Pro 高端化驱动单价与毛利跃升',
+      tag: '硬件压舱石 · 营收占比 53.1%',
+      m1k: 'FY26 审计年营收', m1v: '$254.10B（占比 53.1%）', m1c: 'is-orange',
+      m2k: '核心增长引擎', m2v: 'Pro 高端化 + 端侧 AI 换机', m2c: 'is-green',
+      m3k: '生态角色', m3v: '23.5 亿活跃装机量最大入口', m3c: 'is-accent',
+      summary: 'iPhone 是苹果整个生态的流量底座与现金流压舱石。过去十年即使全球智能手机出货量趋稳，苹果仍通过 Pro / Pro Max 占比提升、存储阶梯定价与自研 A 系列芯片，将单机均价（ASP）与单机毛利推升至行业断层第一。',
+      points: [
+        'Pro 系列占比持续走高，成为推动全公司综合毛利率突破 48.79% 的核心硬件推手。',
+        '每一台新售 iPhone 都在为后续 4–6 年的 iCloud、App Store、Apple Pay 与穿戴配件导入复利流水。',
+        '投资观察重点：Apple Intelligence 驱动的存量老机型换机斜率，以及印度/新兴市场增量渗透。'
+      ],
+      tags: ['ASP 持续上移', '端侧 AI 换机', '生态总入口']
+    },
+    {
+      id: 'services', code: 'SV', name: '02. Services 服务飞轮', stat: '$123.3B/年 · 75.95% 毛利',
+      detail: '连续 40 季度零下滑，Q4 FY26 毛利率 75.95%',
+      tag: '高毛利现金牛 · 40 季零下滑',
+      m1k: 'FY26 审计年营收', m1v: '$123.30B（10 年 4.11×）', m1c: 'is-orange',
+      m2k: 'Q4 FY26 毛利率', m2v: '75.95%（约硬件两倍）', m2c: 'is-green',
+      m3k: '增长确定性', m3v: '连续 40 季度同比零下滑', m3c: 'is-accent',
+      summary: '服务业务是苹果从消费电子周期股蜕变为高估值生态复利机器的决定性力量。凭借全球庞大活跃设备基数与高粘性付费订阅，服务营收十年增长 4.11 倍，以约四分之一的营收贡献了全公司逾四成毛利。',
+      points: [
+        '毛利率长期稳居 70%–76% 区间，且边际扩张几乎不消耗额外资本开支（CapEx）。',
+        '涵盖 App Store、iCloud、广告、搜索授权、AppleCare+、支付与内容订阅，收入结构高度分散抗周期。',
+        '投资观察重点：单设备 ARPU 提升空间，以及欧美反垄断监管对抽成与授权条款的边际影响。'
+      ],
+      tags: ['75.95% 高毛利', '40 季零下滑', '估值重估核心']
+    },
+    {
+      id: 'mac', code: 'MC', name: '03. Mac 个人电脑', stat: '$37.9B/年 · M 系列芯片',
+      detail: 'FY26 全年营收 $37.93B，全系转向自研 M 系列芯片',
+      tag: '自研芯片标杆 · 生产力底座',
+      m1k: 'FY26 审计年营收', m1v: '$37.93B（稳健增长）', m1c: 'is-orange',
+      m2k: '核心护城河', m2v: 'M1–M4 能效比与统一内存', m2c: 'is-green',
+      m3k: '客群结构', m3v: '开发者 · 创意专业 · 企业级', m3c: 'is-accent',
+      summary: '全系切换至自研 Apple Silicon M 系列芯片后，Mac 彻底改写了个人电脑的续航、静音与性能边界，不仅毛利率显著抬升，更借助统一内存架构成为本地运行端侧大模型的理想开发终端。',
+      points: [
+        '自研 M 系列替代外购 x86 处理器，大幅降低单机芯片采购成本并摆脱外部制程延期束缚。',
+        '与 iPhone、iPad 的通用剪贴板和镜像协同，持续吸引 Windows 高端用户跨平台迁入。',
+        '投资观察重点：企业级 B2B 换机渗透率及 AI PC 周期下的 MacBook Pro / Air 出货节奏。'
+      ],
+      tags: ['M 系列芯片', '本地 AI 算力', '企业级渗透']
+    },
+    {
+      id: 'wearables', code: 'WH', name: '04. Wearables 穿戴家居', stat: '$35.6B/年 · Watch & AirPods',
+      detail: 'FY26 全年营收 $35.58B，覆盖 Apple Watch、AirPods 与 HomePod',
+      tag: '生态锁客利器 · 健康入口',
+      m1k: 'FY26 审计年营收', m1v: '$35.58B（规模超多数 500 强）', m1c: 'is-orange',
+      m2k: '核心产品矩阵', m2v: 'Watch · AirPods · HomePod', m2c: 'is-green',
+      m3k: '战略价值', m3v: '大幅抬高 iPhone 换机迁移成本', m3c: 'is-accent',
+      summary: '可穿戴、家居与配件业务已成长为年收入超 $35B 的独立巨头。Apple Watch 与 AirPods 凭借极简配对体验与持续迭代的健康监测功能（心电、血氧、听力健康），成为牢牢锁死 iOS 用户的最佳生态附件。',
+      points: [
+        'AirPods 在全球真无线耳机高端市场保持压倒性利润份额，复购周期短且连带率高。',
+        'Apple Watch 正从运动通知工具进化为个人预防医学与健康监测传感器平台。',
+        '投资观察重点：非侵入式健康传感器突破，以及搭载端侧 AI 语音/视觉的新形态穿戴设备。'
+      ],
+      tags: ['健康监测入口', '超高连带率', '迁移壁垒']
+    },
+    {
+      id: 'ipad', code: 'PD', name: '05. iPad 平板矩阵', stat: '$27.9B/年 · Pro/Air 生态',
+      detail: 'FY26 全年营收 $27.93B，OLED Pro 与生产力生态',
+      tag: '平板绝对统治者 · M 芯片下放',
+      m1k: 'FY26 审计年营收', m1v: '$27.93B（全球平板霸主）', m1c: 'is-orange',
+      m2k: '升级驱动力', m2v: '双层 OLED Pro + M 系列芯片', m2c: 'is-green',
+      m3k: '应用场景', m3v: '教育 · 创意绘图 · 轻办公', m3c: 'is-accent',
+      summary: 'iPad 在全球平板电脑市场拥有无可撼动的软件生态与应用适配优势。通过将 M 系列桌面级芯片与双层串联 OLED 引入 Pro 产品线，并搭配 Apple Pencil 与妙控键盘，苹果成功拉高了平板均价与配件附加值。',
+      points: [
+        'Pro 与 Air 双线分层清晰，既覆盖专业创作者高溢价需求，又稳住教育与大众娱乐基本盘。',
+        '大量 iPad 新购用户为首次进入苹果生态的增量人群，具备显著的生态导流价值。',
+        '投资观察重点：iPadOS 生产力体验与 AI 创意工具结合后对换机周期的缩短效应。'
+      ],
+      tags: ['双层 OLED', '创意生产力', '教育市场']
+    },
+    {
+      id: 'appstore', code: 'AS', name: '06. App Store 应用生态', stat: '数字分发枢纽 · 高毛利引擎',
+      detail: '全球应用商店分发、内购与开发者生态核心变现平台',
+      tag: '双边网络效应 · 极高毛利',
+      m1k: '商业定位', m1v: '全球最高效数字分发平台', m1c: 'is-orange',
+      m2k: '盈利特征', m2v: '轻资产佣金 + 搜索广告双引擎', m2c: 'is-green',
+      m3k: '监管关注', m3v: '欧美反垄断与费率结构演进', m3c: 'is-accent',
+      summary: 'App Store 是苹果服务帝国的皇冠明珠，连接全球逾 23 亿台活跃设备与数千万开发者。依托严格的安全审核、统一支付体验与极高的用户付费意愿，构筑了科技行业最稳固的双边网络效应。',
+      points: [
+        'iOS 用户在应用内购与订阅上的单位消费额显著高于安卓阵营，吸引全球头部应用优先适配。',
+        'App Store 搜索广告（Search Ads）作为高毛利纯增量业务，持续贡献强劲利润增长。',
+        '投资观察重点：欧盟 DMA 与美国外链支付合规调整后，净抽成率与总流水的动态平衡。'
+      ],
+      tags: ['双边网络效应', '搜索广告增量', '生态核心变现']
+    },
+    {
+      id: 'ai', code: 'AI', name: '07. Apple Intelligence', stat: '端云协同 AI · 私密云计算',
+      detail: '系统级生成式 AI、新一代 Siri 与 Private Cloud Compute',
+      tag: '端云协同 AI · 轻资本路径',
+      m1k: '架构路线', m1v: '端侧小模型 + 私有云安全推理', m1c: 'is-orange',
+      m2k: '资本效率', m2v: '避免千亿盲目烧钱 · CapEx 3.1%', m2c: 'is-green',
+      m3k: '变现路径', m3v: '拉动硬件换机 + 生态入口分发', m3c: 'is-accent',
+      summary: '苹果没有陷入通用大模型训练的巨额烧钱竞赛，而是依托独一无二的个人设备情境数据与自研芯片，打造“端侧优先 + Private Cloud Compute 隐私云”的系统级个人智能，核心目标是将 AI 转化为硬件换机与服务留存的超级催化剂。',
+      points: [
+        '跨应用个人上下文理解与系统级隐私保护，是纯云端第三方大模型难以企及的天然差异化。',
+        '通过开放合作接入外部前沿模型，把苹果变成数十亿用户访问顶尖 AI 能力的默认分发入口。',
+        '投资观察重点：新一代 Siri 跨应用执行力落地表现，以及老机型用户的实际升级转化率。'
+      ],
+      tags: ['Private Cloud Compute', '轻资本 AI', '个人情境入口']
+    },
+    {
+      id: 'silicon', code: 'SI', name: '08. Apple Silicon 芯片', stat: 'A/M 系列 · 软硬垂直整合',
+      detail: '自研 SoC 架构持续拉高能效比与硬件综合毛利率',
+      tag: '垂直整合底座 · 毛利引擎',
+      m1k: '产品覆盖', m1v: 'A / M / S / W / 自研基带全栈', m1c: 'is-orange',
+      m2k: '财务贡献', m2v: '直接压缩 BOM 成本并抬升毛利', m2c: 'is-green',
+      m3k: '技术壁垒', m3v: '全球领先的每瓦性能与 NPU', m3c: 'is-accent',
+      summary: 'Apple Silicon 是苹果过去十年最成功的底层战略投资。从 A 系列到 M 系列再到自研通信芯片，苹果实现了“架构定义 → 操作系统优化 → 终端量产”的完全闭环，在性能功耗比与财务毛利上形成双重降维打击。',
+      points: [
+        '同一套底层芯片微架构横跨手机、平板、电脑、头显与云端服务器，研发投入边际摊薄效应极强。',
+        '优先锁定台积电最先进制程首发产能，使苹果硬件在能效与 AI 推理速度上保持 1–2 代领先。',
+        '投资观察重点：自研蜂窝基带与 Wi-Fi/蓝牙芯片全面替代后的 BOM 毛利释放幅度。'
+      ],
+      tags: ['全栈自研芯片', '先进制程首发', '软硬垂直整合']
+    },
+    {
+      id: 'icloud', code: 'CL', name: '09. iCloud 与内容订阅', stat: 'Music · TV+ · Apple One',
+      detail: '云存储与音视频游戏打包订阅，锁定高粘性周期收入',
+      tag: '经常性订阅 · 高留存复利',
+      m1k: '订阅矩阵', m1v: 'iCloud+ · Music · TV+ · Arcade', m1c: 'is-orange',
+      m2k: '核心打法', m2v: 'Apple One 全家桶打包留存', m2c: 'is-green',
+      m3k: '财务特征', m3v: '高可预测性月度经常性收入', m3c: 'is-accent',
+      summary: 'iCloud 云存储伴随照片、视频与设备备份数据自然膨胀，具备极强的刚性续费属性；叠加 Apple Music、TV+、Arcade、Fitness+ 与 Apple One 捆绑方案，构成苹果服务板块最稳定的经常性订阅底盘。',
+      points: [
+        'iCloud+ 跨设备无感同步几乎零流失率，随着高清影像与本地备份增长自然推动用户升级存储档位。',
+        'Apple One 打包策略有效拉高多服务交叉渗透率，显著降低单一内容产品的获客成本。',
+        '投资观察重点：全球付费订阅账户净增量及提价后的续费留存表现。'
+      ],
+      tags: ['刚性云存储', 'Apple One 捆绑', '低流失 ARR']
+    },
+    {
+      id: 'pay', code: 'PY', name: '10. Apple Pay 与金融', stat: 'Wallet · Apple Card · 支付',
+      detail: '全球移动支付、Wallet 数字凭证与消费金融服务入口',
+      tag: '高频交易入口 · 轻资本金融',
+      m1k: '生态覆盖', m1v: 'Apple Pay · Wallet · Apple Card', m1c: 'is-orange',
+      m2k: '盈利模式', m2v: '交易微额抽成 · 零信用风险敞口', m2c: 'is-green',
+      m3k: '护城河', m3v: 'NFC 硬件级安全芯片 + 生物识别', m3c: 'is-accent',
+      summary: 'Apple Pay 与 Wallet 已成为欧美及全球核心市场最高频的线下与线上无接触支付入口。苹果坚持“掌控前端交互与风控体验、由合作银行承担底层信贷表内风险”的轻资本金融模式，在不稀释 ROE 的前提下收割交易手续费与用户粘性。',
+      points: [
+        'Tap to Pay on iPhone 将数千万台 iPhone 变为便携 POS 机，低成本切入全球中小商户收单网络。',
+        'Wallet 逐步整合交通卡、登机牌、车钥匙与数字身份证，将 iPhone 变成不可替代的数字身份载体。',
+        '投资观察重点：Apple Pay 全球线上电商结账渗透率与国际市场交易流水增速。'
+      ],
+      tags: ['高频支付入口', '轻资本金融', '数字身份载体']
+    },
+    {
+      id: 'vision', code: 'VP', name: '11. Vision 空间计算', stat: 'visionOS · 下一代交互平台',
+      detail: 'Apple Vision Pro 与空间计算软硬件前沿布局',
+      tag: '前沿期权 · 下一代计算平台',
+      m1k: '战略阶段', m1v: '初代标杆建立 · 向轻量化演进', m1c: 'is-orange',
+      m2k: '技术壁垒', m2v: 'Micro-OLED + 眼手自然交互', m2c: 'is-green',
+      m3k: '财务定位', m3v: '低风险长期看涨期权', m3c: 'is-accent',
+      summary: 'Apple Vision 与 visionOS 代表苹果对“后智能手机时代”空间计算与智能眼镜生态的前瞻卡位。尽管短期营收占比仍小，但其沉淀的微型显示、低延迟透视芯片（R 系列）与眼手交互技术，正为未来更轻便的消费级空间设备铺路。',
+      points: [
+        '在医疗可视化、工业设计、航空培训与沉浸式影音等 B2B/专业场景率先验证高客单价价值。',
+        '依托苹果庞大现金流从容迭代硬件减重与成本下探，无需以短期亏损换取虚假出货量。',
+        '投资观察重点：下一代亲民版头显与轻量化 AI 智能眼镜的量产时间表。'
+      ],
+      tags: ['visionOS', '空间计算期权', '智能眼镜前瞻']
+    },
+    {
+      id: 'os', code: 'OS', name: '12. OS 平台与健康生态', stat: 'iOS · macOS · Health 闭环',
+      detail: '跨设备无缝协同操作系统与个人健康监测生态',
+      tag: '底层粘性护城河 · 全家桶协同',
+      m1k: '平台矩阵', m1v: 'iOS · macOS · iPadOS · watchOS', m1c: 'is-orange',
+      m2k: '核心壁垒', m2v: 'AirDrop · 接力 · 隐私健康数据闭环', m2c: 'is-green',
+      m3k: '商业结果', m3v: '行业最高的跨设备复购与留存率', m3c: 'is-accent',
+      summary: '统一且高度协同的操作系统矩阵与 Apple Health 健康底座，是苹果所有硬件与服务能够相互赋能、产生 1+1>2 生态溢价的底层粘合剂。用户拥有的苹果设备越多，其生态体验越顺滑，转向竞品的心理与数据迁移成本就越高。',
+      points: [
+        '全球超 23.5 亿活跃设备运行在高度统一的 OS 与最新安全版本上，碎片化率远低于安卓生态。',
+        'Health 生态正逐步打通穿戴监测、睡眠呼吸暂停检测与临床研究数据，打开万亿级数字健康想象空间。',
+        '投资观察重点：多设备人均持有量（Devices per User）与健康订阅服务的新商业化形态。'
+      ],
+      tags: ['全家桶协同', '低碎片化 OS', '数字健康闭环']
+    }
+  ];
+
+  function setupHorizontalStrip(track, cards, prevBtn, nextBtn) {
+    function updateHorizontalVisibility() {
+      const rect = track.getBoundingClientRect();
+      cards.forEach(card => {
+        const cr = card.getBoundingClientRect();
+        const visiblePx = Math.min(cr.right, rect.right) - Math.max(cr.left, rect.left);
+        const ratio = cr.width > 0 ? visiblePx / cr.width : 0;
+        card.classList.toggle('is-inview', ratio >= 0.35);
+      });
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+      if (nextBtn) nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle('is-inview', entry.intersectionRatio >= 0.35);
+        });
+      }, { root: track, threshold: [0, 0.35, 0.7] });
+      cards.forEach(c => io.observe(c));
+    }
+
+    let rafId = 0;
+    track.addEventListener('scroll', function () {
+      if (rafId) return;
+      rafId = requestAnimationFrame(function () {
+        rafId = 0;
+        updateHorizontalVisibility();
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateHorizontalVisibility, { passive: true });
+
+    let isDown = false, startX = 0, startScroll = 0, moved = false;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      isDown = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+      track.classList.add('is-dragging');
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!isDown) return;
+      if (Math.abs(e.clientX - startX) > 4) moved = true;
+      track.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    function endDrag(e) {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('is-dragging');
+      if (e && track.hasPointerCapture && track.hasPointerCapture(e.pointerId)) {
+        track.releasePointerCapture(e.pointerId);
+      }
+      if (moved) {
+        track.dataset.justDragged = '1';
+        setTimeout(() => { delete track.dataset.justDragged; }, 60);
+      }
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+
+    const step = () => Math.max(260, Math.round(track.clientWidth * 0.65));
+    if (prevBtn) prevBtn.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    if (nextBtn) nextBtn.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+
+    requestAnimationFrame(updateHorizontalVisibility);
+  }
+
+  function renderBusinessStrip() {
+    const track = document.getElementById('bizGrid');
+    if (!track) return;
+
+    track.innerHTML = APPLE_BUSINESSES.map(biz => `
+      <div class="biz-card" data-biz-id="${biz.id}" role="button" tabindex="0" aria-expanded="false" title="${biz.name} — ${biz.detail}">
+        <div class="biz-badge">${biz.code}</div>
+        <div class="biz-meta">
+          <div class="biz-name">${biz.name}</div>
+          <div class="biz-stat">${biz.stat}</div>
+        </div>
+      </div>
+    `).join('');
+
+    const cards = Array.from(track.querySelectorAll('.biz-card'));
+    track.addEventListener('click', function (e) {
+      if (track.dataset.justDragged) return;
+      const card = e.target.closest('.biz-card');
+      if (!card) return;
+      openEntityDrawer('biz', card.dataset.bizId);
+    });
+    track.addEventListener('keydown', function (e) {
+      const card = e.target.closest('.biz-card');
+      if (!card) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEntityDrawer('biz', card.dataset.bizId);
+      }
+    });
+
+    setupHorizontalStrip(
+      track,
+      cards,
+      document.getElementById('bizPrevBtn'),
+      document.getElementById('bizNextBtn')
+    );
+  }
+
   // Initial Render
+  bindEntityDrawerEvents();
+  renderExecLeadership();
+  renderBusinessStrip();
   renderMatrix();
   renderHero();
   renderCh1Chart();
