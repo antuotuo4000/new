@@ -779,7 +779,8 @@
     .sankey-node { cursor: pointer; transition: opacity 0.16s ease; }
     .sankey-svg.has-hover .sankey-flow { opacity: 0.14; }
     .sankey-svg.has-hover .sankey-node { opacity: 0.25; }
-    .sankey-svg.has-hover .sankey-flow.is-hl { opacity: 1 !important; fill-opacity: 0.56 !important; }
+    .sankey-svg.has-hover .sankey-flow.is-hl { opacity: 1 !important; fill-opacity: 0.36 !important; }
+    .sankey-node rect { fill-opacity: 0.84; }
     .sankey-svg.has-hover .sankey-node.is-hl { opacity: 1 !important; }
     .sankey-footer {
       margin-top: 12px;
@@ -2392,9 +2393,9 @@
             </div>
           </div>
           <div class="sankey-legend">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--blue);"></span>收入来源</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>毛利 / 营业 / 归母净利润</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>成本、费用与税项</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#6ea8dc;"></span>收入来源</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#6ec49c;"></span>毛利 / 营业 / 归母净利润</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#d67b77;"></span>成本、费用与税项</span>
           </div>
           <div class="scroll-hint">左右滑动查看 5 阶段利润流向 · 点击流向/节点展开底部对比抽屉</div>
           <div class="svg-box" id="sankeyContainer"></div>
@@ -3225,7 +3226,7 @@
     document.getElementById('sankeyHint').innerHTML =
       '当前焦点：<strong>研发费用 ' + fmtB(d.rd) + rdYoYText + '</strong> 与 <strong>Services ' + fmtB(d.svc) + svcYoYText + '</strong> 是影响 ' + d.id + ' 盈利弹性与利润率结构的关键变量。';
 
-    var C_BLUE = 'var(--blue)', C_GREEN = 'var(--green)', C_RED = 'var(--red)', C_ORANGE = 'var(--orange)', C_INDIGO = 'var(--indigo)', C_MUTED = 'var(--ink-2)';
+    var C_BLUE = '#6ea8dc', C_GREEN = '#6ec49c', C_RED = '#d67b77', C_ORANGE = '#cfa16b', C_INDIGO = '#8e96c9', C_MUTED = 'var(--ink-2)';
     var leftItems = [
       { key: 'iphone', name: 'iPhone', val: d.iphone, color: C_BLUE, bg: '#1e6fd9', desc: '核心硬件底座，Pro 高端化与换机周期直接决定营收弹性。' },
       { key: 'svc', name: 'Services 服务', val: d.svc, color: C_GREEN, bg: '#1b8a53', desc: '75%+ 高毛利经常性收入引擎，40 季度从未录得同比下滑。' },
@@ -3257,7 +3258,7 @@
       var pct = ((it.val / rev) * 100).toFixed(1) + '%', yoy = prev ? calcYoY(it.val, prev[it.key]) : null;
       var yoyTxt = yoy !== null ? (' (' + fmtYoYArrow(yoy) + ')') : (' · ' + pct), isMajor = it.key === 'iphone' || it.key === 'svc';
       nodeMeta[it.key] = { title: it.name, badge: pct, badgeBg: it.bg, val: fmtB(it.val), sub: '占总营收 ' + pct + yoySub(yoy), color: it.color, desc: it.desc };
-      paths += addRibbon(it.key, 'rev', x1 + w1, curLY, h, x2, curInY, ch, it.color, isMajor ? 0.28 : 0.18, {
+      paths += addRibbon(it.key, 'rev', x1 + w1, curLY, h, x2, curInY, ch, it.color, isMajor ? 0.14 : 0.09, {
         title: it.name + ' → 营业收入', badge: pct, badgeBg: it.bg, val: fmtB(it.val), sub: '占总营收 ' + pct + yoySub(yoy), color: it.color, desc: it.desc
       });
       nodes += '<g class="sankey-node" data-node="' + it.key + '"><rect x="' + x1 + '" y="' + curLY.toFixed(1) + '" width="' + w1 + '" height="' + h.toFixed(1) + '" rx="3" fill="' + it.color + '" />';
@@ -3277,8 +3278,8 @@
       (yoyRev !== null ? '<text x="' + (x2 + w2 / 2) + '" y="' + (revY + revH + 18).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="600" fill="' + yoyColor(yoyRev, false) + '">' + fmtYoYArrow(yoyRev) + '</text>' : '') + '</g>';
 
     var gmH = d.gm * scale, cosH = d.cos * scale, gmY = 74, cosY = gmY + gmH + 64, cosPct = (100 - d.gm_pct).toFixed(1) + '%';
-    paths += addRibbon('rev', 'gm', x2 + w2, revY, gmH, x3, gmY, gmH, C_GREEN, 0.28, { title: '营业收入 → 毛利润', badge: d.gm_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.gm), sub: '综合毛利率 ' + d.gm_pct.toFixed(2) + '%' + yoySub(yoyGm), color: C_GREEN, desc: '总营收扣除直接营业成本后的毛利池。' });
-    paths += addRibbon('rev', 'cos', x2 + w2, revY + gmH, cosH, x3, cosY, cosH, C_RED, 0.22, { title: '营业收入 → 营业成本', badge: cosPct, badgeBg: '#b8322a', val: fmtB(d.cos), sub: '占总营收 ' + cosPct + yoySub(yoyCos), color: C_RED, desc: '硬件物料、芯片代工、组装制造与服务基础设施成本。' });
+    paths += addRibbon('rev', 'gm', x2 + w2, revY, gmH, x3, gmY, gmH, C_GREEN, 0.14, { title: '营业收入 → 毛利润', badge: d.gm_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.gm), sub: '综合毛利率 ' + d.gm_pct.toFixed(2) + '%' + yoySub(yoyGm), color: C_GREEN, desc: '总营收扣除直接营业成本后的毛利池。' });
+    paths += addRibbon('rev', 'cos', x2 + w2, revY + gmH, cosH, x3, cosY, cosH, C_RED, 0.11, { title: '营业收入 → 营业成本', badge: cosPct, badgeBg: '#b8322a', val: fmtB(d.cos), sub: '占总营收 ' + cosPct + yoySub(yoyCos), color: C_RED, desc: '硬件物料、芯片代工、组装制造与服务基础设施成本。' });
     nodeMeta.gm = { title: '毛利润 (Gross Profit)', badge: d.gm_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.gm), sub: '综合毛利率 ' + d.gm_pct.toFixed(2) + '%' + yoySub(yoyGm), color: C_GREEN, desc: '覆盖营业费用后转化为营业利润 ' + fmtB(d.op_inc) + '。' };
     nodeMeta.cos = { title: '营业成本 (COGS)', badge: cosPct, badgeBg: '#b8322a', val: fmtB(d.cos), sub: '占总营收 ' + cosPct + yoySub(yoyCos), color: C_RED, desc: '硬件物料、制造与供应链直接成本。' };
     nodes += '<g class="sankey-node" data-node="gm"><rect x="' + x3 + '" y="' + gmY.toFixed(1) + '" width="' + w3 + '" height="' + gmH.toFixed(1) + '" rx="3" fill="' + C_GREEN + '" />' +
@@ -3289,8 +3290,8 @@
       (yoyCos !== null ? '<text x="' + (x3 + w3 / 2) + '" y="' + (cosY + cosH + 33).toFixed(1) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + C_MUTED + '">' + fmtYoYArrow(yoyCos) + '</text>' : '') + '</g>';
 
     var opH = d.op_inc * scale, opexH = Math.max(14, d.opex * scale), opY = 66, opexY = 204, opexPct = ((d.opex / rev) * 100).toFixed(1) + '%';
-    paths += addRibbon('gm', 'op_inc', x3 + w3, gmY, opH, x4, opY, opH, C_GREEN, 0.30, { title: '毛利润 → 营业利润', badge: d.opm_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.op_inc), sub: '占总营收 ' + d.opm_pct.toFixed(2) + '%' + yoySub(yoyOpInc), color: C_GREEN, desc: '扣除营业费用后留存的核心经营利润。' });
-    paths += addRibbon('gm', 'opex', x3 + w3, gmY + opH, gmH - opH, x4, opexY, opexH, C_RED, 0.22, { title: '毛利润 → 营业费用', badge: opexPct, badgeBg: '#b8322a', val: fmtB(d.opex), sub: '占总营收 ' + opexPct + yoySub(yoyOpex), color: C_RED, desc: '研发费用 ' + fmtB(d.rd) + ' + 销管费用 ' + fmtB(d.sga) + '。' });
+    paths += addRibbon('gm', 'op_inc', x3 + w3, gmY, opH, x4, opY, opH, C_GREEN, 0.15, { title: '毛利润 → 营业利润', badge: d.opm_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.op_inc), sub: '占总营收 ' + d.opm_pct.toFixed(2) + '%' + yoySub(yoyOpInc), color: C_GREEN, desc: '扣除营业费用后留存的核心经营利润。' });
+    paths += addRibbon('gm', 'opex', x3 + w3, gmY + opH, gmH - opH, x4, opexY, opexH, C_RED, 0.11, { title: '毛利润 → 营业费用', badge: opexPct, badgeBg: '#b8322a', val: fmtB(d.opex), sub: '占总营收 ' + opexPct + yoySub(yoyOpex), color: C_RED, desc: '研发费用 ' + fmtB(d.rd) + ' + 销管费用 ' + fmtB(d.sga) + '。' });
     nodeMeta.op_inc = { title: '营业利润 (Operating Income)', badge: d.opm_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.op_inc), sub: '营业利润率 ' + d.opm_pct.toFixed(2) + '%' + yoySub(yoyOpInc), color: C_GREEN, desc: '剥离一次性税务波动后的核心经营盈利能力。' };
     nodeMeta.opex = { title: '营业费用 (OpEx)', badge: opexPct, badgeBg: '#b8322a', val: fmtB(d.opex), sub: '占总营收 ' + opexPct + yoySub(yoyOpex), color: C_RED, desc: '研发费用 ' + fmtB(d.rd) + ' + 销管费用 ' + fmtB(d.sga) + '。' };
     nodes += '<g class="sankey-node" data-node="op_inc"><rect x="' + x4 + '" y="' + opY.toFixed(1) + '" width="' + w4 + '" height="' + opH.toFixed(1) + '" rx="3" fill="' + C_GREEN + '" />' +
@@ -3306,10 +3307,10 @@
     var opSplitNi = opH * (d.ni / Math.max(1, d.op_inc)), opSplitTax = Math.max(2, opH - opSplitNi);
     var opexSplitSga = opexH * (d.sga / Math.max(1, d.opex)), opexSplitRd = Math.max(2, opexH - opexSplitSga);
 
-    paths += addRibbon('op_inc', 'ni', x4 + w4, opY, opSplitNi, x5, niY, niH, C_GREEN, 0.34, { title: '营业利润 → 归母净利润', badge: d.nim_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.ni), sub: '占总营收 ' + d.nim_pct.toFixed(2) + '%' + yoySub(yoyNi), color: C_GREEN, desc: 'GAAP 归母净利润，稀释 EPS $' + d.eps.toFixed(2) + '，同期 FCF ' + fmtB(d.fcf) + '。' });
-    paths += addRibbon('op_inc', 'tax', x4 + w4, opY + opSplitNi, opSplitTax, x5, taxY, taxH, C_RED, 0.24, { title: '营业利润 → 所得税及其他', badge: taxPct, badgeBg: '#b8322a', val: fmtB(taxOther), sub: '占总营收 ' + taxPct + yoySub(yoyTax), color: C_RED, desc: '含所得税拨备与利息/其他净收支。' });
-    paths += addRibbon('opex', 'sga', x4 + w4, opexY, opexSplitSga, x5, sgaY, sgaH, C_ORANGE, 0.22, { title: '营业费用 → 销管费用', badge: sgaPct, badgeBg: '#a6620c', val: fmtB(d.sga), sub: '占总营收 ' + sgaPct + yoySub(yoySga), color: C_ORANGE, desc: '零售、营销与行政管理开支。' });
-    paths += addRibbon('opex', 'rd', x4 + w4, opexY + opexSplitSga, opexSplitRd, x5, rdY, rdH, C_RED, 0.30, { title: '营业费用 → 研发费用', badge: rdPct, badgeBg: '#b8322a', val: fmtB(d.rd), sub: '占总营收 ' + rdPct + yoySub(yoyRd), color: C_RED, desc: '自研芯片、端侧 AI 与新形态硬件研发投入。' });
+    paths += addRibbon('op_inc', 'ni', x4 + w4, opY, opSplitNi, x5, niY, niH, C_GREEN, 0.17, { title: '营业利润 → 归母净利润', badge: d.nim_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.ni), sub: '占总营收 ' + d.nim_pct.toFixed(2) + '%' + yoySub(yoyNi), color: C_GREEN, desc: 'GAAP 归母净利润，稀释 EPS $' + d.eps.toFixed(2) + '，同期 FCF ' + fmtB(d.fcf) + '。' });
+    paths += addRibbon('op_inc', 'tax', x4 + w4, opY + opSplitNi, opSplitTax, x5, taxY, taxH, C_RED, 0.11, { title: '营业利润 → 所得税及其他', badge: taxPct, badgeBg: '#b8322a', val: fmtB(taxOther), sub: '占总营收 ' + taxPct + yoySub(yoyTax), color: C_RED, desc: '含所得税拨备与利息/其他净收支。' });
+    paths += addRibbon('opex', 'sga', x4 + w4, opexY, opexSplitSga, x5, sgaY, sgaH, C_ORANGE, 0.11, { title: '营业费用 → 销管费用', badge: sgaPct, badgeBg: '#a6620c', val: fmtB(d.sga), sub: '占总营收 ' + sgaPct + yoySub(yoySga), color: C_ORANGE, desc: '零售、营销与行政管理开支。' });
+    paths += addRibbon('opex', 'rd', x4 + w4, opexY + opexSplitSga, opexSplitRd, x5, rdY, rdH, C_RED, 0.14, { title: '营业费用 → 研发费用', badge: rdPct, badgeBg: '#b8322a', val: fmtB(d.rd), sub: '占总营收 ' + rdPct + yoySub(yoyRd), color: C_RED, desc: '自研芯片、端侧 AI 与新形态硬件研发投入。' });
 
     nodeMeta.ni = { title: '归母净利润 (Net Income)', badge: d.nim_pct.toFixed(1) + '%', badgeBg: '#1b8a53', val: fmtB(d.ni), sub: 'GAAP 净利率 ' + d.nim_pct.toFixed(2) + '% · EPS $' + d.eps.toFixed(2), color: C_GREEN, desc: '同期自由现金流 ' + fmtB(d.fcf) + '（FCF / 净利 ' + ((d.fcf / d.ni) * 100).toFixed(1) + '%）。' };
     nodeMeta.tax = { title: '所得税及其他净项', badge: taxPct, badgeBg: '#b8322a', val: fmtB(taxOther), sub: '占总营收 ' + taxPct + yoySub(yoyTax), color: C_RED, desc: '含所得税拨备与利息/其他净收支。' };
@@ -4333,11 +4334,11 @@
         '  bool isMob = uRes.x <= 720.0;',
         '  // Orbital center drifts gently with scroll parallax',
         '  vec2 center = isMob',
-        '    ? vec2(uRes.x * 0.50, uRes.y * (0.26 + uScroll * 0.15))',
-        '    : vec2(uRes.x * (0.64 - uScroll * 0.06), uRes.y * (0.42 + uScroll * 0.14));',
+        '    ? vec2(uRes.x * 0.50, uRes.y * (0.28 + uScroll * 0.14))',
+        '    : vec2(uRes.x * (0.68 - uScroll * 0.06), uRes.y * (0.44 + uScroll * 0.12));',
         '  float radius = isMob',
-        '    ? min(uRes.x * 0.92, 460.0)',
-        '    : clamp(minDim * 0.74, 380.0, 780.0);',
+        '    ? min(uRes.x * 0.62, 290.0)',
+        '    : clamp(minDim * 0.49, 260.0, 480.0);',
         '',
         '  // Deep space background + twinkling parallax starfield',
         '  vec3 bg = mix(vec3(0.008, 0.014, 0.030), vec3(0.018, 0.032, 0.064), smoothstep(0.0, 1.0, 1.0 - length((px - center) / (radius * 2.4))));',
@@ -4511,7 +4512,7 @@
         canvas.width = W * dpr; canvas.height = H * dpr;
         ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
         var cx = W <= 720 ? W * 0.5 : W * 0.68, cy = W <= 720 ? H * 0.72 : H * 0.54;
-        var R = W <= 720 ? Math.min(W * 0.90, 440) : Math.min(W * 0.50, H * 0.70, 720);
+        var R = W <= 720 ? Math.min(W * 0.6, 280) : Math.min(W * 0.34, H * 0.46, 440);
         var off = 0;
         function draw2D() {
           ctx2.clearRect(0, 0, W, H);
