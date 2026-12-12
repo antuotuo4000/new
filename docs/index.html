@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>美股公司图鉴 · US EQUITY FIELD GUIDE</title>
+  <title>王安安企业库</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1043,10 +1043,7 @@
               </svg>
             </span>
             <span class="min-w-0">
-              <span id="brandTitle" class="block text-[14.5px] sm:text-[17px] font-extrabold tracking-tight text-[var(--ink-1)] leading-tight truncate">美股公司图鉴</span>
-              <span id="brandSubMeta" class="block font-mono-num text-[9px] sm:text-[10px] tracking-[0.1em] sm:tracking-[0.14em] text-[var(--ink-3)] uppercase mt-0.5 truncate">
-                US EQUITY FIELD GUIDE &nbsp;/&nbsp; 744 COMPANIES
-              </span>
+              <span id="brandTitle" class="block text-[14.5px] sm:text-[17px] font-extrabold tracking-tight text-[var(--ink-1)] leading-tight truncate">王安安企业库</span>
             </span>
           </button>
 
@@ -1135,8 +1132,6 @@
         </div>
       </div>
 
-      <!-- Segmented Sector Progress Bar -->
-      <div class="seg-bar-track mt-2.5 px-2" id="topProgress" style="grid-template-columns: repeat(8, 1fr);"></div>
     </header>
 
     <!-- MAIN CONTENT VIEWS -->
@@ -2331,7 +2326,6 @@
         ambientGlow: document.getElementById('ambientGlow'),
         brandHome: document.getElementById('brandHome'),
         brandTitle: document.getElementById('brandTitle'),
-        brandSubMeta: document.getElementById('brandSubMeta'),
         searchComboWrap: document.getElementById('searchComboWrap'),
         btnFilterTrigger: document.getElementById('btnFilterTrigger'),
         filterTriggerDot: document.getElementById('filterTriggerDot'),
@@ -2353,7 +2347,6 @@
         categoryNav: document.getElementById('categoryNav'),
         subCategoryNav: document.getElementById('subCategoryNav'),
         viewSwitchers: Array.from(document.querySelectorAll('.view-switcher')),
-        topProgress: document.getElementById('topProgress'),
         viewEmpty: document.getElementById('viewEmpty'),
         btnResetFilters: document.getElementById('btnResetFilters'),
         viewCarousel: document.getElementById('viewCarousel'),
@@ -2434,8 +2427,8 @@
 
       function applyStaticTexts() {
         document.documentElement.lang = isEn() ? 'en' : 'zh-CN';
-        document.title = t('美股公司图鉴 · US EQUITY FIELD GUIDE', 'US Equity Field Guide · ' + ALL_COMPANIES.length + ' Companies');
-        el.brandTitle.textContent = t('美股公司图鉴', 'US Equity Guide');
+        document.title = t('王安安企业库', '王安安企业库 · ' + ALL_COMPANIES.length + ' Companies');
+        el.brandTitle.textContent = t('王安安企业库', '王安安企业库');
         el.searchInput.placeholder = t('搜索代码 / 公司名 / 行业 (按 / 聚焦)', 'Search ticker, name or sector (Press /)');
         el.quickMatchLabel.textContent = t('快速直达', 'QUICK JUMP');
         el.popoverPrimaryLabel.textContent = t('一级行业板块', 'PRIMARY SECTORS');
@@ -2793,9 +2786,6 @@
           el.quickMatchList.innerHTML = '';
         }
 
-        // Top segmented progress bar
-        const activePrimary = state.filtered.length ? state.filtered[state.activeIndex].primaryId : state.primary;
-        el.topProgress.innerHTML = PRIMARY_SECTORS.map(p => `<div class="seg-bar-item ${p.id === activePrimary ? 'is-active' : ''}" style="background:${p.color};"></div>`).join('');
       }
 
       function renderViewSwitcher() {
@@ -2916,8 +2906,8 @@
           const y = Math.sin(theta) * orbitRy;
           const isHovered = globalIdx === orbitHoveredIdx;
           const isActive = globalIdx === state.activeIndex;
-          const tilt = isHovered ? 0 : Math.cos(theta) * 4.2;
-          const depthScale = isHovered ? 1.13 : (0.94 + ((Math.sin(theta) + 1) / 2) * 0.08);
+          const tilt = (isHovered || isActive) ? 0 : Math.cos(theta) * 4.2;
+          const depthScale = isHovered ? 1.13 : (isActive ? 1.08 : (0.94 + ((Math.sin(theta) + 1) / 2) * 0.08));
           const zIdx = isHovered ? 48 : Math.round(12 + ((Math.sin(theta) + 1) / 2) * 18);
           node.classList.toggle('is-active', isActive);
           node.style.zIndex = String(zIdx);
@@ -2977,7 +2967,7 @@
                   <div class="text-[14px] sm:text-[16px] font-extrabold text-[var(--ink-1)] leading-tight mt-1 truncate" title="${esc(c.displayTitle)}">
                     ${esc(c.displayTitle)}
                   </div>
-                  <div class="text-[11px] sm:text-[12px] font-bold mt-0.5 truncate" style="color:${c.themeLight};">${esc(c.tagline)}</div>
+                  <div class="text-[11px] sm:text-[12px] font-bold text-[var(--ink-2)] mt-0.5 truncate">${esc(c.tagline)}</div>
                   <p class="card-desc-clamp text-[10px] sm:text-[11px] text-[var(--ink-2)] leading-snug mt-1">
                     ${esc(c.summary)}
                   </p>
@@ -3061,6 +3051,13 @@
           playCardSwitchSound(diff >= 0 ? 1 : -1, Boolean(opts.isAuto));
         }
         state.activeIndex = targetIdx;
+        const targetOrbitPage = Math.floor(targetIdx / ORBIT_PAGE_SIZE);
+        state.orbitPage = targetOrbitPage;
+        const orbitStart = targetOrbitPage * ORBIT_PAGE_SIZE;
+        const orbitSliceLen = Math.max(1, Math.min(ORBIT_PAGE_SIZE, total - orbitStart));
+        const orbitLocalIdx = targetIdx - orbitStart;
+        state.orbitAngle = -(orbitLocalIdx / orbitSliceLen) * Math.PI * 2;
+        state.matrixPage = Math.floor(targetIdx / MATRIX_PAGE_SIZE);
         resetClockProgress();
         renderAll(true);
       }
@@ -3119,6 +3116,471 @@
         clockRafId = requestAnimationFrame(clockLoop);
       }
 
+
+      /* =======================================================================
+         10.5. SUB-SECTOR ANALYSIS PROFILES & UNIVERSAL 744-COMPANY ENGINE
+         ======================================================================= */
+      const SUB_SECTOR_PROFILES = {
+        soft_infra: {
+          marginZh: '软件基础设施通常具备高毛利与订阅制续费复利特征，利润弹性取决于云消耗与研发费用杠杆。',
+          marginEn: 'Software infrastructure typically carries high gross margins and recurring ARR leverage.',
+          moatZh: '嵌入企业核心工作流与云底座形成极高迁移成本，订阅制 ARR 与交叉销售驱动长期复利。',
+          moatEn: 'Deep enterprise workflow lock-in and high switching costs power recurring subscription compounding.',
+          riskZh: '企业 IT 预算周期波动、AI 原生架构替代传统按席位收费模式，以及高估值倍数对利率敏感。',
+          riskEn: 'Enterprise IT budget cycles, AI-native disruption to seat-based pricing, and rate-sensitive multiples.'
+        },
+        app_soft: {
+          marginZh: '应用软件以高毛利 SaaS 订阅为主，净利率受销售获客费用与 SBC 股权激励节奏影响较大。',
+          marginEn: 'Application software features high SaaS gross margins, with net margins shaped by S&M and SBC.',
+          moatZh: '垂直场景数据沉淀与生态插件粘性构建客户留存护城河，AI 副驾驶功能提升单客 ARPU。',
+          moatEn: 'Vertical workflow data gravity and ecosystem lock-in sustain retention while AI add-ons lift ARPU.',
+          riskZh: '同赛道 SaaS 竞争加剧、客户续约率（NRR）放缓以及 AI 自动化压缩传统软件席位需求。',
+          riskEn: 'Intensifying SaaS competition, NRR deceleration, and AI automation compressing seat counts.'
+        },
+        net_content: {
+          marginZh: '互联网平台具备显著边际成本递减效应，广告与会员变现效率直接决定营业利润率上限。',
+          marginEn: 'Internet platforms enjoy strong operating leverage driven by ad load and subscription monetization.',
+          moatZh: '双边网络效应、海量用户时长与专有推荐算法构筑流量与广告定价权护城河。',
+          moatEn: 'Network effects, user time-share, and proprietary recommendation algorithms drive ad pricing power.',
+          riskZh: '宏观广告预算顺周期波动、反垄断与数据隐私监管趋严，以及 AI 资本开支侵蚀短期自由现金流。',
+          riskEn: 'Cyclical ad spend, antitrust/privacy regulation, and heavy AI capex weighing on near-term FCF.'
+        },
+        net_retail: {
+          marginZh: '电商平台零售端毛利相对克制，盈利改善核心来自第三方佣金、广告与履约规模效应。',
+          marginEn: 'E-commerce margin expansion hinges on 3P marketplace take rates, retail media, and logistics scale.',
+          moatZh: '履约物流网络、供应链规模效应与会员复购体系形成难以复制的成本与时效优势。',
+          moatEn: 'Fulfillment logistics scale, supplier leverage, and membership loyalty create durable cost advantages.',
+          riskZh: '跨境与低价电商价格战、消费者可选支出走弱以及物流与关税成本上行压力。',
+          riskEn: 'Discount e-commerce price competition, softer consumer spending, and logistics/tariff cost pressure.'
+        },
+        it_telecom: {
+          marginZh: 'IT 服务与电信运营现金流稳健，盈利能力受人力利用率、资本开支折旧与频谱成本约束。',
+          marginEn: 'IT services and telecoms generate steady cash flows balanced by utilization and network capex.',
+          moatZh: '长期企业托管合同、基础通信网络牌照与存量客户续约提供可预测的经营现金流。',
+          moatEn: 'Multi-year enterprise contracts, spectrum/network assets, and sticky subscriber bases anchor cash flow.',
+          riskZh: '重资产网络资本开支负担、行业价格竞争加剧以及企业外包咨询需求放缓。',
+          riskEn: 'Heavy network capex requirements, wireless/broadband pricing pressure, and softer IT consulting demand.'
+        },
+        semis: {
+          marginZh: '半导体芯片盈利呈周期性与架构代际跃迁特征，算力与模拟龙头具备显著高于行业均值的毛利。',
+          marginEn: 'Semiconductor margins reflect product-cycle leadership and fab utilization across compute and analog.',
+          moatZh: '先进架构 IP、软硬件生态绑定（如编译栈与驱动）及晶圆代工产能优先权构筑高技术壁垒。',
+          moatEn: 'Leading-edge architecture IP, software-stack lock-in, and foundry capacity priority form deep moats.',
+          riskZh: '半导体库存与资本开支周期波动、出口管制与地缘供应链风险，以及大客户自研芯片替代。',
+          riskEn: 'Semiconductor inventory/capex cycles, export controls, geopolitical supply risk, and custom-silicon shifts.'
+        },
+        semi_equip: {
+          marginZh: '半导体设备与材料具备高技术附加值与备件服务复利，毛利率通常稳健且随晶圆厂扩产放大。',
+          marginEn: 'Semi equipment and materials combine high-margin tool sales with recurring installed-base services.',
+          moatZh: '极高工艺精度门槛、长期晶圆厂认证周期与庞大的存量装机服务网络形成寡头格局。',
+          moatEn: 'Extreme process precision, multi-year fab qualification, and recurring service revenue create oligopolies.',
+          riskZh: '晶圆厂资本开支（WFE）周期下行、先进节点出口限制政策变化及单一区域收入集中度风险。',
+          riskEn: 'WFE capex downturns, tightening export restrictions, and regional revenue concentration.'
+        },
+        hw_ce: {
+          marginZh: '硬件与消费电子利润率取决于品牌溢价、自研芯片垂直整合度及高毛利软件服务占比。',
+          marginEn: 'Hardware margins depend on brand pricing power, silicon integration, and high-margin services mix.',
+          moatZh: '终端装机生态、全球供应链垂直管控与品牌心智溢价支撑稳定换机需求与现金转化。',
+          moatEn: 'Installed-device ecosystems, supply-chain mastery, and brand equity sustain replacement demand.',
+          riskZh: '消费电子换机周期拉长、关键元器件通胀、跨境关税扰动与本土高端品牌竞争。',
+          riskEn: 'Elongated replacement cycles, component cost inflation, tariff headwinds, and fierce hardware rivalry.'
+        },
+        comm_inst: {
+          marginZh: '通讯设备与精密仪器受企业网络升级与工业自动化周期驱动，软件与维保占比提升利好毛利。',
+          marginEn: 'Comm gear and instruments track network/industrial upgrades, with software mix lifting gross margins.',
+          moatZh: '核心光电/射频专利、运营商与数据中心严苛认证壁垒及长期维保协议构筑竞争优势。',
+          moatEn: 'Optical/RF IP, strict carrier/datacenter qualification, and sticky maintenance contracts defend share.',
+          riskZh: '云厂商与电信运营商资本开支节奏放缓、技术标准迭代及下游订单波动。',
+          riskEn: 'Cloud/telecom capex pauses, standards transitions, and lumpy enterprise order books.'
+        },
+        elec_comp: {
+          marginZh: '电子元件制造注重良率与稼动率管理，高附加值车载、AI 服务器连接器与电源器件盈利更优。',
+          marginEn: 'Electronic component profitability hinges on yield, utilization, and AI/automotive product mix.',
+          moatZh: '精密制造工艺、车规/服务器级可靠性认证与头部整机厂深度协同研发形成客户粘性。',
+          moatEn: 'Precision manufacturing, automotive/server certifications, and co-design with OEMs lock in share.',
+          riskZh: '下游消费/工业电子去库存、大宗金属原材料价格波动与代工环节议价压力。',
+          riskEn: 'Downstream electronics destocking, raw metal cost swings, and OEM pricing pressure.'
+        },
+        media_game: {
+          marginZh: '游戏与传媒内容前期研发投入高，爆款 IP 形成长尾内购与订阅流水后可释放显著利润杠杆。',
+          marginEn: 'Gaming and media require upfront content spend, unlocking high incremental margins on hit IP.',
+          moatZh: '头部常青 IP 矩阵、活跃玩家/订阅社区生态与跨媒介变现能力构成核心无形资产。',
+          moatEn: 'Evergreen IP franchises, active community ecosystems, and multi-channel monetization anchor value.',
+          riskZh: '新内容/新作上线延期或口碑不及预期、用户注意力碎片化以及内容版权采购通胀。',
+          riskEn: 'Hit-driven release risk, audience attention fragmentation, and rising content/sports rights costs.'
+        },
+        dining_travel: {
+          marginZh: '餐饮旅游与休闲行业经营杠杆高，同店增速（SSS）、翻台/入住率与加盟占比决定利润质量。',
+          marginEn: 'Dining and travel feature high operating leverage tied to same-store growth, occupancy, and franchising.',
+          moatZh: '连锁品牌心智、高密度会员体系与轻资产特许经营模式提供强劲现金流与抗周期韧性。',
+          moatEn: 'Brand scale, loyalty ecosystems, and asset-light franchising drive resilient cash generation.',
+          riskZh: '消费降级与出行需求放缓、人工与食材成本通胀以及地缘/公共事件对客流的冲击。',
+          riskEn: 'Discretionary spending pullbacks, wage/food inflation, and demand shocks to travel volumes.'
+        },
+        retail_store: {
+          marginZh: '商超与专业零售属于高周转薄利模式，核心竞争力在于存货周转效率、自有品牌与供应链议价。',
+          marginEn: 'Retailers rely on high inventory turns, private-label mix, and procurement scale over thin unit margins.',
+          moatZh: '密集门店网络、规模采购低价优势与全渠道即时履约体系构建消费者高频复购习惯。',
+          moatEn: 'Store footprint scale, procurement cost advantage, and omnichannel fulfillment drive repeat traffic.',
+          riskZh: '通胀挤压中低收入群体消费力、库存减值与门店损耗风险，以及线上渠道持续分流。',
+          riskEn: 'Consumer budget pressure, inventory markdowns/shrink, and ongoing omnichannel price competition.'
+        },
+        apparel_home: {
+          marginZh: '鞋服与家居品牌毛利率取决于品牌溢价与直营（DTC）占比，需严控季末折扣与库存周转。',
+          marginEn: 'Apparel and home margins hinge on brand pricing power, DTC mix, and disciplined inventory control.',
+          moatZh: '独特品牌美学、产品研发设计与全渠道粉丝社群粘性形成差异化定价能力。',
+          moatEn: 'Brand equity, design heritage, and direct-to-consumer community loyalty support pricing power.',
+          riskZh: '时尚趋势切换迅速、地产周期拖累家居需求、跨境关税与供应链转移成本上升。',
+          riskEn: 'Shifting fashion cycles, housing-linked home demand softness, and tariff/sourcing cost inflation.'
+        },
+        staples_bev: {
+          marginZh: '必选消费与食品饮料盈利韧性强，依靠品牌提价权、规模分销与品类升级维持稳定毛利与分红。',
+          marginEn: 'Consumer staples maintain resilient margins through brand pricing power, distribution scale, and mix.',
+          moatZh: '国民级品牌认知、深度商超货架掌控力与高频刚需复购铸就穿越周期的现金奶牛。',
+          moatEn: 'Household-name brands, shelf-space dominance, and habitual repeat purchases create steady cash cows.',
+          riskZh: '商超自有品牌（Private Label）替代、GLP-1 等健康消费趋势变化以及大宗农产品成本波动。',
+          riskEn: 'Private-label trade-down, shifting health/GLP-1 consumption habits, and agricultural input volatility.'
+        },
+        biotech: {
+          marginZh: '生物技术公司前期研发投入大，商业化前多处于亏损阶段，核心品种获批放量后具备极高毛利潜力。',
+          marginEn: 'Biotech firms invest heavily in R&D pre-commercialization, unlocking very high gross margins upon approval.',
+          moatZh: '原研分子专利保护、差异化技术平台与临床数据先发优势构成核心估值锚点。',
+          moatEn: 'Patent-protected novel therapies, proprietary platforms, and clinical differentiation drive long-term value.',
+          riskZh: '临床试验失败或 FDA 审评延迟的二元风险、商业化爬坡不及预期以及持续研发带来的融资稀释。',
+          riskEn: 'Binary clinical/FDA trial risk, slower commercial launches, and financing dilution from ongoing R&D burn.'
+        },
+        pharma: {
+          marginZh: '大型制药企业通常拥有高毛利率与充沛经营现金流，净利率受研发管线投入与专利悬崖节奏影响。',
+          marginEn: 'Large-cap pharma enjoys high gross margins and cash flow, balanced by R&D spend and patent cliffs.',
+          moatZh: '重磅专利药物组合、全球临床注册与商业化推广网络以及持续并购补强管线的能力。',
+          moatEn: 'Blockbuster patent portfolios, global regulatory/commercial scale, and M&A pipeline replenishment.',
+          riskZh: '核心大单品专利到期（LOE）面临仿制药冲击、医保控费与药价谈判（IRA）政策压制。',
+          riskEn: 'Patent cliffs and generic erosion, Medicare/IRA drug-price negotiations, and pipeline setbacks.'
+        },
+        med_dev: {
+          marginZh: '医疗设备与耗材具备高毛利及“设备+耗材” Razor-Blade 复购特征，现金流可见度高。',
+          marginEn: 'MedTech combines high gross margins with recurring razor-and-blade consumables cash flows.',
+          moatZh: '严苛医疗器械监管认证、医生临床操作习惯绑定与医院采购体系准入形成极高转换成本。',
+          moatEn: 'Strict regulatory approvals, surgeon training lock-in, and hospital contracting create high switching costs.',
+          riskZh: '医院资本开支放缓、手术量增速波动、产品召回/合规风险以及医保支付政策调整。',
+          riskEn: 'Hospital capex constraints, procedure volume swings, product recall liability, and reimbursement shifts.'
+        },
+        health_srv: {
+          marginZh: '医疗服务与保险属于规模驱动型低毛利高周转行业，赔付率（MLR）与床位/检测利用率决定盈利。',
+          marginEn: 'Healthcare services and managed care operate on scale, with MLR and utilization driving margins.',
+          moatZh: '庞大参保/医疗服务网络、医保精算数据积累与纵向一体化（PBM/诊所）成本控制力。',
+          moatEn: 'Broad provider/member networks, actuarial data scale, and vertical integration drive cost efficiency.',
+          riskZh: '医疗赔付率（MLR）超预期抬升、医保补贴与监管政策变化及医护人力成本上升。',
+          riskEn: 'Rising medical loss ratios (MLR), government reimbursement/policy shifts, and clinical labor inflation.'
+        },
+        aero_def: {
+          marginZh: '航空航天与国防具备长周期订单可见度，售后维保与航发备件业务通常贡献最高利润率。',
+          marginEn: 'Aerospace & defense benefits from multi-year backlogs, with aftermarket services driving peak margins.',
+          moatZh: '极高军工与适航认证壁垒、万亿级在手积压订单（Backlog）及数十年全生命周期售后锁定。',
+          moatEn: 'High defense/airworthiness barriers, massive multi-year backlogs, and decades-long aftermarket lock-in.',
+          riskZh: '政府国防预算审批波动、固定价格合同成本超支、供应链交付瓶颈与质量合规审查。',
+          riskEn: 'Defense budget shifts, fixed-price contract overruns, supply-chain bottlenecks, and quality scrutiny.'
+        },
+        auto_parts: {
+          marginZh: '汽车与零部件受产能利用率、电动化/智能化产品结构及原材料成本影响，周期性特征明显。',
+          marginEn: 'Auto and parts margins are cyclical, tied to plant utilization, EV/software mix, and input costs.',
+          moatZh: '规模化整车制造平台、智驾/三电核心技术迭代能力以及全球一级供应链配套地位。',
+          moatEn: 'Manufacturing scale, EV/autonomy software leadership, and entrenched Tier-1 OEM supplier ties.',
+          riskZh: '行业价格战侵蚀单车毛利、高利率压制购车金融需求、补贴退坡与跨境关税壁垒。',
+          riskEn: 'EV/auto price wars, high auto-loan rates weighing on demand, subsidy shifts, and tariff risks.'
+        },
+        mach_elec: {
+          marginZh: '机械与电气设备顺应制造业自动化、电网升级与数据中心基建周期，服务与备件平滑利润波动。',
+          marginEn: 'Machinery and electrical equipment leverage automation, grid, and datacenter capex with service buffers.',
+          moatZh: '深厚工业工程积累、全球经销商与售后维保网络以及在电力/自动化关键节点的技术卡位。',
+          moatEn: 'Deep engineering IP, global dealer/service networks, and mission-critical grid/automation positioning.',
+          riskZh: '全球制造业 PMI 与固定资产投资周期下行、原材料通胀及大型基建项目延期风险。',
+          riskEn: 'Global manufacturing PMI slowdowns, industrial capex delays, and raw material cost swings.'
+        },
+        air_log: {
+          marginZh: '航空与物流具强周期与高固定成本特征，运价、载运率与燃油成本波动直接放大盈利弹性。',
+          marginEn: 'Airlines and logistics carry high fixed costs where pricing, load factors, and fuel amplify earnings swings.',
+          moatZh: '核心枢纽航权/铁路路网资源、全球多式联运干线网络及规模化分拨效率壁垒。',
+          moatEn: 'Hub slot/rail network rights, global multimodal infrastructure, and density-driven routing efficiency.',
+          riskZh: '航油价格大幅波动、宏观贸易与货运量放缓、劳资谈判人力成本上升及极端天气扰动。',
+          riskEn: 'Fuel price spikes, macro freight volume contractions, union labor inflation, and operational disruptions.'
+        },
+        biz_cong: {
+          marginZh: '综合工业与商业服务依托多元业务组合与精细化并购整合，现金流转化率通常较为稳健。',
+          marginEn: 'Industrial conglomerates and B2B services rely on diversified portfolios and disciplined M&A cash flow.',
+          moatZh: '跨行业龙头市占率、标准化精益运营体系（DBS 等）与高粘性 B2B 订阅/检测/外包服务。',
+          moatEn: 'Niche B2B market leadership, lean operating systems, and recurring mission-critical service contracts.',
+          riskZh: '宏观企业支出收缩、跨业务板块协同不及预期及外延并购带来的商誉减值风险。',
+          riskEn: 'Corporate spending pullbacks, integration execution across divisions, and M&A goodwill risk.'
+        },
+        cap_mkt: {
+          marginZh: '资本市场与资管机构具备强经营杠杆，市场成交量、AUM 规模与并购 IPO 活跃度主导利润率。',
+          marginEn: 'Capital markets and asset managers exhibit high operating leverage to AUM, volumes, and deal flow.',
+          moatZh: '牌照与交易所网络垄断、万亿级客户资产托管粘性以及机构级品牌与风控声誉。',
+          moatEn: 'Exchange/clearing network monopolies, sticky institutional AUM, and premier advisory franchises.',
+          riskZh: '资本市场熊市导致 AUM 与手续费缩水、被动低费率产品挤压费率以及信用/交易波动风险。',
+          riskEn: 'Market drawdowns shrinking AUM/fees, passive fee compression, and trading/credit cycle volatility.'
+        },
+        bank_credit: {
+          marginZh: '银行与支付机构核心盈利指标为净息差（NIM）、ROE 与支付费率，受利率曲线与信用成本主导。',
+          marginEn: 'Banks and payment networks track NIM, ROE, and take rates, governed by interest rates and credit quality.',
+          moatZh: '低成本核心存款特许经营、双边清算支付网络规模效应以及严格资本充足率护城河。',
+          moatEn: 'Low-cost core deposit franchises, two-sided payment network scale, and fortress capital ratios.',
+          riskZh: '利率周期转向压缩净息差、商业地产与消费信贷坏账率（NCO）抬升及金融监管趋严。',
+          riskEn: 'Rate cuts compressing NIM, rising commercial/consumer credit losses, and tighter capital rules.'
+        },
+        insurance: {
+          marginZh: '保险公司盈利由承保综合成本率（Combined Ratio）与浮存金投资收益双轮驱动。',
+          marginEn: 'Insurers earn dual returns from underwriting discipline (combined ratio) and investment float.',
+          moatZh: '长期精算定价数据、稳健浮存金资本池与深厚代理/再保险分销网络构筑抗周期壁垒。',
+          moatEn: 'Actuarial pricing data, durable investment float, and deep distribution/reinsurance networks.',
+          riskZh: '极端气候巨灾理赔超预期、医疗/维修通胀推高赔付成本以及债市利率波动影响投资组合。',
+          riskEn: 'Catastrophe weather losses, social/claims inflation, and fixed-income portfolio rate sensitivity.'
+        },
+        reits: {
+          marginZh: '房地产与 REITs 侧重营运现金流（FFO/AFFO）、出租率与高比例股息派发，对融资利率高度敏感。',
+          marginEn: 'REITs focus on FFO/AFFO, occupancy, and mandated dividend payouts, with high rate sensitivity.',
+          moatZh: '稀缺核心地段/数据中心/物流仓储资产组合、长期通胀挂钩租约及规模化融资成本优势。',
+          moatEn: 'Irreplaceable property portfolios (datacenter/logistics/retail), long-term leases, and funding scale.',
+          riskZh: '无风险利率高位推升再融资成本、写字楼/商业地产空置率上升与资产重估下行压力。',
+          riskEn: 'Elevated refinancing rates, commercial/office occupancy pressure, and cap-rate expansion risk.'
+        },
+        utilities: {
+          marginZh: '电力与公用事业受监管允许回报率（Allowed ROE）保护，盈利稳健、股息率可观，AI 用电带来增量。',
+          marginEn: 'Regulated utilities offer predictable allowed-ROE earnings and dividends, boosted by AI power demand.',
+          moatZh: '区域电网与输配电自然垄断牌照、监管电价传导机制以及数据中心长期购电协议（PPA）。',
+          moatEn: 'Regulated regional grid monopolies, rate-base recovery mechanisms, and long-term datacenter PPAs.',
+          riskZh: '高负债重资产对利率上行敏感、电价监管审批滞后以及极端天气引发的电网安全责任风险。',
+          riskEn: 'Rate sensitivity on debt-funded capex, regulatory rate-case lag, and wildfire/grid liability risks.'
+        },
+        oil_gas: {
+          marginZh: '油气与传统能源盈利随国际油气价格周期剧烈波动，低桶油完全成本与资本纪律决定自由现金流。',
+          marginEn: 'Oil & gas profitability tracks commodity cycles, with low breakeven costs and capital discipline driving FCF.',
+          moatZh: '优质低成本上游油气储量、一体化炼化与管网基础设施及高比例回购分红纪律。',
+          moatEn: 'Low-cost upstream reserves, integrated refining/midstream assets, and disciplined shareholder payouts.',
+          riskZh: 'OPEC+ 供给博弈与全球需求走弱导致油价下跌、能源转型政策约束及地缘政治扰动。',
+          riskEn: 'Crude/gas price volatility, OPEC+ supply shifts, energy-transition policies, and geopolitical shocks.'
+        },
+        clean_nuc: {
+          marginZh: '核电与新能源兼具成长性与周期性，受装机节奏、铀/硅料价格及税收补贴政策（IRA）影响显著。',
+          marginEn: 'Nuclear and clean energy blend secular growth with policy, fuel/material pricing, and capex cycles.',
+          moatZh: '稀缺核燃料/核电牌照资源、零碳基荷电力供给能力以及 AI 数据中心绿电需求共振。',
+          moatEn: 'Scarce nuclear/uranium assets, zero-carbon baseload power, and surging AI datacenter power demand.',
+          riskZh: '新能源补贴与关税政策变动、项目高利率融资成本压力及产业链阶段性产能过剩。',
+          riskEn: 'Clean-energy subsidy/tariff shifts, high project financing rates, and solar/storage oversupply.'
+        },
+        metals_chem: {
+          marginZh: '金属矿产与化工属于强周期资源品，盈利取决于大宗商品价格、资源品位及一体化成本曲线位置。',
+          marginEn: 'Metals and chemicals are cyclical, with earnings driven by commodity spreads and cost-curve positioning.',
+          moatZh: '全球低成本核心矿山储量、特种化工专利配方及规模化生产装置构筑周期底部生存优势。',
+          moatEn: 'Low-cost tier-1 mineral reserves, specialty chemical formulations, and integrated plant scale.',
+          riskZh: '全球工业需求与大宗商品价格回落、环保合规及矿区所在国资源税/政策变动风险。',
+          riskEn: 'Global industrial demand slumps, commodity price drawdowns, and environmental/sovereign mining risks.'
+        },
+        broad_etf: {
+          marginZh: '宽基与行业 ETF 不适用企业毛利率口径，核心评估维度为跟踪误差、费率水平与多周期收益风险比。',
+          marginEn: 'Broad/sector ETFs are evaluated by expense ratio, tracking precision, and multi-horizon risk-adjusted return.',
+          moatZh: '一篮子成分股分散个股非系统性风险，极低管理费率与深厚二级市场/期权流动性适合底仓配置。',
+          moatEn: 'Diversified basket eliminates single-stock risk with low expense ratios and deep ETF/options liquidity.',
+          riskZh: '无法规避大盘或所属行业的系统性贝塔回撤，头部权重股高度集中可能放大阶段波动。',
+          riskEn: 'Full exposure to broad-market or sector beta drawdowns and top-constituent concentration risk.'
+        },
+        lev_etf: {
+          marginZh: '杠杆与反向 ETF 面向短线交易与对冲，核心关注单日杠杆跟踪精度、波动损耗与隐含波动率。',
+          marginEn: 'Leveraged/inverse ETFs are built for tactical trading, governed by daily reset mechanics and volatility drag.',
+          moatZh: '无需融资融券账户即可放大单日方向敞口或便捷对冲组合回撤，流动性充沛便于波段执行。',
+          moatEn: 'Provides amplified daily directional exposure or tactical hedging without margin accounts.',
+          riskZh: '每日再平衡机制在震荡市中会产生显著复利波动损耗（Volatility Decay），不适合长期静态持有。',
+          riskEn: 'Daily rebalancing creates severe volatility decay in choppy markets; unsuitable for long-term buy-and-hold.'
+        },
+        idx_list: {
+          marginZh: '指数与概念标的反映市场基准或主题景气度，核心观察多周期收益率与隐含波动率走势。',
+          marginEn: 'Indices and thematic benchmarks track macro/sector momentum via multi-horizon returns and volatility.',
+          moatZh: '具备高度市场代表性与跨资产风向标意义，广泛用于资产定价、风格轮动与宏观情绪观测。',
+          moatEn: 'Serves as a core market benchmark for asset pricing, style rotation, and macro sentiment tracking.',
+          riskZh: '宏观流动性收紧、利率预期重定价及地缘风险事件易引发指数级联动波动。',
+          riskEn: 'Macro liquidity shifts, interest-rate repricing, and geopolitical shocks drive index-wide volatility.'
+        }
+      };
+
+      // Precompute sub-sector market cap rank for every company
+      const SUB_SECTOR_RANK = (() => {
+        const groups = {};
+        for (const c of ALL_COMPANIES) {
+          (groups[c.subId] ||= []).push(c);
+        }
+        const map = {};
+        for (const [sid, arr] of Object.entries(groups)) {
+          const sorted = [...arr].sort((a, b) => (b.csv.mc || 0) - (a.csv.mc || 0));
+          sorted.forEach((item, idx) => {
+            map[item.ticker] = { rank: idx + 1, total: sorted.length };
+          });
+        }
+        return map;
+      })();
+
+      function buildDynamicAnalysis(c) {
+        const r = c.csv;
+        const prof = SUB_SECTOR_PROFILES[c.subId] || SUB_SECTOR_PROFILES.biz_cong;
+        const subObj = SUB_SECTORS[c.subId] || { zh: c.rawInd, en: c.rawInd };
+        const rk = SUB_SECTOR_RANK[c.ticker] || { rank: 1, total: 1 };
+        const isEtf = c.primaryId === 'etf';
+        const capStr = fmtCap(r.mc);
+        const peValid = !r.pel && r.pe != null && r.pe > 0;
+        const pbValid = r.pb != null && r.pb > 0;
+        const impliedRoe = (peValid && pbValid) ? (r.pb / r.pe) * 100 : null;
+        const earningsYield = peValid ? (100 / r.pe) : null;
+        const divYield = r.div != null && r.div > 0 ? r.div : 0;
+
+        // 1. Margin / Profitability Profile section HTML
+        let funnelHtml = '';
+        if (c.ef) {
+          funnelHtml = `
+            <div class="drawer-section-card">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[13px] font-bold text-[var(--ink-1)]">${t('盈利漏斗结构', 'Profitability Funnel')} <span class="font-mono-num text-[11px] font-semibold text-[var(--ink-3)]">· ${esc(c.ef.fy)} ${t('营收', 'Rev')} ${esc(c.ef.rev)}</span></span>
+                <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase shrink-0">MARGIN PROFILE</span>
+              </div>
+              <div class="space-y-2.5">
+                ${c.ef.gm != null ? `<div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('毛利率', 'Gross')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${Math.min(100, Math.abs(c.ef.gm)).toFixed(1)}%" style="background:${c.theme};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-12 text-right">${c.ef.gm.toFixed(1)}%</span></div>` : ''}
+                <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('营业利润率', 'Operating')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${Math.min(100, Math.abs(c.ef.om)).toFixed(1)}%" style="background:${c.ef.om >= 0 ? c.themeLight : '#f43f5e'};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-12 text-right">${c.ef.om.toFixed(1)}%</span></div>
+                <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('净利率', 'Net')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${Math.min(100, Math.abs(c.ef.nm)).toFixed(1)}%" style="background:${c.ef.nm >= 0 ? 'var(--net-bar-fill)' : '#f43f5e'};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-12 text-right">${c.ef.nm.toFixed(1)}%</span></div>
+              </div>
+            </div>`;
+        } else if (isEtf) {
+          const ytdW = r.ytd != null ? Math.min(100, Math.max(4, Math.abs(r.ytd) * 1.4)) : 0;
+          const d250W = r.d250 != null ? Math.min(100, Math.max(4, Math.abs(r.d250) * 1.1)) : 0;
+          const ivW = r.iv != null ? Math.min(100, Math.max(4, r.iv * 1.2)) : 0;
+          funnelHtml = `
+            <div class="drawer-section-card">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[13px] font-bold text-[var(--ink-1)]">${t('盈利漏斗结构', 'Profitability Funnel')} <span class="font-mono-num text-[10px] font-semibold text-[var(--ink-3)]">· ${t('收益与波动画像', 'Return & Vol')}</span></span>
+                <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase shrink-0">MARGIN PROFILE</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('年初至今', 'YTD')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${ytdW.toFixed(1)}%" style="background:${(r.ytd || 0) >= 0 ? c.theme : '#f43f5e'};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-14 text-right">${fmtPct(r.ytd)}</span></div>
+                <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('近一年', '1Y Ret')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${d250W.toFixed(1)}%" style="background:${(r.d250 || 0) >= 0 ? c.themeLight : '#f43f5e'};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-14 text-right">${fmtPct(r.d250)}</span></div>
+                <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('隐含波动', 'Impl Vol')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${ivW.toFixed(1)}%" style="background:var(--net-bar-fill);"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-14 text-right">${r.iv != null ? r.iv.toFixed(1) + '%' : '—'}</span></div>
+              </div>
+              <p class="text-[11px] text-[var(--ink-3)] mt-2.5 leading-relaxed">${esc(t(prof.marginZh, prof.marginEn))}</p>
+            </div>`;
+        } else {
+          const roeBarW = impliedRoe != null ? Math.min(100, Math.max(4, impliedRoe * 1.6)) : (r.pel ? 14 : 0);
+          const epBarW = earningsYield != null ? Math.min(100, Math.max(4, earningsYield * 7)) : (r.pel ? 14 : 0);
+          const divBarW = divYield > 0 ? Math.min(100, Math.max(5, divYield * 12)) : 0;
+          const roeText = impliedRoe != null ? `${impliedRoe > 200 ? '>200' : impliedRoe.toFixed(1)}%` : (r.pel ? t('亏损', 'Loss') : '—');
+          const epText = earningsYield != null ? `${earningsYield.toFixed(1)}%` : (r.pel ? t('亏损', 'Loss') : '—');
+          const divText = `${divYield.toFixed(2)}%`;
+          funnelHtml = `
+            <div class="drawer-section-card">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[13px] font-bold text-[var(--ink-1)]">${t('盈利漏斗结构', 'Profitability Funnel')}</span>
+                <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase shrink-0">MARGIN PROFILE</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('隐含 ROE', 'Impl ROE')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${roeBarW.toFixed(1)}%" style="background:${r.pel ? '#f43f5e' : c.theme};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-14 text-right">${roeText}</span></div>
+                <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('盈利收益', 'E/P Yield')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${epBarW.toFixed(1)}%" style="background:${r.pel ? '#f43f5e' : c.themeLight};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-14 text-right">${epText}</span></div>
+                <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('股息回报', 'Div Yield')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${divBarW.toFixed(1)}%" style="background:var(--net-bar-fill);"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-14 text-right">${divText}</span></div>
+              </div>
+              <p class="text-[11px] text-[var(--ink-3)] mt-2.5 leading-relaxed">${esc(t(prof.marginZh, prof.marginEn))}</p>
+            </div>`;
+        }
+
+        // 2. Core Moat & Growth Engine bullets
+        const moatItems = [];
+        if (c.ef) {
+          moatItems.push(t(
+            `【${c.ef.arch}】${c.ef.note}（${c.ef.fy} 营收 ${c.ef.rev}）。`,
+            `[${c.ef.arch}] ${c.ef.note} (${c.ef.fy} Rev ${c.ef.rev}).`
+          ));
+        }
+        moatItems.push(t(prof.moatZh, prof.moatEn));
+
+        if (!isEtf) {
+          const rankDescZh = rk.rank <= 3
+            ? `在「${subObj.zh}」${rk.total} 家标的中市值高居第 ${rk.rank}（${capStr}），头部规模与定价权突出`
+            : `在「${subObj.zh}」${rk.total} 家标的中市值位列第 ${rk.rank}（${capStr}），细分赛道定位清晰`;
+          const rankDescEn = rk.rank <= 3
+            ? `Ranks #${rk.rank} of ${rk.total} in ${subObj.en} by market cap (${capStr}), commanding category-leader scale`
+            : `Ranks #${rk.rank} of ${rk.total} in ${subObj.en} (${capStr}) with focused sub-sector positioning`;
+          const valPartZh = peValid
+            ? `PE ${r.pe.toFixed(1)}x${impliedRoe != null ? `、隐含 ROE ${impliedRoe > 200 ? '>200' : impliedRoe.toFixed(1)}%` : ''}${divYield > 0 ? `、股息率 ${divYield.toFixed(2)}%` : ''}`
+            : (r.pel ? '当前处于投入扩张期（GAAP 亏损），估值锚定营收增速与市占率提升' : `市净率 PB ${pbValid ? r.pb.toFixed(2) + 'x' : '—'}`);
+          const valPartEn = peValid
+            ? `PE ${r.pe.toFixed(1)}x${impliedRoe != null ? `, implied ROE ${impliedRoe > 200 ? '>200' : impliedRoe.toFixed(1)}%` : ''}${divYield > 0 ? `, dividend yield ${divYield.toFixed(2)}%` : ''}`
+            : (r.pel ? 'Currently in GAAP loss / investment phase, anchored by top-line expansion' : `PB ${pbValid ? r.pb.toFixed(2) + 'x' : '—'}`);
+          moatItems.push(t(`${rankDescZh}；${valPartZh}。`, `${rankDescEn}; ${valPartEn}.`));
+        } else {
+          moatItems.push(t(
+            `当前日成交额 ${fmtCap(r.to)}、期权日成交 ${r.ov != null ? Math.round(r.ov).toLocaleString() : '—'} 张${divYield > 0 ? `，年化股息率 ${divYield.toFixed(2)}%` : ''}，具备良好的资产配置与交易承接深度。`,
+            `Daily turnover ${fmtCap(r.to)}, options volume ${r.ov != null ? Math.round(r.ov).toLocaleString() : '—'}${divYield > 0 ? `, dividend yield ${divYield.toFixed(2)}%` : ''}, offering deep execution liquidity.`
+          ));
+        }
+
+        if (moatItems.length < 3) {
+          const trendZh = (r.d250 != null && r.d250 >= 0) ? '中长期趋势保持上行' : '经历阶段性估值消化';
+          const trendEn = (r.d250 != null && r.d250 >= 0) ? 'maintains a positive 1Y trend' : 'has undergone valuation digestion';
+          moatItems.push(t(
+            `近 250 日涨跌 ${fmtPct(r.d250)}（年初至今 ${fmtPct(r.ytd)}），${trendZh}；日成交额 ${fmtCap(r.to)}，机构流动性${(r.to || 0) >= 5e8 ? '充沛' : '稳健'}。`,
+            `1Y return ${fmtPct(r.d250)} (YTD ${fmtPct(r.ytd)}), ${trendEn}; daily turnover ${fmtCap(r.to)} provides ${(r.to || 0) >= 5e8 ? 'deep' : 'steady'} institutional liquidity.`
+          ));
+        }
+
+        // 3. Key Risks Monitoring bullets
+        const riskItems = [t(prof.riskZh, prof.riskEn)];
+
+        // Valuation / Earnings risk bullet
+        if (!isEtf) {
+          if (r.pel) {
+            riskItems.push(t(
+              `当前仍处于 GAAP 亏损状态（PB ${pbValid ? r.pb.toFixed(2) + 'x' : '—'}），需持续监测自由现金流转正进度与潜在股权融资稀释风险。`,
+              `Currently GAAP unprofitable (PB ${pbValid ? r.pb.toFixed(2) + 'x' : '—'}); monitor cash-burn runway, FCF inflection, and dilution risk.`
+            ));
+          } else if (peValid && r.pe >= 45) {
+            riskItems.push(t(
+              `估值倍数处于高位（PE ${r.pe.toFixed(1)}x${pbValid ? ` / PB ${r.pb.toFixed(2)}x` : ''}），高增长预期下若单季指引不及预期或利率上行，估值回调弹性较大。`,
+              `Elevated valuation multiples (PE ${r.pe.toFixed(1)}x${pbValid ? ` / PB ${r.pb.toFixed(2)}x` : ''}) heighten sensitivity to earnings misses or higher yields.`
+            ));
+          } else if (r.ytd != null && r.ytd <= -15) {
+            riskItems.push(t(
+              `年初至今累计回撤 ${fmtPct(r.ytd)}（近 60 日 ${fmtPct(r.d60)}），需警惕基本面景气度拐点尚未确立前的估值陷阱与趋势惯性。`,
+              `Down ${fmtPct(r.ytd)} YTD (60D ${fmtPct(r.d60)}); watch for value-trap risk until fundamental inflection is confirmed.`
+            ));
+          }
+        }
+
+        // Volatility / Macro correlation risk bullet
+        const corrPairs = [
+          { name: '标普500 (SPX)', en: 'SPX', v: r.cspx },
+          { name: '纳斯达克100 (NDX)', en: 'NDX', v: r.cndx },
+          { name: '费城半导体 (SOX)', en: 'SOX', v: r.csox }
+        ].filter(x => x.v != null).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+        const topCorr = corrPairs[0];
+        const ivClauseZh = r.iv != null
+          ? `期权隐含波动率 IV ${r.iv.toFixed(1)}%（历史分位 ${r.ivp != null ? r.ivp.toFixed(0) + '%' : '—'}），日内振幅 ${r.amp != null ? r.amp.toFixed(2) + '%' : '—'}`
+          : `日内振幅 ${r.amp != null ? r.amp.toFixed(2) + '%' : '—'}、换手率 ${r.tr != null ? r.tr.toFixed(2) + '%' : '—'}`;
+        const ivClauseEn = r.iv != null
+          ? `Implied volatility sits at ${r.iv.toFixed(1)}% (IVP ${r.ivp != null ? r.ivp.toFixed(0) + '%' : '—'}) with ${r.amp != null ? r.amp.toFixed(2) + '%' : '—'} daily swing`
+          : `Daily amplitude ${r.amp != null ? r.amp.toFixed(2) + '%' : '—'} and turnover rate ${r.tr != null ? r.tr.toFixed(2) + '%' : '—'}`;
+        const corrClauseZh = topCorr ? `；与${topCorr.name}相关性达 ${topCorr.v.toFixed(2)}，宏观风格切换易引发联动波动` : '';
+        const corrClauseEn = topCorr ? `; ${topCorr.v.toFixed(2)} correlation with ${topCorr.en} exposes shares to macro style swings` : '';
+        riskItems.push(t(`${ivClauseZh}${corrClauseZh}。`, `${ivClauseEn}${corrClauseEn}.`));
+
+        const moatHtml = `
+          <div class="drawer-section-card">
+            <div class="flex items-center justify-between mb-2.5"><span class="text-[13px] font-bold text-[var(--ink-1)]">${t('核心护城河', 'Core Moat')}</span><span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">MOAT &amp; ENGINE</span></div>
+            <ul class="space-y-2 text-[12.5px] text-[var(--ink-2)] leading-relaxed">${moatItems.slice(0, 3).map(item => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background:${c.themeLight};"></span><span>${esc(item)}</span></li>`).join('')}</ul>
+          </div>`;
+
+        const riskHtml = `
+          <div class="drawer-section-card">
+            <div class="flex items-center justify-between mb-2.5"><span class="text-[13px] font-bold text-[var(--ink-1)]">${t('关键风险监测', 'Key Risks')}</span><span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">KEY RISKS</span></div>
+            <ul class="space-y-2 text-[12.5px] text-[var(--ink-2)] leading-relaxed">${riskItems.slice(0, 3).map(item => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-[#a78bfa]"></span><span>${esc(item)}</span></li>`).join('')}</ul>
+          </div>`;
+
+        return funnelHtml + moatHtml + riskHtml;
+      }
+
       /* =======================================================================
          11. DETAIL & COMPARISON DRAWER
          ======================================================================= */
@@ -3161,55 +3623,6 @@
             { k: t('年初至今 (YTD)', 'YTD Return'), v: fmtPct(r.ytd), s: `${t('成交额', 'Turnover')} ${fmtCap(r.to)} · ${t('换手', 'TR')} ${r.tr != null ? r.tr.toFixed(2) + '%' : '—'}` }
           ];
 
-          const returnRows = [
-            [t('5日涨跌', '5D'), r.d5, 25],
-            [t('20日涨跌', '20D'), r.d20, 45],
-            [t('60日涨跌', '60D'), r.d60, 65],
-            [t('年初至今', 'YTD'), r.ytd, 100],
-            [t('250日涨跌', '250D'), r.d250, 120]
-          ];
-
-          const returnSection = `
-            <div class="drawer-section-card">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-[13px] font-bold text-[var(--ink-1)]">${t('多周期市场表现', 'Multi-Horizon Returns')}</span>
-                <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">MOMENTUM</span>
-              </div>
-              <div class="space-y-2.5">
-                ${returnRows.map(([lbl, val, cap]) => {
-                  const w = val == null ? 0 : Math.min(100, Math.max(4, (Math.abs(val) / cap) * 100));
-                  const barCol = val == null ? 'var(--ink-4)' : (val >= 0 ? '#10b981' : '#f43f5e');
-                  return `<div class="flex items-center gap-3">
-                    <span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${lbl}</span>
-                    <div class="funnel-track"><div class="funnel-fill" data-target-w="${w.toFixed(1)}%" style="background:${barCol};"></div></div>
-                    <span class="font-mono-num text-xs font-bold w-16 text-right" style="color:${barCol};">${fmtPct(val)}</span>
-                  </div>`;
-                }).join('')}
-              </div>
-            </div>`;
-
-          // Volatility & Correlation section (if available in CSV)
-          const extraMetrics = [];
-          if (r.iv != null) extraMetrics.push([t('正股 IV', 'Implied Vol'), r.iv.toFixed(1) + '%']);
-          if (r.hv != null) extraMetrics.push([t('历史波动 HV', 'Hist Vol'), r.hv.toFixed(1) + '%']);
-          if (r.ivp != null) extraMetrics.push([t('IV 百分位', 'IV %ile'), r.ivp + '%']);
-          if (r.cspx != null) extraMetrics.push([t('标普500相关性', 'SPX Corr'), r.cspx.toFixed(2)]);
-          if (r.cndx != null) extraMetrics.push([t('纳指100相关性', 'NDX Corr'), r.cndx.toFixed(2)]);
-          if (r.csox != null) extraMetrics.push([t('费城半导体相关性', 'SOX Corr'), r.csox.toFixed(2)]);
-          const microSection = extraMetrics.length ? `
-            <div class="drawer-section-card">
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="text-[13px] font-bold text-[var(--ink-1)]">${t('波动率与指数相关性', 'Volatility & Correlations')}</span>
-                <span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">MICROSTRUCTURE</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                ${extraMetrics.map(([k, v]) => `<div class="rounded-xl p-2" style="background:var(--surface-kpi); border:1px solid var(--border-drawer);">
-                  <div class="text-[10px] text-[var(--ink-3)] truncate">${k}</div>
-                  <div class="font-mono-num text-xs font-bold text-[var(--ink-1)] mt-0.5">${v}</div>
-                </div>`).join('')}
-              </div>
-            </div>` : '';
-
           if (c.isCurated) {
             // Original 11 curated companies: keep ALL original KPIs, Funnel, Moat, Risks + append CSV Live Snapshot
             el.drawerBody.innerHTML = `
@@ -3235,34 +3648,15 @@
                 <div class="flex items-center justify-between mb-2.5"><span class="text-[13px] font-bold text-[var(--ink-1)]">${t('关键风险监测', 'Key Risks')}</span><span class="font-mono-num text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-3)] uppercase">KEY RISKS</span></div>
                 <ul class="space-y-2 text-[12.5px] text-[var(--ink-2)] leading-relaxed">${c.riskList.map(item => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0 bg-[#a78bfa]"></span><span>${item}</span></li>`).join('')}</ul>
               </div>
-              ${returnSection}
-              ${microSection}
               ${monographCard}
             `;
           } else {
-            // CSV-sourced companies (+ optional verified FY25/FY26 SEC/IR fundamental block for 34 extra giants)
-            const efSection = c.ef ? `
-              <div class="drawer-section-card">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-[13px] font-bold text-[var(--ink-1)]">${t('财报核心指标', 'Verified Fundamentals')} (${esc(c.ef.fy)})</span>
-                  <span class="font-mono-num text-xs font-extrabold" style="color:${c.themeLight};">${t('营收', 'Rev')} ${esc(c.ef.rev)}</span>
-                </div>
-                <div class="text-xs font-bold text-[var(--ink-1)] mb-1">${esc(c.ef.arch)}</div>
-                <p class="text-[12px] text-[var(--ink-2)] mb-3 leading-relaxed">${esc(c.ef.note)}</p>
-                <div class="space-y-2">
-                  ${c.ef.gm != null ? `<div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('毛利率', 'Gross')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${Math.min(100, Math.abs(c.ef.gm))}%" style="background:${c.theme};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-12 text-right">${c.ef.gm.toFixed(1)}%</span></div>` : ''}
-                  <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('营业利润率', 'Operating')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${Math.min(100, Math.abs(c.ef.om))}%" style="background:${c.ef.om >= 0 ? c.themeLight : '#f43f5e'};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-12 text-right">${c.ef.om.toFixed(1)}%</span></div>
-                  <div class="flex items-center gap-3"><span class="w-16 text-xs text-[var(--ink-2)] shrink-0">${t('净利率', 'Net')}</span><div class="funnel-track"><div class="funnel-fill" data-target-w="${Math.min(100, Math.abs(c.ef.nm))}%" style="background:${c.ef.nm >= 0 ? 'var(--net-bar-fill)' : '#f43f5e'};"></div></div><span class="font-mono-num text-xs font-bold text-[var(--ink-1)] w-12 text-right">${c.ef.nm.toFixed(1)}%</span></div>
-                </div>
-              </div>` : '';
-
+            // All non-curated companies now get full Margin Profile, Core Moat & Key Risks cards
             el.drawerBody.innerHTML = `
               <div class="grid grid-cols-2 gap-2.5">
                 ${marketKpis.map(k => `<div class="drawer-kpi-card"><div class="text-[11px] text-[var(--ink-3)] font-medium">${k.k}</div><div class="font-mono-num text-xl sm:text-[22px] font-extrabold text-[var(--ink-1)] mt-1 leading-tight">${k.v}</div><div class="text-[11px] text-[var(--ink-2)] mt-1 leading-snug">${k.s}</div></div>`).join('')}
               </div>
-              ${efSection}
-              ${returnSection}
-              ${microSection}
+              ${buildDynamicAnalysis(c)}
               ${monographCard}
             `;
           }
@@ -3529,6 +3923,15 @@
           const btn = e.target.closest('[data-view]');
           if (!btn) return;
           state.view = btn.dataset.view;
+          if (state.view === 'orbit' && state.filtered.length) {
+            const targetOrbitPage = Math.floor(state.activeIndex / ORBIT_PAGE_SIZE);
+            state.orbitPage = targetOrbitPage;
+            const orbitStart = targetOrbitPage * ORBIT_PAGE_SIZE;
+            const orbitSliceLen = Math.max(1, Math.min(ORBIT_PAGE_SIZE, state.filtered.length - orbitStart));
+            state.orbitAngle = -((state.activeIndex - orbitStart) / orbitSliceLen) * Math.PI * 2;
+          } else if (state.view === 'matrix' && state.filtered.length) {
+            state.matrixPage = Math.floor(state.activeIndex / MATRIX_PAGE_SIZE);
+          }
           renderAll(false);
         });
       });
