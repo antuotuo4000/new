@@ -3060,18 +3060,23 @@
       function locCompany(c) {
         const pObj = PRIMARY_MAP[c.primaryId];
         const sObj = SUB_SECTORS[c.subId];
+        const reportUrl = `card/${encodeURIComponent(c.ticker)}.html`;
+        const reportPathLabel = `card/${c.ticker}.html`;
         if (c.isCurated) {
           if (!isEn()) {
-            return { ...c, displayTitle: `${c.ticker} · ${c.cnName}`, shortName: c.cnName, catText: pObj.key };
+            return { ...c, reportUrl, reportPathLabel, reportTitle: `${c.ticker} · ${c.cnName} 完整财报分析`, displayTitle: `${c.ticker} · ${c.cnName}`, shortName: c.cnName, catText: pObj.key };
           }
           const ov = COMPANIES_EN[c.ticker] || {};
-          return { ...c, ...ov, catText: pObj.en };
+          return { ...c, reportUrl, reportPathLabel, reportTitle: `${c.ticker} Full Financial Report`, ...ov, catText: pObj.en };
         }
         if (!isEn()) {
-          return { ...c, displayTitle: `${c.ticker} · ${c.cnName}`, shortName: c.cnName, catText: pObj.key };
+          return { ...c, reportUrl, reportPathLabel, reportTitle: `${c.ticker} · ${c.cnName} 财报分析`, displayTitle: `${c.ticker} · ${c.cnName}`, shortName: c.cnName, catText: pObj.key };
         }
         return {
           ...c,
+          reportUrl,
+          reportPathLabel,
+          reportTitle: `${c.ticker} Full Financial Report`,
           displayTitle: `${c.ticker} · ${c.cnName}`,
           shortName: c.cnName,
           catText: pObj.en,
@@ -3866,13 +3871,15 @@
                <button type="button" data-open-studio="${idx}" title="${t('打开 3D 视差检视台', 'Open 3D Layer Studio')}" aria-label="${t('打开 3D 视差检视台', 'Open 3D Layer Studio')}"
                  class="w-7 h-7 sm:w-8 sm:h-8 rounded-full hover:scale-105 active:scale-95 flex items-center justify-center transition-transform cursor-pointer text-[11px] font-bold text-[var(--ink-1)]"
                  style="background:var(--surface-subtle); border:1px solid var(--border-hairline);">❖</button>
-               <button type="button" data-open-detail="${idx}" title="${t('查看财报与详情', 'Inspect Details')}" aria-label="${t('查看详情', 'Inspect')}"
-                 class="w-7 h-7 sm:w-8 sm:h-8 rounded-full hover:scale-105 active:scale-95 flex items-center justify-center transition-transform shadow-sm cursor-pointer"
+               <a href="${esc(c.reportUrl)}" target="_blank" rel="noopener noreferrer" data-open-report="${idx}" draggable="false"
+                 title="${esc(t(`打开 ${c.ticker} 财报分析 (${c.reportPathLabel})`, `Open ${c.ticker} Financial Report (${c.reportPathLabel})`))}"
+                 aria-label="${esc(t(`打开 ${c.ticker} 财报分析`, `Open ${c.ticker} Financial Report`))}"
+                 class="w-7 h-7 sm:w-8 sm:h-8 rounded-full hover:scale-105 active:scale-95 flex items-center justify-center transition-transform shadow-sm cursor-pointer no-underline"
                  style="background:var(--btn-solid-bg); color:var(--btn-solid-ink);">
                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                    <path d="M7 17L17 7M9 7h8v8"/>
                  </svg>
-               </button>
+               </a>
              </div>`;
         const shellCls = variant === 'studio' ? 'studio-card-3d' : 'hero-card-3d';
 
@@ -5403,26 +5410,20 @@ requestAnimationFrame(tick);}requestAnimationFrame(tick);
           el.drawerTitle.textContent = c.displayTitle;
           el.drawerSubtitle.textContent = `${c.name} · ${c.fyPeriod}`;
 
-          // Replaced broken relative card/<ticker>.html link with interactive 3D Parallax Studio + standalone HTML exporter
+          const reportHref = c.reportUrl;
           const studioActionCard = `
-            <div class="rounded-2xl p-4 space-y-2.5"
+            <div class="rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               style="background:var(--monograph-bg); border:1px solid var(--monograph-border);">
               <div class="min-w-0">
-                <div class="font-mono-num text-[10px] font-bold tracking-[0.12em] uppercase" style="color:var(--monograph-kicker);">${t('NANO-BANANA-PARALLAX · 3D 视差卡片工作室', 'NANO-BANANA-PARALLAX · 3D CARD STUDIO')}</div>
-                <div class="text-[13px] font-bold text-[var(--ink-1)] mt-0.5 truncate">${esc(c.displayTitle)} · ${t('4 层透明深度检视与导出', '4-Layer Depth Inspector & Export')}</div>
+                <div class="font-mono-num text-[10px] font-bold tracking-[0.12em] uppercase" style="color:var(--monograph-kicker);">${t('FINANCIAL REPORT · 独立财报分析', 'FINANCIAL REPORT · DEDICATED PAGE')}</div>
+                <div class="text-[13px] font-bold text-[var(--ink-1)] mt-0.5 truncate">${esc(c.reportTitle)}</div>
+                <div class="font-mono-num text-[11px] text-[var(--ink-2)] mt-0.5 truncate">${esc(c.reportPathLabel)}</div>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" data-drawer-studio="${state.activeIndex}"
-                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
-                  style="background:${c.theme};">
-                  <span>❖</span><span>${t('拆层 3D 检视台', 'Open 3D Studio')}</span>
-                </button>
-                <button type="button" data-drawer-export="${state.activeIndex}"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-[var(--ink-1)] hover:opacity-90 transition-opacity cursor-pointer"
-                  style="background:var(--surface-card); border:1px solid var(--border-ring);">
-                  <span>↓</span><span>${t('导出单卡 3D HTML', 'Export 3D HTML')}</span>
-                </button>
-              </div>
+              <a href="${esc(reportHref)}" target="_blank" rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white shadow-sm hover:opacity-95 transition-opacity whitespace-nowrap"
+                style="background:${c.theme};">
+                <span>${t('查看财报分析', 'Open Report')}</span><span aria-hidden="true">↗</span>
+              </a>
             </div>`;
 
           const marketKpis = [
@@ -5628,7 +5629,7 @@ requestAnimationFrame(tick);}requestAnimationFrame(tick);
       el.carouselStage.addEventListener('touchmove', e => { if (dragActive && e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
       el.carouselStage.addEventListener('touchend', endDrag, { passive: true });
       el.carouselStage.addEventListener('touchcancel', endDrag, { passive: true });
-      el.carouselStage.addEventListener('mousedown', e => { if (e.button === 0 && !e.target.closest('button')) startDrag(e.clientX, e.clientY); });
+      el.carouselStage.addEventListener('mousedown', e => { if (e.button === 0 && !e.target.closest('button, a')) startDrag(e.clientX, e.clientY); });
       window.addEventListener('mousemove', e => { if (dragActive) moveDrag(e.clientX, e.clientY, e); });
       window.addEventListener('mouseup', endDrag);
 
@@ -5987,11 +5988,14 @@ requestAnimationFrame(tick);}requestAnimationFrame(tick);
       });
 
       el.carouselStage.addEventListener('click', e => {
-        if (suppressNextClick) return;
+        const reportLink = e.target.closest('[data-open-report]');
+        if (suppressNextClick) {
+          if (reportLink) e.preventDefault();
+          return;
+        }
+        if (reportLink) { e.stopPropagation(); return; }
         const studioBtn = e.target.closest('[data-open-studio]');
         if (studioBtn) { e.stopPropagation(); openStudio(Number(studioBtn.dataset.openStudio), 'explode'); return; }
-        const detailBtn = e.target.closest('[data-open-detail]');
-        if (detailBtn) { e.stopPropagation(); openDrawer(Number(detailBtn.dataset.openDetail)); return; }
         const card = e.target.closest('.hero-card');
         if (!card) return;
         const idx = Number(card.dataset.idx);
@@ -6023,14 +6027,6 @@ requestAnimationFrame(tick);}requestAnimationFrame(tick);
       el.btnDrawerNext.addEventListener('click', () => { state.drawerMode = 'detail'; selectIndex(state.activeIndex + 1); renderDrawerContent(); });
       el.btnDrawerCompare.addEventListener('click', () => { state.drawerMode = state.drawerMode === 'compare' ? 'detail' : 'compare'; renderDrawerContent(); });
       el.drawerBody.addEventListener('click', e => {
-        const stBtn = e.target.closest('[data-drawer-studio]');
-        if (stBtn) { closeDrawer(); openStudio(Number(stBtn.dataset.drawerStudio), 'explode'); return; }
-        const expBtn = e.target.closest('[data-drawer-export]');
-        if (expBtn) {
-          const item = state.filtered[Number(expBtn.dataset.drawerExport)];
-          if (item) exportSingleCardHtml(item);
-          return;
-        }
         const sortBtn = e.target.closest('[data-sort-key]');
         if (sortBtn) { state.compareSort = sortBtn.dataset.sortKey; renderDrawerContent(); return; }
         const pickRow = e.target.closest('[data-pick-company]');
