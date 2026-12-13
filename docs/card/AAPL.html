@@ -486,6 +486,23 @@
     .cover-cta-wrap .scroll-cue {
       margin-top: 0;
     }
+    .cover-home-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 0 auto 18px;
+    }
+    .cover-home-wrap .scroll-cue.home-back-btn {
+      margin-top: 0;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .cover-home-wrap {
+        margin: 18px auto 14px;
+      }
+    }
 
     /* Editorial Chapter Intro Header (with feathered radial contrast veil) */
     .chapter-head {
@@ -4597,6 +4614,9 @@
       <div class="chapter-inner">
         <div class="cover-stage-open">
           <div class="cover-title-depth" id="coverTitleDepth">
+            <div class="cover-home-wrap">
+              <a class="scroll-cue home-back-btn" id="homeBackBtn" href="../index.html" aria-label="返回首页 / Back to Home">← 返回首页</a>
+            </div>
             <div class="cover-kicker">NASDAQ: AAPL · SEC EDGAR 40 季度审计专论</div>
             <h1 class="cover-h1">从硬件巨头到 50% 毛利生态复利机器</h1>
             <p class="cover-sub">
@@ -9568,6 +9588,7 @@
     __setStatic('.rail-btn[data-jump-sec="ch-04"] span:first-child', '04 Buffett Audit');
 
     // Cover
+    __setStatic('#homeBackBtn', '← Back to Home');
     __setStatic('.cover-kicker', 'NASDAQ: AAPL · SEC EDGAR 40-QUARTER AUDITED MONOGRAPH');
     __setStatic('.cover-h1', 'From Hardware Giant to 50% Margin Ecosystem Compounder');
     __setStatic('.cover-sub', '40 consecutive quarters from FY2017 Q1 to FY2026 Q4: $3.46T cumulative revenue, $895.8B free cash flow, and $915.3B returned to shareholders (102.2% payout)—amplifying 2.09× revenue growth into 3.90× diluted EPS compounding.');
