@@ -1413,6 +1413,73 @@
     }
     .detail-drawer.is-open { transform: translate3d(0, 0, 0); }
     .detail-drawer.is-dragging { transition: none !important; }
+    @media (min-width: 769px) {
+      .detail-drawer {
+        color-scheme: dark;
+        --ink-1: #f4f3f8;
+        --ink-2: #b9b3c9;
+        --ink-3: #8e87a1;
+        --ink-4: #6f6982;
+        --surface-subtle: rgba(255, 255, 255, 0.075);
+        --surface-hover: rgba(255, 255, 255, 0.13);
+        --surface-drawer: #141722;
+        --surface-drawer-body: #10131d;
+        --surface-kpi: #1a1e2b;
+        --surface-section: #171a26;
+        --surface-track: rgba(255, 255, 255, 0.09);
+        --surface-foot-btn: rgba(255, 255, 255, 0.075);
+        --surface-foot-btn-hover: rgba(255, 255, 255, 0.14);
+        --surface-compare-active: rgba(255, 255, 255, 0.09);
+        --surface-badge-soft: rgba(255, 255, 255, 0.085);
+        --border-card: rgba(255, 255, 255, 0.14);
+        --border-hairline: rgba(255, 255, 255, 0.085);
+        --border-drawer: rgba(255, 255, 255, 0.09);
+        --border-drawer-foot: rgba(255, 255, 255, 0.085);
+        --btn-solid-bg: #f4f3f8;
+        --btn-solid-ink: #14121d;
+        --net-bar-fill: #a7a0ba;
+        --monograph-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, rgba(139, 92, 246, 0.12) 100%);
+        --monograph-border: rgba(165, 180, 252, 0.30);
+        --monograph-kicker: #a5b4fc;
+      }
+    }
+
+    .drawer-left-preview {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      bottom: 14px;
+      right: calc(min(500px, calc(100vw - 28px)) + 28px);
+      z-index: 88;
+      background: #04070e;
+      border-radius: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-24px, 0, 0) scale(0.985);
+      transition: transform 0.42s var(--ease-spring), opacity 0.3s ease;
+      will-change: transform, opacity;
+    }
+    @media (min-width: 960px) {
+      .drawer-left-preview {
+        display: flex;
+      }
+    }
+    .drawer-left-preview.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .drawer-left-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #04070e;
+    }
     @media (max-width: 768px) {
       .detail-drawer {
         top: auto; left: 0; right: 0; bottom: 0; width: 100%;
@@ -1899,6 +1966,9 @@
 
   <!-- DETAIL & COMPARISON DRAWER -->
   <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <section id="drawerLeftPreview" class="drawer-left-preview" aria-label="财报分析左侧预览" aria-hidden="true">
+    <iframe id="drawerLeftPreviewFrame" title="公司财报分析"></iframe>
+  </section>
   <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
     <div id="drawerHeader" class="relative px-5 sm:px-6 pt-3.5 sm:pt-5 pb-4 sm:pb-5 text-white shrink-0 select-none">
       <div class="drawer-grabber" aria-hidden="true"></div>
@@ -3206,6 +3276,8 @@
         btnFilmLast: document.getElementById('btnFilmLast'),
         footerCountText: document.getElementById('footerCountText'),
         drawerBackdrop: document.getElementById('drawerBackdrop'),
+        drawerLeftPreview: document.getElementById('drawerLeftPreview'),
+        drawerLeftPreviewFrame: document.getElementById('drawerLeftPreviewFrame'),
         detailDrawer: document.getElementById('detailDrawer'),
         drawerHeader: document.getElementById('drawerHeader'),
         drawerEyebrow: document.getElementById('drawerEyebrow'),
@@ -5395,11 +5467,81 @@ requestAnimationFrame(tick);}requestAnimationFrame(tick);
       /* =======================================================================
          11. DETAIL & COMPARISON DRAWER
          ======================================================================= */
+      const previewAvailabilityCache = new Map();
+      let activePreviewUrl = '';
+      let previewRequestSeq = 0;
+
+      function hideDrawerLeftPreview() {
+        if (!el.drawerLeftPreview) return;
+        el.drawerLeftPreview.classList.remove('is-open');
+        el.drawerLeftPreview.setAttribute('aria-hidden', 'true');
+      }
+
+      async function checkReportCardExists(url) {
+        if (previewAvailabilityCache.has(url)) {
+          return previewAvailabilityCache.get(url);
+        }
+        if (window.location.protocol === 'file:') {
+          return true;
+        }
+        try {
+          let res = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+          if (res.status === 405) {
+            res = await fetch(url, { method: 'GET', cache: 'no-cache' });
+          }
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          const exists = res.ok && (!ct || ct.includes('text/html') || ct.includes('application/xhtml'));
+          previewAvailabilityCache.set(url, exists);
+          return exists;
+        } catch (err) {
+          previewAvailabilityCache.set(url, false);
+          return false;
+        }
+      }
+
+      async function syncDrawerLeftPreview(company) {
+        if (!el.drawerLeftPreview || !el.drawerLeftPreviewFrame) return;
+        const reqId = ++previewRequestSeq;
+        const isDesktop = window.matchMedia('(min-width: 960px)').matches;
+        const reportUrl = company && company.reportUrl ? company.reportUrl : '';
+        const shouldAttempt = Boolean(
+          isDesktop &&
+          state.drawerOpen &&
+          state.drawerMode === 'detail' &&
+          reportUrl
+        );
+
+        if (!shouldAttempt) {
+          hideDrawerLeftPreview();
+          return;
+        }
+
+        const exists = await checkReportCardExists(reportUrl);
+        if (reqId !== previewRequestSeq || !state.drawerOpen || state.drawerMode !== 'detail') {
+          return;
+        }
+
+        if (!exists) {
+          hideDrawerLeftPreview();
+          return;
+        }
+
+        el.drawerLeftPreview.setAttribute('aria-label', `${company.displayTitle} 财报分析`);
+        el.drawerLeftPreviewFrame.title = `${company.displayTitle} 财报分析`;
+        if (activePreviewUrl !== reportUrl) {
+          el.drawerLeftPreviewFrame.src = reportUrl;
+          activePreviewUrl = reportUrl;
+        }
+        el.drawerLeftPreview.classList.add('is-open');
+        el.drawerLeftPreview.setAttribute('aria-hidden', 'false');
+      }
+
       function renderDrawerContent() {
         if (!state.filtered.length) return;
         const c = locCompany(state.filtered[state.activeIndex]);
         const r = c.csv;
         const isCompare = state.drawerMode === 'compare';
+        syncDrawerLeftPreview(c);
 
         el.btnDrawerCompare.classList.toggle('is-active', isCompare);
         el.btnDrawerCompare.textContent = isCompare ? t('返回个股分析', 'Back to Stock') : t('当前组横评', 'Compare Group');
@@ -5559,9 +5701,11 @@ requestAnimationFrame(tick);}requestAnimationFrame(tick);
 
       function closeDrawer() {
         state.drawerOpen = false;
+        previewRequestSeq++;
         document.body.classList.remove('drawer-open');
         el.drawerBackdrop.classList.remove('is-open');
         el.drawerBackdrop.setAttribute('aria-hidden', 'true');
+        hideDrawerLeftPreview();
         el.detailDrawer.classList.remove('is-open', 'is-dragging');
         el.detailDrawer.style.transform = '';
         el.detailDrawer.setAttribute('aria-hidden', 'true');
@@ -6058,6 +6202,9 @@ requestAnimationFrame(tick);}requestAnimationFrame(tick);
       window.addEventListener('resize', () => {
         applyCarouselTransforms(0, false);
         if (state.view === 'orbit') { updateOrbitGeometry(); updateOrbitPositions(); }
+        if (state.drawerOpen && state.filtered.length) {
+          syncDrawerLeftPreview(locCompany(state.filtered[state.activeIndex]));
+        }
       });
 
       document.addEventListener('visibilitychange', () => {
