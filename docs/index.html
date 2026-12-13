@@ -1394,13 +1394,22 @@
     }
     .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
 
+    :root {
+      --drawer-w: min(500px, calc(100vw - 28px));
+    }
+    @media (min-width: 744px) and (max-width: 1199px) {
+      :root {
+        --drawer-w: clamp(290px, 36vw, 430px);
+      }
+    }
+
     .detail-drawer {
       position: fixed;
       top: 14px;
       right: 14px;
       bottom: 14px;
       z-index: 90;
-      width: min(500px, calc(100vw - 28px));
+      width: var(--drawer-w);
       background: var(--surface-drawer);
       border-radius: 26px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38), 0 0 0 1px var(--border-card);
@@ -1413,7 +1422,7 @@
     }
     .detail-drawer.is-open { transform: translate3d(0, 0, 0); }
     .detail-drawer.is-dragging { transition: none !important; }
-    @media (min-width: 769px) {
+    @media (min-width: 744px) {
       .detail-drawer {
         color-scheme: dark;
         --ink-1: #f4f3f8;
@@ -1450,7 +1459,7 @@
       top: 14px;
       left: 14px;
       bottom: 14px;
-      right: calc(min(500px, calc(100vw - 28px)) + 28px);
+      right: calc(var(--drawer-w) + 28px);
       z-index: 88;
       background: #04070e;
       border-radius: 26px;
@@ -1464,7 +1473,7 @@
       transition: transform 0.42s var(--ease-spring), opacity 0.3s ease;
       will-change: transform, opacity;
     }
-    @media (min-width: 960px) {
+    @media (min-width: 744px) {
       .drawer-left-preview {
         display: flex;
       }
@@ -1481,7 +1490,7 @@
       display: block;
       background: #04070e;
     }
-    @media (max-width: 768px) {
+    @media (max-width: 743px) {
       .detail-drawer {
         top: auto; left: 0; right: 0; bottom: 0; width: 100%;
         max-height: 88dvh;
@@ -1499,7 +1508,7 @@
       background: rgba(255, 255, 255, 0.42);
       margin: 0 auto 10px;
     }
-    @media (max-width: 768px) { .drawer-grabber { display: block; } }
+    @media (max-width: 743px) { .drawer-grabber { display: block; } }
 
     .drawer-kpi-card {
       background: var(--surface-kpi);
@@ -5503,7 +5512,7 @@ requestAnimationFrame(tick);}requestAnimationFrame(tick);
       async function syncDrawerLeftPreview(company) {
         if (!el.drawerLeftPreview || !el.drawerLeftPreviewFrame) return;
         const reqId = ++previewRequestSeq;
-        const isDesktop = window.matchMedia('(min-width: 960px)').matches;
+        const isDesktop = window.matchMedia('(min-width: 744px)').matches;
         const reportUrl = company && company.reportUrl ? company.reportUrl : '';
         const shouldAttempt = Boolean(
           isDesktop &&
